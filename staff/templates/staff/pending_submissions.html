@@ -13,7 +13,7 @@
       </div>
       <div class="col-12 col-lg-2 d-flex gap-2">
         <button type="submit" class="btn btn-primary flex-grow-1">Filtrer</button>
-        <a href="{% url 'staff:pending_submissions' %}" class="btn btn-outline-secondary" aria-label="Réinitialiser la recherche" title="Réinitialiser la recherche"><i class="bi bi-arrow-counterclockwise"></i></a>
+        <a href="{% url 'reviews:pending_submissions' %}" class="btn btn-outline-secondary" aria-label="Réinitialiser la recherche" title="Réinitialiser la recherche"><i class="bi bi-arrow-counterclockwise"></i></a>
       </div>
     </form>
 
@@ -31,7 +31,7 @@
         <tbody>
           {% for row in rows %}
           <tr>
-            <td class="fw-semibold">{{ row.submission.user.username }}</td>
+            <td class="fw-semibold">{% include "includes/_user_link.html" with linked_user=row.submission.user %}</td>
             <td>{{ row.submission.problem.title }}</td>
             <td class="text-center text-secondary">{{ row.last_at|date:"d/m/Y H:i" }}</td>
             <td class="text-center">
@@ -70,7 +70,7 @@
         <tbody>
           {% for row in owner_response_rows %}
           <tr>
-            <td class="fw-semibold">{{ row.submission.user.username }}</td>
+            <td class="fw-semibold">{% include "includes/_user_link.html" with linked_user=row.submission.user %}</td>
             <td>{{ row.submission.problem.title }}</td>
             <td class="text-center text-secondary">{{ row.last_at|date:"d/m/Y H:i" }}</td>
             <td class="text-center">
@@ -103,7 +103,7 @@
         <tbody>
           {% for row in history_rows %}
           <tr>
-            <td class="fw-semibold">{{ row.submission.user.username }}</td>
+            <td class="fw-semibold">{% include "includes/_user_link.html" with linked_user=row.submission.user %}</td>
             <td>{{ row.submission.problem.title }}</td>
             <td class="text-center">
               {% if row.submission.status == 'accepted' %}

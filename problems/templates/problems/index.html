@@ -87,7 +87,7 @@
         <div class="problem-card-meta">
             <span class="problem-card-rating">{% difficulty_stars problem.difficulty %}<span class="problem-card-rating-value">{{ problem.difficulty }}/5</span></span>
         </div>
-        {% if problem.author %}<p class="problem-card-author"><i class="bi bi-person" aria-hidden="true"></i> {{ problem.author.username }}</p>{% endif %}
+        {% if problem.author %}<p class="problem-card-author"><i class="bi bi-person" aria-hidden="true"></i> {% include "includes/_user_link.html" with linked_user=problem.author %}</p>{% endif %}
         <p class="problem-card-excerpt">{% if problem.short_description %}{{ problem.short_description }}{% else %}{{ problem.statement|statement_excerpt:25 }}{% endif %}</p>
         <div class="problem-card-footer">
             <span class="problem-card-status">

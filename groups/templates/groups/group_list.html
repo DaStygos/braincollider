@@ -69,7 +69,7 @@
         <div class="card-body">
           <h3 class="h5 card-title">{{ invitation.group.name }}</h3>
           <p class="card-text text-muted mb-2">
-            <small>Invité par <strong>{{ invitation.invited_by.username }}</strong></small>
+            <small>Invité par <strong>{% include "includes/_user_link.html" with linked_user=invitation.invited_by %}</strong></small>
           </p>
           {% if invitation.group.description %}
           <p class="card-text mb-0">{{ invitation.group.description }}</p>

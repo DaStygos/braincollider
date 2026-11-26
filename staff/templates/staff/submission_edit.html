@@ -1,0 +1,6 @@
+{% extends "base_generic.html" %}
+{% block title %}Modifier une soumission{% endblock %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'staff:submission_records' %}">← Retour aux soumissions</a></div>
+<div class="row justify-content-center"><div class="col-12 col-xl-9"><div class="card border-0 shadow-sm"><div class="card-header bg-light"><h1 class="h4 mb-1">Modifier la soumission</h1><div class="text-muted">{% include "includes/_user_link.html" with linked_user=submission.user %} · {{ submission.problem.title }}</div></div><div class="card-body p-4"><form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}{% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}<div class="d-flex justify-content-end gap-2"><a class="btn btn-outline-secondary" href="{% url 'staff:submission_records' %}">Annuler</a><button class="btn btn-primary" type="submit">Enregistrer</button></div></form></div></div></div></div>
+{% endblock %}

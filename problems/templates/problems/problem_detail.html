@@ -18,6 +18,7 @@
   </div>
 </header>
 {% if user.is_authenticated %}<form method="post" action="{% url 'problems:toggle_saved_problem' problem.pk %}" class="mb-3">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-primary" type="submit">{% if problem.id in saved_problem_ids %}<i class="bi bi-bookmark-fill me-1" aria-hidden="true"></i>Retirer de ma liste à revoir{% else %}<i class="bi bi-bookmark me-1" aria-hidden="true"></i>Ajouter à ma liste à revoir{% endif %}</button></form>{% endif %}
+<div class="mb-3"><a class="btn btn-sm btn-outline-secondary" href="{% url 'staff:submit_report' 'problem' problem.pk %}"><i class="bi bi-flag me-1" aria-hidden="true"></i>Signaler un problème dans cet énoncé</a></div>
 
 <div class="row g-4 align-items-start">
 
@@ -80,7 +81,7 @@
           <dt class="col-6 text-muted fw-normal">Catégorie</dt>
           <dd class="col-6 mb-1">{{ problem.get_category_display }}</dd>
           <dt class="col-6 text-muted fw-normal">Auteur</dt>
-          <dd class="col-6 mb-1">{{ problem.author.username|default:"Non renseigné" }}</dd>
+          <dd class="col-6 mb-1">{% if problem.author %}{% include "includes/_user_link.html" with linked_user=problem.author %}{% else %}Non renseigné{% endif %}</dd>
           <dt class="col-6 text-muted fw-normal">Difficulté</dt>
           <dd class="col-6 mb-1">{% difficulty_stars problem.difficulty %}</dd>
           <dt class="col-6 text-muted fw-normal">Score</dt>
@@ -139,7 +140,7 @@
             <p class="text-muted small mb-0">Vous pouvez désormais aider les autres en corrigeant leurs soumissions en attente.</p>
           </div>
           <div class="p-4">
-            <a href="{% url 'staff:pending_submissions' %}" class="btn btn-outline-success w-100">
+            <a href="{% url 'reviews:pending_submissions' %}" class="btn btn-outline-success w-100">
               <i class="bi bi-pencil-square me-1"></i> Corriger des soumissions en attente
             </a>
           </div>
@@ -147,7 +148,7 @@
           <!-- Fil de discussion -->
           <div class="px-4 py-3 border-bottom">
             <div class="d-flex justify-content-between align-items-baseline mb-2">
-              <strong class="small">{{ submission.user.username }}</strong>
+              <strong class="small">{% include "includes/_user_link.html" with linked_user=submission.user %}</strong>
               <small class="text-muted">{{ submission.submitted_at|date:"d/m H:i" }}</small>
             </div>
             <div class="math-render-pending small">{{ submission.answer|linebreaks_preserve_latex }}</div>
@@ -155,7 +156,7 @@
           {% for c in submission.comments.all %}
             <div class="px-4 py-3 border-bottom">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
-                <strong class="small">{{ c.author.username }}</strong>
+                <strong class="small">{% include "includes/_user_link.html" with linked_user=c.author %}</strong>
                 <small class="text-muted">{{ c.created_at|date:"d/m H:i" }}</small>
               </div>
               <div class="math-render-pending small">{{ c.text|linebreaks_preserve_latex }}</div>
@@ -286,7 +287,7 @@
                 {% for c in submission.comments.all %}
                   <div class="px-4 py-2 bg-light border-top">
                     <div class="d-flex justify-content-between align-items-baseline mb-1">
-                      <strong class="small">{{ c.author.username }}</strong>
+                      <strong class="small">{% include "includes/_user_link.html" with linked_user=c.author %}</strong>
                       <small class="text-muted">{{ c.created_at|date:"d/m H:i" }}</small>
                     </div>
                     <div class="math-render-pending small">{{ c.text|linebreaks_preserve_latex }}</div>
@@ -322,7 +323,7 @@
                 {% for c in submission.comments.all %}
                   <div class="px-4 py-2 bg-light border-top">
                     <div class="d-flex justify-content-between align-items-baseline mb-1">
-                      <strong class="small">{{ c.author.username }}</strong>
+                      <strong class="small">{% include "includes/_user_link.html" with linked_user=c.author %}</strong>
                       <small class="text-muted">{{ c.created_at|date:"d/m H:i" }}</small>
                     </div>
                     <div class="math-render-pending small">{{ c.text|linebreaks_preserve_latex }}</div>
@@ -366,7 +367,7 @@
                 {% for c in prev.comments.all %}
                   <div class="px-4 py-2 bg-light border-top">
                     <div class="d-flex justify-content-between align-items-baseline mb-1">
-                      <strong class="small">{{ c.author.username }}</strong>
+                      <strong class="small">{% include "includes/_user_link.html" with linked_user=c.author %}</strong>
                       <small class="text-muted">{{ c.created_at|date:"d/m H:i" }}</small>
                     </div>
                     <div class="math-render-pending small">{{ c.text|linebreaks_preserve_latex }}</div>

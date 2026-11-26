@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
   {% block extra_css %}{% endblock %}
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100{% if request.resolver_match.namespace == 'staff' %} staff-area{% endif %}">
 
 <!-- 🔹 Barre de navigation Bootstrap -->
 <nav class="navbar navbar-expand-lg site-navbar sticky-top">
@@ -81,29 +81,57 @@
         <div class="dropdown-menu w-100 shadow-sm" id="user-search-suggestions" style="display: none; z-index: 1050;"></div>
       </div>
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link{% if request.resolver_match.namespace == 'problems' %} active{% endif %}" href="{% url 'problems:index' %}"{% if request.resolver_match.namespace == 'problems' %} aria-current="page"{% endif %}>Problèmes</a>
+        {% with current_namespace=request.resolver_match.namespace %}
+        <li class="nav-item dropdown">
+          <div class="nav-dropdown-group">
+            <a class="nav-link fw-semibold{% if current_namespace == 'problems' or request.resolver_match.url_name == 'suggest_problem' %} active{% endif %}" href="{% url 'problems:index' %}"{% if current_namespace == 'problems' %} aria-current="page"{% endif %}>Problèmes</a>
+            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'problems' or request.resolver_match.url_name == 'suggest_problem' %} active{% endif %}" type="button" id="problemsDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Autres options sur les problèmes"></button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="problemsDropdown">
+              <li><a class="dropdown-item" href="{% url 'staff:suggest_problem' %}">Suggérer un problème</a></li>
+            </ul>
+          </div>
         </li>
-        <li class="nav-item">
-          <a class="nav-link{% if request.resolver_match.namespace == 'leaderboard' %} active{% endif %}" href="{% url 'leaderboard:leaderboard' %}"{% if request.resolver_match.namespace == 'leaderboard' %} aria-current="page"{% endif %}>Classement</a>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <div class="nav-dropdown-group">
+            <a class="nav-link fw-semibold{% if current_namespace == 'forum' or current_namespace == 'groups' %} active{% endif %}" href="{% url 'forum:topic_list' %}"{% if current_namespace == 'forum' %} aria-current="page"{% endif %}>Forum</a>
+            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'forum' or current_namespace == 'groups' %} active{% endif %}" type="button" id="forumDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options du forum"></button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="forumDropdown">
+              <li><a class="dropdown-item{% if current_namespace == 'groups' %} active{% endif %}" href="{% url 'groups:group_list' %}"{% if current_namespace == 'groups' %} aria-current="page"{% endif %}>Groupes</a></li>
+            </ul>
+          </div>
         </li>
-        <li class="nav-item">
-          <a class="nav-link{% if request.resolver_match.namespace == 'stats' %} active{% endif %}" href="{% url 'stats:dashboard' %}"{% if request.resolver_match.namespace == 'stats' %} aria-current="page"{% endif %}>Statistiques</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link{% if request.resolver_match.namespace == 'forum' %} active{% endif %}" href="{% url 'forum:topic_list' %}"{% if request.resolver_match.namespace == 'forum' %} aria-current="page"{% endif %}>Forum</a>
+        {% else %}
+        <li class="nav-item"><a class="nav-link fw-semibold{% if current_namespace == 'forum' %} active{% endif %}" href="{% url 'forum:topic_list' %}"{% if current_namespace == 'forum' %} aria-current="page"{% endif %}>Forum</a></li>
+        {% endif %}
+
+        <li class="nav-item dropdown">
+          <div class="nav-dropdown-group">
+            <a class="nav-link fw-semibold{% if current_namespace == 'leaderboard' or current_namespace == 'stats' %} active{% endif %}" href="{% url 'leaderboard:leaderboard' %}"{% if current_namespace == 'leaderboard' %} aria-current="page"{% endif %}>Classement</a>
+            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'leaderboard' or current_namespace == 'stats' %} active{% endif %}" type="button" id="leaderboardDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options du classement"></button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="leaderboardDropdown">
+              <li><a class="dropdown-item{% if current_namespace == 'stats' %} active{% endif %}" href="{% url 'stats:dashboard' %}"{% if current_namespace == 'stats' %} aria-current="page"{% endif %}>Statistiques</a></li>
+            </ul>
+          </div>
         </li>
 
         {% if can_access_pending_submissions %}
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'staff:pending_submissions' %}">
-            Corrections
-            {% if pending_submissions_count > 0 %}
-              <span class ="badge bg-danger">{{ pending_submissions_count }}</span>
-            {% endif %}
-          </a>
+        <li class="nav-item{% if user.is_staff %} dropdown{% endif %}">
+          {% if user.is_staff %}
+          <div class="nav-dropdown-group">
+            <a class="nav-link fw-semibold{% if current_namespace == 'reviews' or current_namespace == 'staff' %} active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}>Corrections{% if pending_submissions_count > 0 %}<span class="badge bg-danger ms-1">{{ pending_submissions_count }}</span>{% endif %}</a>
+            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'reviews' or current_namespace == 'staff' %} active{% endif %}" type="button" id="reviewsDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options de l’équipe"></button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="reviewsDropdown">
+              <li><a class="dropdown-item{% if current_namespace == 'staff' %} active{% endif %}" href="{% url 'staff:dashboard' %}"{% if current_namespace == 'staff' %} aria-current="page"{% endif %}>Espace équipe</a></li>
+            </ul>
+          </div>
+          {% else %}
+          <a class="nav-link fw-semibold{% if current_namespace == 'reviews' %} active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}>Corrections{% if pending_submissions_count > 0 %}<span class="badge bg-danger ms-1">{{ pending_submissions_count }}</span>{% endif %}</a>
+          {% endif %}
         </li>
         {% endif %}
+        {% endwith %}
 
         {% if user.is_authenticated %}
         {% with unread_count=request.user.profile.get_unread_notifications_count %}
@@ -124,7 +152,6 @@
           </a>
           <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
             <li><a class="dropdown-item" href="{% url 'accounts:public_profile' user.username %}">Mon profil</a></li>
-            <li><a class="dropdown-item" href="{% url 'groups:group_list' %}">Groupes</a></li>
             <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}">Changer le mot de passe</a></li>
             <form action="{% url 'accounts:logout' %}" method="post" style="display:inline;">
               {% csrf_token %}

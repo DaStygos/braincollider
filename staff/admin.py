@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.conf import settings
 from django.urls import reverse_lazy
-from .models import ProblemSuggestion
+from .models import ContentReport, ProblemSuggestion
 
 
 @admin.action(description="Accepter les suggestions sélectionnées")
@@ -93,3 +93,11 @@ class ProblemSuggestionAdmin(admin.ModelAdmin):
             },
         ),
     )
+
+
+@admin.register(ContentReport)
+class ContentReportAdmin(admin.ModelAdmin):
+    list_display = ("id", "content_type", "object_id", "reason", "status", "reporter", "created_at")
+    list_filter = ("status", "reason", "created_at")
+    search_fields = ("details", "contact_email", "reporter__username", "staff_notes")
+    readonly_fields = ("content_type", "object_id", "reporter", "contact_email", "reason", "details", "created_at")

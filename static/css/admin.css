@@ -81,7 +81,7 @@ select {
 #header {
   background: var(--admin-header-bg);
   color: #fff;
-  box-shadow: 0 3px 14px rgba(31, 41, 55, 0.16);
+  box-shadow: none;
 }
 
 #container,
@@ -157,8 +157,8 @@ select {
 .inline-group,
 #content-related .module {
   border-color: var(--admin-border);
-  border-radius: 8px;
-  box-shadow: var(--admin-shadow);
+  border-radius: 4px;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -231,8 +231,8 @@ input[type=search]:focus {
 }
 
 .messagelist li {
-  border-radius: 6px;
-  box-shadow: var(--admin-shadow);
+  border-radius: 4px;
+  box-shadow: none;
 }
 
 .admin-statement-preview {
@@ -241,7 +241,7 @@ input[type=search]:focus {
   padding: 1rem;
   overflow-x: auto;
   border: 1px solid var(--admin-border);
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--admin-surface);
   color: var(--admin-ink);
   line-height: 1.7;
@@ -289,7 +289,7 @@ input[type=search]:focus {
   grid-column: 1/-1;
   padding: 1.5rem 1.75rem;
   border: 1px solid var(--admin-border);
-  border-radius: 12px;
+  border-radius: 4px;
   background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--admin-primary) 12%, transparent), transparent 55%), var(--admin-surface);
 }
 
@@ -318,9 +318,9 @@ input[type=search]:focus {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--admin-border);
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--admin-surface);
-  box-shadow: var(--admin-shadow);
+  box-shadow: none;
 }
 
 .admin-dashboard__panel-header {
@@ -352,7 +352,7 @@ input[type=search]:focus {
   min-width: 0;
   padding: 0.85rem 1rem;
   border: 1px solid var(--admin-border);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 .admin-app h3 {
@@ -452,7 +452,7 @@ input[type=search]:focus {
   min-height: 4rem;
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--admin-border);
-  border-radius: 8px;
+  border-radius: 4px;
   color: var(--admin-ink);
   text-decoration: none;
   transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
@@ -460,7 +460,7 @@ input[type=search]:focus {
 
 .admin-quick-action:hover,
 .admin-quick-action:focus-visible {
-  transform: translateY(-1px);
+  transform: none;
   border-color: var(--admin-primary);
   background: var(--admin-hover-bg);
   color: var(--admin-ink);
@@ -472,7 +472,7 @@ input[type=search]:focus {
   height: 2.2rem;
   flex: 0 0 2.2rem;
   place-items: center;
-  border-radius: 7px;
+  border-radius: 4px;
   background: var(--admin-heading-bg);
   color: var(--admin-primary);
   font-size: 1.1rem;

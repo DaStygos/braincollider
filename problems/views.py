@@ -15,6 +15,7 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from core.rate_limits import rate_limit
+from staff.moderation import contribution_restriction_message
 
 
 def login_required_for_post(view):
@@ -163,6 +164,10 @@ def problem_detail(request, pk):
         )
 
     if request.method == "POST":
+        restriction = contribution_restriction_message(request.user)
+        if restriction:
+            messages.error(request, restriction)
+            return redirect("problems:problem_detail", pk=problem.pk)
         # Soumission validée : l'utilisateur ne peut plus rien soumettre depuis cette vue.
         if submission and submission.status == "accepted":
             return redirect("problems:problem_detail", pk=problem.pk)

@@ -1,0 +1,21 @@
+{% extends "base_generic.html" %}
+{% load static %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="mb-3"><a href="{{ back_url }}">← Retour</a></div>
+<div class="row justify-content-center"><div class="col-12 col-xl-10"><div class="card border-0 shadow-sm"><div class="card-header bg-light"><h1 class="h4 mb-0">{{ title }}</h1></div><div class="card-body p-4">
+  <form method="post">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}<div class="mb-3{% if field.field.widget.input_type == 'checkbox' %} form-check{% endif %}">
+      {% if field.field.widget.input_type == 'checkbox' %}{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+      {% if problem_editor and field.name == 'statement' %}<div id="statement-preview" class="border rounded p-3 mt-2 text-body-secondary">L’aperçu de l’énoncé apparaîtra ici.</div>{% endif %}
+      {% if problem_editor and field.name == 'solution' %}<div id="solution-preview" class="border rounded p-3 mt-2 text-body-secondary">L’aperçu de la solution apparaîtra ici.</div>{% endif %}
+      {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+      {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+    </div>{% endfor %}
+    <div class="d-flex justify-content-end gap-2"><a class="btn btn-outline-secondary" href="{{ back_url }}">Annuler</a><button class="btn btn-primary" type="submit">{{ submit_label|default:"Enregistrer" }}</button></div>
+  </form>
+</div></div></div></div>
+{% endblock %}
+{% block extra_scripts %}{% if problem_editor %}<script src="{% static 'js/statement-image-upload.js' %}"></script><script src="{% static 'js/admin-problem-preview.js' %}"></script>{% endif %}{% endblock %}

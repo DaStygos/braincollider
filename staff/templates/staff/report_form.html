@@ -1,0 +1,11 @@
+{% extends "base_generic.html" %}
+{% block title %}Signaler un contenu{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-lg-8"><div class="card border-0 shadow-sm"><div class="card-header bg-light"><h1 class="h4 mb-1">Signaler un contenu</h1><p class="text-muted mb-0">Votre signalement concerne : <strong>{{ target }}</strong></p></div><div class="card-body p-4">
+  <p class="text-muted">Les signalements sont lus par l’équipe. Décrivez le problème avec précision. Aucun e-mail n’est demandé. Vous pouvez envoyer un signalement sans créer de compte.</p>
+  <form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}
+    <div class="d-flex justify-content-end gap-2"><a class="btn btn-outline-secondary" href="{% if target_type == 'problem' %}{% url 'problems:problem_detail' target.pk %}{% elif target_type == 'topic' %}{% url 'forum:topic_detail' target.pk %}{% else %}{% url 'forum:topic_detail' target.topic_id %}{% endif %}">Annuler</a><button class="btn btn-primary" type="submit">Envoyer le signalement</button></div>
+  </form>
+</div></div></div></div>
+{% endblock %}

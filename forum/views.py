@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
 from core.rate_limits import rate_limit
+from staff.moderation import contribution_restriction_message
 
 from .forms import PostForm, TopicForm
 from .models import Post, Tag, Topic
@@ -89,6 +90,10 @@ def topic_detail(request, topic_id):
 @login_required
 @rate_limit("forum-topic-create", limit=5, period=60 * 60, methods={"POST"})
 def topic_create(request):
+    restriction = contribution_restriction_message(request.user, forum=True)
+    if restriction:
+        messages.error(request, restriction)
+        return redirect("forum:topic_list")
     form = TopicForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
@@ -106,6 +111,10 @@ def topic_create(request):
 @rate_limit("forum-reply", limit=30, period=60 * 60, methods={"POST"})
 def post_create(request, topic_id):
     topic = get_object_or_404(Topic, pk=topic_id)
+    restriction = contribution_restriction_message(request.user, forum=True)
+    if restriction:
+        messages.error(request, restriction)
+        return redirect("forum:topic_detail", topic_id=topic.pk)
     form = PostForm(request.POST)
     if form.is_valid():
         post = form.save(commit=False)

@@ -22,6 +22,7 @@ urlpatterns = [
     path("forum/", include("forum.urls", namespace="forum")),
     path("admin/", admin.site.urls),
     path("notifications/", include("notifications.urls", namespace="notifications")),
+    path("corrections/", include("staff.review_urls", namespace="reviews")),
     path("staff/", include("staff.urls", namespace="staff")),
     path(
         "sitemap.xml",

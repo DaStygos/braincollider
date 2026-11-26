@@ -1,0 +1,25 @@
+{% extends "base_generic.html" %}
+{% block title %}Modération des comptes{% endblock %}
+{% block content %}
+<div class="staff-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3"><div><h1>Comptes et profils</h1><p class="text-muted mb-0">Recherchez un membre, modifiez son profil et gérez son accès.</p></div><a class="btn btn-primary" href="{% url 'staff:user_create' %}"><i class="bi bi-person-plus me-1"></i>Créer un compte</a></div>
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <form method="get" class="row g-2 mb-4" role="search">
+      <div class="col"><label class="visually-hidden" for="account-search">Nom d’utilisateur ou adresse e-mail</label><input class="form-control" id="account-search" type="search" name="q" value="{{ selected_search }}" placeholder="Nom d’utilisateur ou adresse e-mail"></div>
+      <div class="col-auto"><button class="btn btn-primary" type="submit">Rechercher</button></div>
+      {% if selected_search %}<div class="col-auto"><a class="btn btn-outline-secondary" href="{% url 'staff:user_management' %}">Effacer</a></div>{% endif %}
+    </form>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Membre</th><th>E-mail</th><th>Inscription</th><th>État</th><th class="text-end">Action</th></tr></thead>
+      <tbody>{% for account in users %}<tr>
+        <td><a href="{% url 'accounts:public_profile' account.username %}">{{ account.username }}</a>{% if account.is_staff %}<span class="badge text-bg-secondary ms-2">Équipe</span>{% endif %}</td>
+        <td>{{ account.email|default:"—" }}</td><td>{{ account.date_joined|date:"d/m/Y" }}</td>
+        <td>{% if account.is_active %}<span class="badge text-bg-success">Actif</span>{% else %}<span class="badge text-bg-danger">Suspendu</span>{% endif %}</td>
+        <td class="text-end text-nowrap">{% if account.pk != request.user.pk %}{% if request.user.is_superuser %}<a class="btn btn-sm btn-outline-primary" href="{% url 'staff:user_moderation' account.pk %}">Modération</a>{% elif not account.is_staff and not account.is_superuser %}<a class="btn btn-sm btn-outline-primary" href="{% url 'staff:user_moderation' account.pk %}">Modération</a>{% endif %}{% endif %} {% if not account.is_staff or request.user.is_superuser %}<a class="btn btn-sm btn-outline-primary" href="{% url 'staff:user_edit' account.pk %}">Modifier</a>{% endif %} {% if account.is_staff or account.is_superuser %}<span class="text-muted small">Protégé</span>{% elif account.pk == request.user.pk %}<span class="text-muted small">Votre compte</span>{% else %}<form method="post" action="{% url 'staff:toggle_user_active' account.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm {% if account.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}" type="submit">{% if account.is_active %}Suspendre{% else %}Réactiver{% endif %}</button></form>{% endif %}</td>
+      </tr>{% empty %}<tr><td colspan="5" class="text-center text-muted py-4">Aucun compte ne correspond à la recherche.</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% if users|length == 100 %}<p class="small text-muted mt-3 mb-0">Affichage limité aux 100 premiers résultats. Affinez la recherche pour trouver un compte.</p>{% endif %}
+  </div>
+</div>
+<div class="mt-3"><a href="{% url 'staff:dashboard' %}">← Retour à l’espace équipe</a></div>
+{% endblock %}

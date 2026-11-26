@@ -41,7 +41,7 @@
     <div class="card border-0 shadow-sm h-100">
       <div class="card-body text-center">
         <div class="text-muted small mb-1">Créé par</div>
-        <a href="{% url 'accounts:public_profile' group.created_by.username %}" class="text-decoration-none fw-semibold">{{ group.created_by.username }}</a>
+        {% include "includes/_user_link.html" with linked_user=group.created_by link_class="text-decoration-none fw-semibold" %}
       </div>
     </div>
   </div>
@@ -84,12 +84,12 @@
               {% endif %}
             </td>
             <td>
-              <a href="{% url 'accounts:public_profile' entry.user.username %}" class="text-decoration-none fw-semibold">
-                {{ entry.user.username }}
+              <span class="fw-semibold">
+                {% include "includes/_user_link.html" with linked_user=entry.user link_class="text-decoration-none fw-semibold" %}
                 {% if entry.user == request.user %}
                 <span class="badge bg-primary">Vous</span>
                 {% endif %}
-              </a>
+              </span>
             </td>
             <td class="text-end fw-semibold">{{ entry.total_score }} pts</td>
             <td class="text-end"><span class="badge bg-info">{{ entry.solved_count }}</span></td>
@@ -115,9 +115,7 @@
       <div class="col-md-6 col-lg-4">
         <div class="d-flex align-items-center p-3 border rounded-3 h-100">
           <div class="flex-grow-1">
-            <a href="{% url 'accounts:public_profile' member.username %}" class="text-decoration-none fw-bold">
-              {{ member.username }}
-            </a>
+            {% include "includes/_user_link.html" with linked_user=member link_class="text-decoration-none fw-bold" %}
             {% if member.id in admin_user_ids %}
             <span class="badge bg-secondary">Admin</span>
             {% endif %}

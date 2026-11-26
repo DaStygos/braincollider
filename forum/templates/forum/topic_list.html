@@ -46,12 +46,12 @@
 
   <div class="d-grid gap-3">
     {% for topic in topics %}
-      <a class="card shadow-sm forum-topic-card text-decoration-none" href="{% url 'forum:topic_detail' topic.pk %}">
+      <article class="card shadow-sm forum-topic-card">
         <div class="card-body">
-          <h2 class="h5 mb-2">{{ topic.title }}</h2>
+          <h2 class="h5 mb-2"><a class="text-decoration-none" href="{% url 'forum:topic_detail' topic.pk %}">{{ topic.title }}</a></h2>
           {% if topic.description %}<p class="forum-topic-description">{{ topic.description|truncatewords:30 }}</p>{% endif %}
           <p class="text-muted small mb-3">
-            Par {{ topic.author.username }}
+            Par {% include "includes/_user_link.html" with linked_user=topic.author %}
             <span class="forum-topic-date-separator">·</span>
             Créé <time datetime="{{ topic.created_at|date:'c' }}">{{ topic.created_at|date:"j M Y, H:i" }}</time>
             <span class="forum-topic-date-separator">·</span>
@@ -63,7 +63,7 @@
             {% for tag in topic.tags.all %}<span class="badge rounded-pill text-bg-light">{{ tag.name }}</span>{% endfor %}
           </div>
         </div>
-      </a>
+      </article>
     {% empty %}
       <div class="card border-0 shadow-sm"><div class="card-body py-4 text-center">
         <h2 class="h5">Aucun sujet pour le moment</h2>

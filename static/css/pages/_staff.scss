@@ -1,0 +1,212 @@
+.staff-area {
+  .staff-dashboard {
+    --staff-card-radius: 0.35rem;
+  }
+
+  .staff-dashboard .staff-hero {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--bc-border);
+    border-radius: var(--staff-card-radius);
+    background: var(--bc-surface);
+    box-shadow: none;
+  }
+
+  .staff-dashboard .staff-hero__eyebrow {
+    margin-bottom: 0.55rem;
+    color: var(--bc-accent);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+  }
+
+  .staff-dashboard .staff-hero h1 {
+    margin-bottom: 0.7rem;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    line-height: 1.1;
+  }
+
+  .staff-dashboard .staff-hero .btn {
+    flex-shrink: 0;
+    border-radius: 0.35rem;
+  }
+
+  .staff-dashboard .staff-section-title {
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--bc-accent);
+    font-size: 1.2rem;
+  }
+
+  .staff-dashboard .staff-stat {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--staff-card-radius);
+    box-shadow: none;
+  }
+
+  .staff-dashboard .staff-stat__value {
+    margin-bottom: 0.65rem;
+    font-size: clamp(1.7rem, 3vw, 2rem);
+    letter-spacing: -0.035em;
+  }
+
+  .staff-dashboard .staff-stat a {
+    margin-top: auto;
+    color: var(--bc-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .staff-dashboard .staff-stat a:hover,
+  .staff-dashboard .staff-stat a:focus-visible {
+    color: var(--bc-primary-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .staff-dashboard .staff-tool {
+    border-radius: var(--staff-card-radius);
+    box-shadow: none;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .staff-dashboard .staff-tool:hover,
+  .staff-dashboard .staff-tool:focus-visible {
+    transform: none;
+  }
+
+  .staff-dashboard .staff-tool h3 {
+    color: var(--bc-text);
+    font-weight: 650;
+  }
+
+  .staff-dashboard .staff-tool p {
+    color: var(--bc-muted) !important;
+    line-height: 1.55;
+  }
+
+  .staff-dashboard .staff-tool > .fw-semibold {
+    color: var(--bc-primary);
+  }
+
+  .staff-dashboard .staff-tool__icon {
+    border: 1px solid var(--bc-border);
+    border-radius: 0.35rem;
+  }
+
+  .staff-hero {
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--bc-border);
+  }
+
+  .staff-hero__eyebrow {
+    margin-bottom: 0.65rem;
+    color: var(--bc-accent);
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+
+  .staff-hero h1 {
+    margin-bottom: 0.65rem;
+    color: var(--bc-text);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  .staff-hero p {
+    max-width: 42rem;
+    color: var(--bc-muted);
+    line-height: 1.6;
+  }
+
+  .staff-stat,
+  .staff-tool {
+    height: 100%;
+    border: 1px solid var(--bc-border);
+    border-radius: 0.35rem;
+    background: var(--bc-surface);
+    box-shadow: none;
+  }
+
+  .staff-stat {
+    padding: 1.1rem 1.2rem;
+  }
+
+  .staff-stat__value {
+    margin-bottom: 0.4rem;
+    color: var(--bc-text);
+    font-size: 1.8rem;
+    font-weight: 650;
+    line-height: 1.15;
+  }
+
+  .staff-tool {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    color: var(--bc-text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .staff-tool:hover,
+  .staff-tool:focus-visible {
+    border-color: var(--bc-primary);
+    background: var(--bc-surface-raised);
+    color: var(--bc-text);
+  }
+
+  .staff-tool__icon {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    place-items: center;
+    border-radius: 0.35rem;
+    background: var(--bc-surface-tint);
+    color: var(--bc-primary);
+    font-size: 1.2rem;
+  }
+
+  .staff-tool p {
+    flex: 1;
+  }
+
+  .staff-section-title {
+    color: var(--bc-text);
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .staff-page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .staff-page-header h1 {
+    margin-bottom: 0.35rem;
+    color: var(--bc-text);
+    font-size: 1.75rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  .card-header.bg-light {
+    background-color: var(--bc-surface-tint) !important;
+    color: var(--bc-text);
+  }
+
+  .nav-pills .nav-link {
+    color: var(--bc-muted);
+  }
+
+  .nav-pills .nav-link.active {
+    background-color: var(--bc-primary);
+    color: var(--bc-primary-contrast);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .staff-area .staff-tool {
+    transition: none;
+  }
+}

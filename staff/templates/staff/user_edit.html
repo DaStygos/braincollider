@@ -1,0 +1,15 @@
+{% extends "base_generic.html" %}
+{% block title %}{% if account %}Modifier le compte{% else %}Créer un compte{% endif %}{% endblock %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'staff:user_management' %}">← Retour aux comptes</a></div>
+<div class="row justify-content-center"><div class="col-12 col-xl-9"><div class="card border-0 shadow-sm"><div class="card-header bg-light"><h1 class="h4 mb-0">{% if account %}Modifier {{ account.username }}{% else %}Créer un compte{% endif %}</h1></div><div class="card-body p-4">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {% if user_form.non_field_errors or profile_form.non_field_errors %}<div class="alert alert-danger">{{ user_form.non_field_errors }}{{ profile_form.non_field_errors }}</div>{% endif %}
+    <h2 class="h6 text-uppercase text-muted">Compte</h2>
+    {% for field in user_form %}<div class="mb-3{% if field.field.widget.input_type == 'checkbox' %} form-check{% endif %}">{% if field.field.widget.input_type == 'checkbox' %}{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}
+    <hr><h2 class="h6 text-uppercase text-muted">Profil</h2>
+    {% for field in profile_form %}<div class="mb-3 form-check">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}
+    <div class="d-flex justify-content-end gap-2"><a class="btn btn-outline-secondary" href="{% url 'staff:user_management' %}">Annuler</a><button class="btn btn-primary" type="submit">Enregistrer le compte</button></div>
+  </form>
+</div></div></div></div>
+{% endblock %}

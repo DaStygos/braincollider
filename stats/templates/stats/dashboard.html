@@ -10,23 +10,23 @@
 <style>
   .stats-shell {
     background: linear-gradient(180deg, color-mix(in srgb, var(--bc-surface) 65%, transparent), transparent);
-    border-radius: 1.1rem;
+    border-radius: 0;
   }
 
   .stats-card {
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 0.18s ease;
     border: 1px solid var(--bc-border);
   }
 
   .stats-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0.85rem 1.6rem rgba(15, 23, 42, 0.08);
+    transform: none;
+    box-shadow: none;
   }
 
   .stats-icon {
     width: 42px;
     height: 42px;
-    border-radius: 12px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -55,7 +55,7 @@
     color: var(--bc-muted);
     font-weight: 600;
     padding: 0.8rem 1rem;
-    border-radius: 0.8rem 0.8rem 0 0;
+    border-radius: 0;
   }
 
   .nav-tabs .nav-link.active {
@@ -88,7 +88,7 @@
   }
 
   .tooltip-inner {
-    border-radius: .75rem;
+    border-radius: 4px;
     padding: .55rem .75rem;
   }
 </style>

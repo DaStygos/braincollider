@@ -1,9 +1,13 @@
+from datetime import timedelta
+
 from django.contrib.auth.models import User
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from problems.models import Problem, Submission
-from .models import ProblemSuggestion
+from forum.models import Topic
+from .models import ProblemSuggestion, UserModerationAction
 
 
 class PendingSubmissionsAccessTests(TestCase):
@@ -57,7 +61,7 @@ class PendingSubmissionsAccessTests(TestCase):
     def test_reviewer_only_sees_open_submissions_for_solved_problems(self):
         self.client.force_login(self.reviewer)
 
-        response = self.client.get(reverse("staff:pending_submissions"))
+        response = self.client.get(reverse("reviews:pending_submissions"))
 
         self.assertContains(response, self.accessible_submission.problem.title)
         self.assertNotContains(response, self.hidden_submission.problem.title)
@@ -91,7 +95,7 @@ class PendingSubmissionsAccessTests(TestCase):
         )
         self.client.force_login(self.reviewer)
 
-        response = self.client.get(reverse("staff:pending_submissions"))
+        response = self.client.get(reverse("reviews:pending_submissions"))
 
         self.assertNotContains(response, self.hidden_submission.problem.title)
 
@@ -108,7 +112,7 @@ class PendingSubmissionsAccessTests(TestCase):
         )
         self.client.force_login(self.reviewer)
 
-        response = self.client.get(reverse("staff:pending_submissions"))
+        response = self.client.get(reverse("reviews:pending_submissions"))
 
         self.assertEqual(response.context["rows"], [])
         self.assertEqual(
@@ -199,7 +203,7 @@ class PendingSubmissionsAccessTests(TestCase):
         )
         self.client.force_login(self.reviewer)
 
-        response = self.client.get(reverse("staff:pending_submissions"))
+        response = self.client.get(reverse("reviews:pending_submissions"))
 
         self.assertContains(response, "Historique de vos corrections")
         self.assertEqual(len(response.context["history_rows"]), 1)
@@ -222,7 +226,7 @@ class PendingSubmissionsAccessTests(TestCase):
     def test_staff_sees_everything(self):
         self.client.force_login(self.staff_user)
 
-        response = self.client.get(reverse("staff:pending_submissions"))
+        response = self.client.get(reverse("reviews:pending_submissions"))
 
         self.assertContains(response, self.accessible_submission.problem.title)
         self.assertContains(response, self.hidden_submission.problem.title)
@@ -231,7 +235,7 @@ class PendingSubmissionsAccessTests(TestCase):
         self.client.force_login(self.staff_user)
 
         response = self.client.get(
-            reverse("staff:pending_submissions"),
+            reverse("reviews:pending_submissions"),
             {"q": self.accessible_submission.problem.title},
         )
 
@@ -359,3 +363,96 @@ class PendingSubmissionsAccessTests(TestCase):
         self.assertTrue(
             self.reviewer.notification_set.filter(message__contains="rejetée").exists()
         )
+
+
+class UserModerationTests(TestCase):
+    def setUp(self):
+        self.staff_user = User.objects.create_user(
+            username="moderator", password="password123", is_staff=True
+        )
+        self.member = User.objects.create_user(username="member", password="password123")
+        self.problem = Problem.objects.create(
+            title="Problem", statement="Statement", solution="Solution",
+            category="autre", difficulty=1,
+        )
+
+    def test_staff_can_issue_warning_and_temporary_mute(self):
+        self.client.force_login(self.staff_user)
+        response = self.client.post(
+            reverse("staff:user_moderation", args=[self.member.pk]),
+            {"kind": "warning", "reason": "Merci de rester courtois.", "duration_days": ""},
+        )
+        self.assertRedirects(response, reverse("staff:user_moderation", args=[self.member.pk]))
+        warning = self.member.moderation_actions.get(kind="warning")
+        self.assertIsNone(warning.expires_at)
+
+        response = self.client.post(
+            reverse("staff:user_moderation", args=[self.member.pk]),
+            {"kind": "forum_mute", "reason": "Échanges abusifs.", "duration_days": "3"},
+        )
+        self.assertRedirects(response, reverse("staff:user_moderation", args=[self.member.pk]))
+        mute = self.member.moderation_actions.get(kind="forum_mute")
+        self.assertGreater(mute.expires_at, timezone.now() + timedelta(days=2))
+        self.assertEqual(self.member.notification_set.count(), 2)
+
+    def test_forum_mute_blocks_new_topics(self):
+        UserModerationAction.objects.create(
+            user=self.member,
+            issued_by=self.staff_user,
+            kind="forum_mute",
+            reason="Spam.",
+            expires_at=timezone.now() + timedelta(days=2),
+        )
+        self.client.force_login(self.member)
+
+        response = self.client.post(
+            reverse("forum:topic_create"),
+            {"title": "Blocked topic", "description": "Should not publish"},
+        )
+
+        self.assertRedirects(response, reverse("forum:topic_list"))
+        self.assertFalse(Topic.objects.filter(title="Blocked topic").exists())
+
+    def test_contribution_restriction_blocks_submissions_and_suggestions(self):
+        UserModerationAction.objects.create(
+            user=self.member,
+            issued_by=self.staff_user,
+            kind="contribution_restriction",
+            reason="Repeated abuse.",
+            expires_at=timezone.now() + timedelta(days=2),
+        )
+        self.client.force_login(self.member)
+
+        response = self.client.post(
+            reverse("problems:problem_detail", args=[self.problem.pk]),
+            {"answer": "42"},
+        )
+        self.assertRedirects(response, reverse("problems:problem_detail", args=[self.problem.pk]))
+        self.assertFalse(Submission.objects.filter(user=self.member).exists())
+
+        response = self.client.post(
+            reverse("staff:suggest_problem"),
+            {"title": "Blocked suggestion", "statement": "No", "category": "autre", "difficulty": 1},
+        )
+        self.assertRedirects(response, reverse("problems:index"))
+        self.assertFalse(ProblemSuggestion.objects.filter(title="Blocked suggestion").exists())
+
+    def test_staff_can_revoke_a_mute(self):
+        mute = UserModerationAction.objects.create(
+            user=self.member,
+            issued_by=self.staff_user,
+            kind="forum_mute",
+            reason="Spam.",
+            expires_at=timezone.now() + timedelta(days=2),
+        )
+        self.client.force_login(self.staff_user)
+
+        response = self.client.post(
+            reverse("staff:user_moderation", args=[self.member.pk]),
+            {"revoke_action": str(mute.pk)},
+        )
+
+        self.assertRedirects(response, reverse("staff:user_moderation", args=[self.member.pk]))
+        mute.refresh_from_db()
+        self.assertEqual(mute.revoked_by, self.staff_user)
+        self.assertIsNotNone(mute.revoked_at)

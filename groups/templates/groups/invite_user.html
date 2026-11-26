@@ -41,9 +41,7 @@
         <ul class="list-group list-group-flush">
           {% for member in group.get_members %}
           <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
-            <a href="{% url 'accounts:public_profile' member.username %}" class="text-decoration-none">
-              {{ member.username }}
-            </a>
+            {% include "includes/_user_link.html" with linked_user=member %}
             {% if member.id in admin_user_ids %}
             <span class="badge bg-secondary">Admin</span>
             {% endif %}
