@@ -98,61 +98,57 @@ def legal_notice(request):
     return _render_static_page(
         request,
         "Mentions légales",
-        "Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN).",
+        "Informations relatives à l’édition et à l’hébergement du service.",
         [
             {
-                "title": "Éditeur du site",
+                "title": "Éditeur et responsable de publication",
                 "content": (
-                    "Le site braincollider.com est édité à titre personnel, à des fins non commerciales, par Ulysse Larger. "
-                    "Éditeur non professionnel — particulier."
+                    "Le site braincollider.com est édité à titre personnel et non professionnel par Ulysse Larger. "
+                    "Adresse de contact : contact@braincollider.com. La personne responsable de la publication est l’éditeur."
+                ),
+            },
+            {
+                "title": "Hébergement",
+                "content": (
+                    "Le site est hébergé par DigitalOcean LLC, "
+                    "101 Avenue of the Americas, 10th Floor, New York, NY 10013, États-Unis."
                 ),
             },
             {
                 "title": "Objet du site",
                 "content": (
-                    "Braincollider est une plateforme éducative gratuite dédiée à la préparation aux olympiades de physique. "
-                    "Elle propose des problèmes, un classement et des profils publics. "
-                    "Le site n'a aucune vocation commerciale et l'accès à tous les contenus est libre et gratuit."
+                    "Braincollider est une plateforme éducative dédiée à l’entraînement en physique. "
+                    "Elle propose des problèmes, des outils de progression, un forum et des espaces de groupe. "
+                    "L’accès aux contenus est gratuit."
                 ),
             },
             {
                 "title": "Propriété intellectuelle",
                 "content": (
-                    "Les contenus pédagogiques publiés sur Braincollider sont originaux et rédigés par l'équipe éditoriale bénévole, "
-                    "sauf mention contraire. Ils sont mis à disposition sous licence Creative Commons CC BY-NC-SA 4.0 "
-                    "(Attribution — Pas d'utilisation commerciale — Partage dans les mêmes conditions)."
+                    "Les contenus pédagogiques originaux de l’équipe éditoriale sont proposés "
+                    "sous licence Creative Commons CC BY-NC-SA 4.0 (Attribution — Pas d’utilisation commerciale — Partage dans les mêmes conditions), "
+                    "sauf mention contraire. Les contenus de tiers restent soumis à leurs conditions propres."
                 ),
             },
             {
-                "title": "Données personnelles et RGPD",
+                "title": "Données personnelles",
                 "content": (
-                    "Braincollider collecte un pseudo, une adresse e-mail et des scores dans le cadre des comptes utilisateurs. "
-                    "Seuls le pseudo et le score sont publics. L'e-mail n'est jamais visible. "
-                    "Les données sont conservées tant que le compte est actif et supprimées sous 30 jours sur demande. "
-                    "Droits d'accès, rectification et suppression à exercer via contact@braincollider.com. "
-                    "Les utilisateurs de moins de 15 ans doivent disposer de l'accord d'un parent ou tuteur légal."
+                    "Les traitements de données sont décrits dans la politique de confidentialité. "
+                    "Les demandes relatives aux données peuvent être adressées à contact@braincollider.com."
                 ),
             },
             {
                 "title": "Cookies",
                 "content": (
-                    "Le site utilise uniquement deux cookies techniques strictement nécessaires : "
-                    "sessionid (maintien de la session) et csrftoken (protection CSRF). "
-                    "Ces cookies ne collectent aucune donnée de traçage et sont exemptés de consentement selon les lignes directrices de la CNIL."
+                    "Le service utilise des cookies nécessaires au fonctionnement des sessions et à la sécurité des formulaires. "
+                    "La politique de confidentialité détaille leur rôle."
                 ),
             },
             {
-                "title": "Responsabilité et liens externes",
+                "title": "Liens externes et contact",
                 "content": (
-                    "L'éditeur s'efforce de maintenir des informations exactes mais ne garantit pas l'exhaustivité des contenus. "
-                    "Le site peut contenir des liens vers des ressources externes dont l'éditeur ne contrôle pas le contenu."
-                ),
-            },
-            {
-                "title": "Affiliation avec les olympiades",
-                "content": (
-                    "Braincollider propose un entrainement ciblé pour les International Physics Olympiad (IPhO) et les Olympiades de Physique France (OPF), mais n'est affilié à aucune organisation officielle d'olympiades. "
-                    "La préparation française peut librement utiliser ces problèmes, sans autorisation préalable."
+                    "Les liens externes sont fournis à titre informatif et leur contenu relève de leurs éditeurs. "
+                    "Pour toute question ou signalement : contact@braincollider.com."
                 ),
             },
         ],
@@ -163,89 +159,90 @@ def privacy(request):
     return _render_static_page(
         request,
         "Politique de confidentialité",
-        "Cette politique décrit quelles données Braincollider collecte, pourquoi, et quels sont vos droits. Dernière mise à jour : octobre 2026.",
+        "Version du 26 novembre 2026. Cette politique décrit les données traitées par le service, leurs usages et vos droits.",
         [
             {
                 "title": "Responsable du traitement",
                 "content": (
-                    "Le responsable du traitement des données est Ulysse Larger, éditeur du site braincollider.com. "
+                    "Le responsable du traitement est l’éditeur de Braincollider, Ulysse Larger. "
                     "Pour toute question relative à vos données, contactez-nous à contact@braincollider.com."
                 ),
             },
             {
                 "title": "Données collectées",
                 "content": (
-                    "Lors de la création d'un compte, nous collectons : une adresse e-mail (identification et communication), "
-                    "un pseudo (affiché publiquement dans le classement), et un mot de passe (stocké chiffré, jamais lisible). "
-                    "En cours d'utilisation, nous enregistrons vos scores et votre progression sur les problèmes."
+                    "Le compte requiert un nom d’utilisateur et un mot de passe. Le mot de passe est stocké sous forme hachée par Django. "
+                    "L’adresse e-mail est facultative dans le parcours d’inscription, mais peut être enregistrée ou utilisée dans certains "
+                    "échanges avec le support. Le service enregistre les soumissions, résultats, progression et contenus que vous publiez "
+                    "(commentaires, sujets et réponses du forum, groupes). Les signalements transmis au support peuvent contenir une adresse e-mail. "
+                    "Des données techniques de requête peuvent également figurer dans les journaux d’hébergement et d’application."
                 ),
             },
             {
                 "title": "Finalité du traitement",
                 "content": (
-                    "Vos données sont utilisées exclusivement pour : la gestion de votre compte et de votre session, "
-                    "l'affichage du classement public, et le suivi de votre progression personnelle. "
-                    "Aucune donnée n'est utilisée à des fins publicitaires, commerciales ou de profilage."
+                    "Les données servent à fournir et sécuriser le compte, enregistrer la progression, afficher les fonctionnalités demandées, "
+                    "héberger les publications et traiter les signalements. Le pseudo et les résultats ne sont affichés dans les classements "
+                    "que si l’option correspondante est activée dans le profil. Aucune publicité ciblée n’est proposée par le site."
                 ),
             },
             {
                 "title": "Base légale",
                 "content": (
-                    "Le traitement repose sur l'exécution du contrat (CGU) que vous acceptez lors de votre inscription, "
-                    "conformément à l'article 6(1)(b) du RGPD. "
-                    "Pour les utilisateurs de moins de 15 ans, le traitement requiert le consentement d'un parent ou tuteur légal "
-                    "conformément à l'article 8 du RGPD et à la loi Informatique et Libertés."
+                    "La base légale dépend de la finalité : exécution du service demandé pour le compte et ses fonctions essentielles, "
+                    "consentement pour l’affichage facultatif dans le classement, et intérêt légitime pour la sécurité, la prévention des abus "
+                    "et le traitement des réclamations. En France, pour les traitements fondés sur le consentement dans le cadre d’un service "
+                    "en ligne, un enfant de moins de 15 ans doit consentir conjointement avec le titulaire de l’autorité parentale."
                 ),
             },
             {
                 "title": "Données rendues publiques",
                 "content": (
-                    "Seuls votre pseudo et vos scores figurent dans le classement public, visible par tous les visiteurs du site. "
-                    "Votre adresse e-mail n'est jamais affichée ni partagée. "
-                    "Vous pouvez choisir un pseudo ne permettant pas de vous identifier."
+                    "Lorsque vous activez l’option de classement, votre pseudo, votre profil et vos résultats associés peuvent être visibles "
+                    "par les visiteurs. Vous pouvez retirer cette option depuis votre profil. Le nom d’utilisateur reste visible sur les "
+                    "publications que vous choisissez de rendre publiques. N’utilisez pas d’information directement identifiante dans votre pseudo."
                 ),
             },
             {
                 "title": "Durée de conservation",
                 "content": (
-                    "Vos données sont conservées tant que votre compte est actif. "
-                    "En cas de demande de suppression, l'ensemble de vos données — y compris votre apparition dans le classement — "
-                    "est effacé dans un délai de 30 jours. "
-                    "Les données d'un compte inactif depuis plus de 3 ans pourront être supprimées après notification par e-mail."
+                    "Les données du compte sont conservées tant qu’il est actif. En cas de demande de suppression, les données du compte "
+                    "et son apparition dans le classement sont effacées dans un délai maximal de 30 jours. "
+                    "Les comptes inactifs depuis plus de trois ans peuvent être supprimés après notification par e-mail. "
+                    "Les journaux techniques et sauvegardes suivent leur cycle de rétention propre."
                 ),
             },
             {
                 "title": "Cookies",
                 "content": (
-                    "Le site utilise uniquement deux cookies techniques strictement nécessaires : "
-                    "sessionid (maintien de votre session connectée) et csrftoken (protection contre les attaques CSRF). "
-                    "Aucun cookie de traçage, publicitaire ou analytique n'est déposé. "
-                    "Ces cookies sont supprimés à la déconnexion ou à l'expiration de session."
+                    "Les cookies de session et de protection CSRF sont utilisés pour assurer la connexion et sécuriser les formulaires. "
+                    "Le cookie de session expire selon la configuration du service; il n’est pas nécessairement supprimé à la déconnexion. "
+                    "Les feuilles de style et bibliothèques Bootstrap, Bootstrap Icons et KaTeX sont chargées depuis cdn.jsdelivr.net; "
+                    "le navigateur contacte ce fournisseur et lui transmet les données techniques nécessaires à la requête, notamment "
+                    "l’adresse IP. Le site n’utilise pas d’outil analytique ou publicitaire."
                 ),
             },
             {
                 "title": "Hébergement et transfert de données",
                 "content": (
-                    "Le site est hébergé par DigitalOcean LLC (Société à responsabilité limitée de droit américain). "
-                    "Siege social : 101 Avenue of the Americas, 10th Floor, New York, NY 10013, États-Unis. Contact : digitalocean.com. "
-                    "Les serveurs sont situés dans l'Union européenne. Aucune donnée personnelle n'est transférée hors de l'UE. "
+                    "Le site est hébergé par DigitalOcean LLC (101 Avenue of the Americas, 10th Floor, New York, NY 10013, États-Unis). "
+                    "Les serveurs sont situés dans l’Union européenne. Aucune donnée personnelle n’est transférée hors de l’Union européenne."
                 ),
             },
             {
                 "title": "Vos droits",
                 "content": (
-                    "Conformément au RGPD (articles 15 à 22), vous disposez des droits suivants sur vos données : "
-                    "accès, rectification, effacement (droit à l'oubli), portabilité, limitation du traitement, et opposition. "
-                    "Pour exercer ces droits, envoyez une demande à contact@braincollider.com. "
-                    "En cas de réclamation non résolue, vous pouvez saisir la CNIL sur cnil.fr."
+                    "Selon les conditions prévues par le RGPD, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, "
+                    "la portabilité ou vous opposer à certains traitements. Pour retirer le consentement au classement, désactivez l’option "
+                    "dans votre profil. Pour exercer vos droits ou obtenir des précisions, écrivez à contact@braincollider.com. Vous pouvez "
+                    "également adresser une réclamation à la CNIL."
                 ),
             },
             {
                 "title": "Modifications de cette politique",
                 "content": (
-                    "Cette politique peut être mise à jour pour refléter des évolutions du site ou de la réglementation. "
-                    "En cas de modification substantielle, les utilisateurs disposant d'un compte seront informés par e-mail. "
-                    "La date de dernière mise à jour est indiquée en haut de cette page."
+                    "Cette politique est mise à jour lorsque les traitements changent. La date de version figure en haut de page. "
+                    "L’éditeur informera les utilisateurs par un moyen adapté lorsqu’une évolution importante l’exige."
                 ),
             },
         ],
@@ -256,97 +253,143 @@ def terms(request):
     return _render_static_page(
         request,
         "Conditions générales d'utilisation",
-        "En créant un compte ou en utilisant Braincollider, vous acceptez les présentes conditions. Dernière mise à jour : juin 2025.",
+        "Version du 26 novembre 2026. Les présentes conditions encadrent la création d’un compte et l’utilisation des fonctions interactives.",
         [
             {
                 "title": "Objet",
                 "content": (
-                    "Les présentes conditions générales d'utilisation (CGU) régissent l'accès et l'utilisation du site braincollider.com, "
-                    "plateforme éducative gratuite de préparation aux olympiades de physique, éditée par Ulysse Larger. "
-                    "L'utilisation du site vaut acceptation sans réserve des présentes CGU."
+                    "Les présentes CGU régissent l’accès à Braincollider, service éducatif édité par Ulysse Larger. "
+                    "La création d’un compte suppose leur acceptation explicite. Les visiteurs sans compte restent soumis aux règles "
+                    "applicables à la consultation du site. Le règlement d’usage complète les présentes CGU."
                 ),
             },
             {
                 "title": "Accès au site",
                 "content": (
-                    "L'accès aux problèmes et au classement est libre et gratuit, sans création de compte. "
-                    "La création d'un compte est nécessaire pour enregistrer sa progression et apparaître au classement. "
-                    "Les utilisateurs de moins de 15 ans doivent disposer de l'accord d'un parent ou tuteur légal. "
-                    "Braincollider se réserve le droit de suspendre ou interrompre l'accès au site à tout moment, sans préavis."
+                    "La consultation des contenus publics est libre. Un compte est requis pour enregistrer sa progression, publier ou utiliser "
+                    "certaines fonctions. Le service peut être interrompu pour maintenance, sécurité ou évolution. En cas d’interruption durable, "
+                    "l’éditeur s’efforcera d’en informer les utilisateurs par un moyen approprié."
                 ),
             },
             {
                 "title": "Création de compte",
                 "content": (
-                    "Chaque utilisateur ne peut disposer que d'un seul compte. "
-                    "Vous êtes responsable de la confidentialité de vos identifiants et de toute activité réalisée depuis votre compte. "
-                    "En cas de compromission de votre compte, vous vous engagez à en informer l'équipe sans délai à contact@braincollider.com. "
-                    "Le pseudo choisi doit être décent et ne pas usurper l'identité d'une autre personne."
+                    "Vous devez fournir des informations de compte exactes, protéger vos identifiants et signaler toute utilisation non autorisée "
+                    "à contact@braincollider.com. Les comptes multiples destinés à contourner une sanction ou fausser les classements sont interdits. "
+                    "Le nom d’utilisateur ne doit pas usurper une identité ni enfreindre les droits d’autrui."
                 ),
             },
             {
                 "title": "Profils publics et classement",
                 "content": (
-                    "En créant un compte, vous acceptez que votre pseudo et vos scores soient affichés publiquement dans le classement, "
-                    "visible par tous les visiteurs du site, y compris les non-inscrits. "
-                    "Vous pouvez à tout moment demander la suppression de votre compte, ce qui entraîne le retrait de votre "
-                    "apparition dans le classement et dans les bases de données sous 30 jours."
+                    "L’affichage dans le classement est facultatif et désactivé par défaut. Vous pouvez l’activer ou le retirer depuis les "
+                    "réglages de profil. Les contenus publiés dans le forum, commentaires et groupes peuvent rester visibles selon leur emplacement "
+                    "même si vous retirez cette option. Vous pouvez supprimer votre compte depuis les réglages; les effets sur les contenus associés "
+                    "sont précisées dans la politique de confidentialité."
                 ),
             },
             {
                 "title": "Contenu soumis par les utilisateurs",
                 "content": (
-                    "Les utilisateurs peuvent publier des commentaires et proposer des solutions aux problèmes, à condition d'en être les auteurs originaux. "
-                    "Vous êtes seul responsable des contenus que vous publiez. "
-                    "En publiant un contenu, vous accordez à Braincollider une licence gratuite, non exclusive, pour l'afficher sur le site. "
-                    "Sont interdits : les contenus hors-sujet, injurieux, discriminatoires, copiés sans attribution, "
-                    "ou constituant de la tromperie (fausses solutions, spoilers non signalés). "
-                    "L'équipe se réserve le droit de supprimer tout contenu sans préavis."
+                    "Vous conservez vos droits sur vos contributions et accordez à l’éditeur une autorisation non exclusive, gratuite et limitée "
+                    "à leur hébergement, affichage et diffusion dans les fonctions du service. Vous garantissez disposer des droits nécessaires. "
+                    "Le règlement d’usage précise les contenus interdits et le traitement des signalements."
                 ),
             },
             {
                 "title": "Intégrité du classement",
                 "content": (
-                    "Toute tentative de manipulation du classement est strictement interdite : "
-                    "création de plusieurs comptes, utilisation de scripts automatisés, partage de réponses pour gonfler un score, "
-                    "ou toute autre forme de triche. "
-                    "Tout compte en infraction pourra être supprimé immédiatement et sans préavis, "
-                    "sans recours possible auprès de l'éditeur."
+                    "Il est interdit de manipuler les scores, d’exploiter une faille, d’automatiser abusivement les interactions ou de contourner "
+                    "une mesure de modération. Les mesures sont prises selon la gravité, les éléments disponibles et les modalités du règlement."
                 ),
             },
             {
                 "title": "Propriété intellectuelle",
                 "content": (
-                    "Les problèmes, énoncés et solutions rédigés par l'équipe éditoriale sont mis à disposition "
-                    "sous licence Creative Commons CC BY-NC-SA 4.0. "
-                    "Vous pouvez les utiliser et les partager à condition de citer braincollider.com comme source, "
-                    "de ne pas en faire un usage commercial, et de redistribuer sous la même licence. "
-                    "Toute reproduction à des fins commerciales est interdite sans autorisation écrite préalable."
+                    "Les contenus pédagogiques originaux de l’équipe éditoriale sont proposés sous licence Creative Commons CC BY-NC-SA 4.0, "
+                    "sauf mention contraire. Cette licence autorise le partage et l’adaptation avec attribution, sans usage commercial et sous "
+                    "la même licence. Les contenus de tiers restent soumis à leurs conditions propres."
                 ),
             },
             {
                 "title": "Responsabilité",
                 "content": (
-                    "Braincollider est une plateforme éducative bénévole. Les contenus sont fournis à titre indicatif "
-                    "et peuvent comporter des erreurs. L'éditeur ne saurait être tenu responsable d'un préjudice "
-                    "lié à l'utilisation des ressources du site dans un cadre concours ou académique. "
-                    "Le site est fourni 'en l'état', sans garantie de disponibilité continue."
+                    "Les contenus pédagogiques sont fournis à des fins d’entraînement et peuvent comporter des erreurs. Ils ne remplacent pas "
+                    "les consignes d’un concours ou d’un établissement. Dans les limites prévues par la loi, l’éditeur ne garantit pas une disponibilité "
+                    "continue et ne peut exclure sa responsabilité lorsqu’elle ne peut légalement l’être."
                 ),
             },
             {
                 "title": "Modification des CGU",
                 "content": (
-                    "L'éditeur se réserve le droit de modifier les présentes CGU à tout moment. "
-                    "Les utilisateurs disposant d'un compte seront informés par e-mail de toute modification substantielle. "
-                    "La poursuite de l'utilisation du site après modification vaut acceptation des nouvelles CGU."
+                    "La date de version figure en tête de page. En cas de changement substantiel, l’éditeur indiquera la nouvelle version "
+                    "et pourra demander une nouvelle acceptation avant l’accès aux fonctions concernées."
                 ),
             },
             {
                 "title": "Droit applicable",
                 "content": (
-                    "Les présentes CGU sont soumises au droit français. "
-                    "En cas de litige, une solution amiable sera recherchée en priorité via contact@braincollider.com. "
-                    "À défaut, les tribunaux compétents seront saisis."
+                    "Les présentes conditions sont soumises au droit français, sous réserve des dispositions impératives applicables. "
+                    "Une réclamation peut être adressée à contact@braincollider.com. À défaut de résolution amiable, le litige relève des juridictions compétentes."
+                ),
+            },
+        ],
+    )
+
+
+def rules(request):
+    return _render_static_page(
+        request,
+        "Règlement d’usage et de communauté",
+        "Version du 26 novembre 2026. Ces règles s’appliquent aux commentaires, réponses, forums, groupes et échanges avec le service.",
+        [
+            {
+                "title": "Respect et sécurité",
+                "content": (
+                    "Sont interdits le harcèlement, les menaces, les propos haineux ou discriminatoires, l’usurpation d’identité, "
+                    "la divulgation d’informations personnelles sans autorisation, le spam et les sollicitations commerciales non autorisées. "
+                    "N’incluez pas de données personnelles sensibles dans votre pseudo ou vos publications."
+                ),
+            },
+            {
+                "title": "Contributions pédagogiques",
+                "content": (
+                    "Publiez des contenus pertinents pour l’apprentissage et respectez les droits d’auteur. Citez vos sources lorsque vous "
+                    "reprenez une idée ou un extrait. Ne publiez pas de solution copiée comme si elle était la vôtre. Signalez clairement "
+                    "les spoilers et évitez de révéler une solution complète lorsque l’espace est destiné à la discussion."
+                ),
+            },
+            {
+                "title": "Intégrité et sécurité du service",
+                "content": (
+                    "Il est interdit de falsifier les résultats, multiplier les comptes pour contourner une mesure, perturber le service, "
+                    "accéder sans autorisation à des données ou utiliser des scripts de façon abusive. Toute vulnérabilité doit être signalée "
+                    "de manière responsable à contact@braincollider.com, sans exploitation ni divulgation publique des données concernées."
+                ),
+            },
+            {
+                "title": "Signalement et modération",
+                "content": (
+                    "Vous pouvez signaler un contenu via les outils de signalement disponibles ou écrire à contact@braincollider.com en "
+                    "indiquant son emplacement et le motif. Les signalements sont examinés par l’équipe. Selon la situation, celle-ci peut "
+                    "demander une correction, retirer ou rendre inaccessible un contenu, adresser un avertissement, limiter temporairement "
+                    "certaines fonctions ou suspendre un compte. Une mesure urgente peut être prise sans préavis en cas de risque sérieux; "
+                    "l’utilisateur peut ensuite demander un réexamen à contact@braincollider.com."
+                ),
+            },
+            {
+                "title": "Contenus illicites et demandes urgentes",
+                "content": (
+                    "Pour un signalement précis, indiquez le contenu concerné, son URL ou son emplacement, les raisons du signalement et "
+                    "un moyen de réponse si vous le souhaitez. En cas de danger immédiat ou d’infraction grave, contactez les autorités compétentes; "
+                    "le signalement au site ne remplace pas cette démarche."
+                ),
+            },
+            {
+                "title": "Révision du règlement",
+                "content": (
+                    "Le règlement peut évoluer avec les fonctions du service. Les changements substantiels seront signalés aux utilisateurs "
+                    "et, lorsqu’ils modifient les conditions d’utilisation du compte, une nouvelle acceptation pourra être demandée."
                 ),
             },
         ],

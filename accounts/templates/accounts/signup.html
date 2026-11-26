@@ -70,6 +70,7 @@
                         <div>
                             <label for="id_accepted_terms" class="small">
                                 J'accepte les <a href="{% url 'core:terms' %}" class="text-decoration-none">Conditions Générales d'Utilisation</a>
+                                et le <a href="{% url 'core:rules' %}" class="text-decoration-none">règlement d’usage</a>
                                 <span class="text-danger fw-semibold">*</span>
                             </label>
                             {% if form.accepted_terms.errors %}

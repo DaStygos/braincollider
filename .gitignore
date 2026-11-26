@@ -30,3 +30,19 @@ node_modules/
 
 # Agents
 CODEX.md
+
+# AI / Codex / Agents
+.codex/
+.agents/
+AGENTS.md
+AGENTS.override.md
+CODEX.md
+CLAUDE.md
+GEMINI.md
+.claude/
+.cursor/
+.gemini/
+.windsurf/
+.cursorignore
+.aiignore
+.agentsignore

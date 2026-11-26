@@ -9,6 +9,27 @@ from core.rate_limits import rate_limit
 
 
 class CoreViewsTests(TestCase):
+    def test_legal_pages_and_usage_rules_are_available(self):
+        pages = {
+            "core:legal_notice": "Mentions légales",
+            "core:privacy": "Politique de confidentialité",
+            "core:terms": "Conditions générales",
+            "core:rules": "Règlement d’usage et de communauté",
+        }
+
+        for route, title in pages.items():
+            with self.subTest(route=route):
+                response = self.client.get(reverse(route))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, title)
+
+    def test_signup_and_footer_link_to_usage_rules(self):
+        signup = self.client.get(reverse("accounts:signup"))
+        home = self.client.get(reverse("core:home"))
+
+        self.assertContains(signup, reverse("core:rules"))
+        self.assertContains(home, reverse("core:rules"))
+
     def test_pages_send_nonce_based_content_security_policy(self):
         response = self.client.get(reverse("core:home"))
         body = response.content.decode()
