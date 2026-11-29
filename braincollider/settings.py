@@ -1,6 +1,8 @@
 import os
-from dotenv import load_dotenv
 import logging
+
+import dj_database_url
+from dotenv import load_dotenv
 
 """
 Django settings for braincollider project.
@@ -94,6 +96,7 @@ INSTALLED_APPS = [
     "stats",
     "groups",
     "forum",
+    "training",
 ]
 
 MIDDLEWARE = [
@@ -132,10 +135,10 @@ WSGI_APPLICATION = "braincollider.wsgi.application"
 # https://docs.djangoproject.com/en/dev/ref/settings/#databases
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
 }
 
 
@@ -174,8 +177,6 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/dev/howto/static-files/
-
-STATIC_URL = "static/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/dev/ref/settings/#default-auto-field

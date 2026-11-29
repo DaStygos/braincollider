@@ -14,6 +14,7 @@ from problems.models import (
     SubmissionComment,
     submission_score_expression,
 )
+from training.models import ExerciseCompletion
 
 
 def _daily_series(start_date, days, rows, value_key):
@@ -32,7 +33,9 @@ def dashboard(request):
     day_range = [start_date + timedelta(days=offset) for offset in range(days)]
 
     total_users = User.objects.count()
-    active_users = User.objects.filter(submission__isnull=False).distinct().count()
+    active_users = User.objects.filter(
+        Q(submission__isnull=False) | Q(exercise_completions__isnull=False)
+    ).distinct().count()
     new_users_30d = User.objects.filter(date_joined__date__gte=start_date).count()
 
     total_problems = Problem.objects.count()
@@ -49,6 +52,9 @@ def dashboard(request):
 
     total_points = Submission.objects.filter(accepted_filter).aggregate(
         total=Coalesce(Sum(submission_score_expression()), 0)
+    )["total"]
+    total_points += ExerciseCompletion.objects.aggregate(
+        total=Coalesce(Sum("points_awarded"), 0)
     )["total"]
 
     top_problems = list(
@@ -121,6 +127,7 @@ def dashboard(request):
             ),
             "activity_labels": activity_labels,
             "activity_points": activity_points,
+            "activity_series": list(zip(activity_labels, activity_points)),
             "activity_corrections": activity_corrections,
             "top_problems": top_problems,
             "category_rows": [

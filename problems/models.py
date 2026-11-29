@@ -60,6 +60,13 @@ class Problem(models.Model):
     difficulty = models.PositiveSmallIntegerField(choices=DIFFICULTY_CHOICES, default=1)
     total_submissions = models.PositiveIntegerField(default=0)
     correct_submissions = models.PositiveIntegerField(default=0)
+    prerequisites = models.ManyToManyField(
+        "training.Chapter",
+        blank=True,
+        related_name="unlocked_problems",
+        db_table="problems_problem_chapter_prerequisites",
+    )
+    is_archived = models.BooleanField(default=False)
 
     def __str__(self):
         return self.title

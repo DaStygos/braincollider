@@ -1,0 +1,70 @@
+{% extends "base_generic.html" %}
+{% load custom_tags %}
+{% block title %}{{ contest.title }}{% endblock %}
+{% block content %}
+{% include "includes/_page_header.html" with title=contest.title subtitle=contest.description %}
+{% include "training/_training_nav.html" %}
+<p class="text-muted">Période : {{ contest.starts_at|date:"d/m/Y H:i" }} – {{ contest.ends_at|date:"d/m/Y H:i" }}. Score minimal : {{ contest.minimum_score }} points.</p>
+{% if not user.is_authenticated %}
+<div class="alert alert-info"><a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">Connectez-vous</a> pour participer.</div>
+{% elif not can_participate %}
+<div class="alert alert-warning">Votre score actuel ne remplit pas encore la condition de participation. Continuez votre parcours et vos problèmes pour atteindre {{ contest.minimum_score }} points.</div>
+{% endif %}
+<div class="d-grid gap-3">
+  {% for problem in contest.problems.all %}
+  <section class="card training-card border-0 shadow-sm">
+    <div class="card-body">
+      <h2 class="h5"><a href="{% url 'problems:problem_detail' problem.pk %}">{{ problem.title }}</a></h2>
+      <div class="math-render-pending mb-3">{{ problem.statement|linebreaks_preserve_latex }}</div>
+      {% if user.is_authenticated %}
+        {% with submission=submissions|dict_key:problem.pk %}
+          {% if submission %}
+          <p class="small">Votre solution : {% if submission.status == 'reviewed' %}{{ submission.score }}/7{% else %}en attente de correction{% endif %}</p>
+          {% if submission.status == 'reviewed' and submission.correction %}
+          <div class="border-start border-3 ps-3 mb-3 math-render-pending">{{ submission.correction|linebreaks_preserve_latex }}</div>
+          {% endif %}
+          {% endif %}
+          {% if contest.is_open and can_participate %}
+          <form method="post" action="{% url 'training:submit_contest_solution' contest.slug problem.pk %}">
+            {% csrf_token %}
+            <label class="form-label" for="contest-answer-{{ problem.pk }}">{% if submission %}Mettre à jour votre solution{% else %}Votre solution{% endif %}</label>
+            <textarea class="form-control mb-2" id="contest-answer-{{ problem.pk }}" name="answer" rows="5" minlength="20" maxlength="20000" required>{% if submission %}{{ submission.answer }}{% endif %}</textarea>
+            <button type="submit" class="btn btn-primary">Enregistrer la solution</button>
+          </form>
+          {% endif %}
+          {% if show_ranking %}
+            {% with solutions=public_solutions|dict_key:problem.pk %}
+              {% for solution in solutions %}
+              <details class="mt-3">
+                <summary>Lire la solution de {% include "includes/_user_link.html" with linked_user=solution.user %}</summary>
+                <div class="math-render-pending mt-2">{{ solution.answer|linebreaks_preserve_latex }}</div>
+              </details>
+              {% endfor %}
+            {% endwith %}
+          {% endif %}
+        {% endwith %}
+      {% elif show_ranking %}
+        {% with solutions=public_solutions|dict_key:problem.pk %}
+          {% for solution in solutions %}
+          <details class="mt-3">
+            <summary>Lire la solution de {% include "includes/_user_link.html" with linked_user=solution.user %}</summary>
+            <div class="math-render-pending mt-2">{{ solution.answer|linebreaks_preserve_latex }}</div>
+          </details>
+          {% endfor %}
+        {% endwith %}
+      {% endif %}
+    </div>
+  </section>
+  {% empty %}<p class="text-muted">Aucun problème n’est associé à ce concours.</p>{% endfor %}
+</div>
+{% if show_ranking %}
+<section class="mt-5">
+  <h2 class="h4">Classement final</h2>
+  <ol>
+    {% for row in ranking %}
+    <li><a href="{% url 'accounts:public_profile' row.user__username %}">{{ row.user__username }}</a> — {{ row.total }} points ({{ row.solved }} problème{{ row.solved|pluralize }} noté{{ row.solved|pluralize }} 7/7)</li>
+    {% empty %}<li>Les corrections ne sont pas encore terminées.</li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}

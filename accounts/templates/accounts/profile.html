@@ -7,6 +7,7 @@
 {% load static %}
 
 {% include "includes/_page_header.html" with title=user.username subtitle=user.email meta="Profil personnel et historique des soumissions" %}
+{% include "includes/_progress_nav.html" %}
 
 <div class="row g-4 align-items-start">
 
@@ -70,7 +71,22 @@
             <button type="button" class="btn btn-outline-secondary active" data-days="0">Tout</button>
           </div>
         </div>
-        <canvas id="scoreChart"></canvas>
+        <div class="profile-chart-frame" data-score-chart-labels="{{ chart_labels }}" data-score-chart-values="{{ chart_data }}">
+          <canvas id="scoreChart" role="img" aria-label="Graphique des points cumulés au fil du temps" aria-describedby="score-chart-data-summary"></canvas>
+          <p id="scoreChartEmpty" class="chart-empty" role="status" hidden>
+            Votre progression apparaîtra ici dès que des points auront été attribués.
+          </p>
+        </div>
+        <details class="mt-3">
+          <summary id="score-chart-data-summary">Consulter les données de progression</summary>
+          <div class="table-responsive mt-2">
+            <table class="table table-sm mb-0">
+              <caption class="visually-hidden">Points cumulés enregistrés pour votre progression</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Points cumulés</th></tr></thead>
+              <tbody>{% for date, score in chart_points %}<tr><th scope="row">{{ date }}</th><td>{{ score }}</td></tr>{% empty %}<tr><td colspan="2">Aucune donnée de progression pour le moment.</td></tr>{% endfor %}</tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -89,13 +105,13 @@
       </div>
       <div class="card-body p-0">
         <div class="table-responsive">
-          <table class="table table-hover table-striped mb-0 align-middle">
+          <table class="table table-hover table-striped mb-0 align-middle profile-submissions-table">
             <thead class="table-light">
               <tr>
-                <th class="ps-4">Problème</th>
-                <th class="text-center" style="width: 160px;">Difficulté</th>
-                <th class="text-center" style="width: 80px;">Statut</th>
-                <th class="text-center pe-4" style="width: 120px;">Score</th>
+                <th scope="col" class="ps-4">Problème</th>
+                <th scope="col" class="text-center profile-submissions-table__difficulty">Difficulté</th>
+                <th scope="col" class="text-center profile-submissions-table__status">Statut</th>
+                <th scope="col" class="text-center pe-4 profile-submissions-table__score">Score</th>
               </tr>
             </thead>
             <tbody>
@@ -116,13 +132,14 @@
 <script nonce="{{ request.csp_nonce }}">
   const ctx = document.getElementById('scoreChart');
   const primaryColor = getComputedStyle(document.documentElement)
-    .getPropertyValue('--bs-primary').trim() || '#4b5bdc';
+    .getPropertyValue('--bc-primary').trim();
   const themeStyles = getComputedStyle(document.documentElement);
   const chartTextColor = themeStyles.getPropertyValue('--bc-text').trim();
   const chartBorderColor = themeStyles.getPropertyValue('--bc-border').trim();
 
-  const rawLabels = {{ chart_labels|safe }};
-  const rawData   = {{ chart_data|safe }};
+  const chartFrame = document.querySelector('.profile-chart-frame');
+  const rawLabels = JSON.parse(chartFrame.dataset.scoreChartLabels);
+  const rawData = JSON.parse(chartFrame.dataset.scoreChartValues);
   const allPoints = rawLabels.map((d, i) => ({ x: new Date(d), y: rawData[i] }));
 
   function filterPoints(days) {
@@ -135,6 +152,12 @@
     return lastBefore ? [{ x: cutoff, y: lastBefore.y }, ...filtered] : filtered;
   }
 
+  const hasSubmissions = {{ total_submissions }} > 0;
+  if (!allPoints.length || !hasSubmissions) {
+    ctx.hidden = true;
+    document.getElementById('scoreChartEmpty').hidden = false;
+    document.getElementById('chart-range-btns').hidden = true;
+  } else {
   const chart = new Chart(ctx, {
     type: 'line',
     data: {
@@ -209,5 +232,6 @@
       chart.update();
     });
   });
+  }
 </script>
 {% endblock %}

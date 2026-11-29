@@ -18,7 +18,7 @@ Braincollider supporte deux thèmes via `data-theme="light"` et `data-theme="dar
 
 ## 2. Géométrie, Typographie & Composants
 - **Police** : `Inter, ui-sans-serif, system-ui, sans-serif`.
-- **Rayons & Ombres** : Les cartes, boutons, inputs et panneaux utilisent un radius sobre de `0.35rem` sans ombres portées lourdes (`box-shadow: none`).
+- **Rayons & Ombres** : Les cartes et panneaux utilisent un rayon de `0.9rem` avec l’ombre de thème `var(--bc-shadow)`. Les boutons et champs utilisent des rayons de `0.65rem` et `0.6rem` respectivement. Les composants qui ont besoin d’angles plus serrés peuvent définir leur rayon localement.
 - **Partials réutilisables (`templates/includes/`)** :
   - `_page_header.html` pour les en-têtes de page
   - `_card_header.html` pour les en-têtes de cartes

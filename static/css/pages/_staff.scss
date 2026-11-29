@@ -1,6 +1,6 @@
 .staff-area {
   .staff-dashboard {
-    --staff-card-radius: 0.35rem;
+    --staff-card-radius: var(--bc-radius-card);
   }
 
   .staff-dashboard .staff-hero {
@@ -8,7 +8,7 @@
     border: 1px solid var(--bc-border);
     border-radius: var(--staff-card-radius);
     background: var(--bc-surface);
-    box-shadow: none;
+    box-shadow: var(--bc-shadow-sm);
   }
 
   .staff-dashboard .staff-hero__eyebrow {
@@ -27,7 +27,7 @@
 
   .staff-dashboard .staff-hero .btn {
     flex-shrink: 0;
-    border-radius: 0.35rem;
+    border-radius: var(--bc-radius-button);
   }
 
   .staff-dashboard .staff-section-title {
@@ -90,7 +90,7 @@
 
   .staff-dashboard .staff-tool__icon {
     border: 1px solid var(--bc-border);
-    border-radius: 0.35rem;
+    border-radius: var(--bc-radius-card);
   }
 
   .staff-hero {
@@ -125,7 +125,7 @@
     border: 1px solid var(--bc-border);
     border-radius: 0.35rem;
     background: var(--bc-surface);
-    box-shadow: none;
+    box-shadow: var(--bc-shadow-sm);
   }
 
   .staff-stat {
@@ -161,7 +161,7 @@
     width: 2.65rem;
     height: 2.65rem;
     place-items: center;
-    border-radius: 0.35rem;
+    border-radius: var(--bc-radius-control);
     background: var(--bc-surface-tint);
     color: var(--bc-primary);
     font-size: 1.2rem;

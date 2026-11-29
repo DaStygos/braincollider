@@ -16,6 +16,8 @@ from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from core.rate_limits import rate_limit
 from staff.moderation import contribution_restriction_message
+from core.physics_reference import PROBLEM_CATEGORY_SECTION
+from training.views import _accessible_chapter_ids
 
 
 def login_required_for_post(view):
@@ -72,6 +74,13 @@ def _get_submission_status_sets(user):
 
 def index(request):
     problems = Problem.objects.all()
+    _, completed_chapters = _accessible_chapter_ids(request.user)
+    visible_problem_ids = []
+    for candidate in Problem.objects.prefetch_related("prerequisites"):
+        required = {chapter.pk for chapter in candidate.prerequisites.all()}
+        if required.issubset(completed_chapters):
+            visible_problem_ids.append(candidate.pk)
+    problems = problems.filter(pk__in=visible_problem_ids)
     correct_problems, wrong_problems, pending_problems = _get_submission_status_sets(
         request.user
     )
@@ -154,6 +163,11 @@ def toggle_saved_problem(request, pk):
 @rate_limit("problem-submission", limit=30, period=60 * 60, methods={"POST"})
 def problem_detail(request, pk):
     problem = get_object_or_404(Problem, pk=pk)
+    _, completed_chapters = _accessible_chapter_ids(request.user)
+    required_chapters = set(problem.prerequisites.values_list("pk", flat=True))
+    if not required_chapters.issubset(completed_chapters):
+        messages.info(request, "Terminez les chapitres prérequis pour accéder à ce problème.")
+        return redirect("training:chapters")
     # Récupère la soumission la plus récente de l'utilisateur pour ce problème.
     submission = None
     if request.user.is_authenticated:
@@ -164,6 +178,9 @@ def problem_detail(request, pk):
         )
 
     if request.method == "POST":
+        if problem.is_archived:
+            messages.info(request, "Ce problème est archivé et ne reçoit plus de nouvelles soumissions.")
+            return redirect("problems:problem_detail", pk=problem.pk)
         restriction = contribution_restriction_message(request.user)
         if restriction:
             messages.error(request, restriction)
@@ -233,8 +250,10 @@ def problem_detail(request, pk):
         "problems/problem_detail.html",
         {
             "problem": problem,
+            "formula_section": PROBLEM_CATEGORY_SECTION.get(problem.category),
             "saved_problem_ids": set(request.user.saved_problems.values_list("problem_id", flat=True)) if request.user.is_authenticated else set(),
             "submission": submission,
             "previous_submissions": previous_submissions,
+            "archived_solutions_url": problem.is_archived,
         },
     )

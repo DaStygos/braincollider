@@ -1,0 +1,17 @@
+.training-chapter-content,
+.training-exercise-content {
+  color: var(--bc-text, var(--bs-body-color));
+}
+
+.training-timer {
+  font-variant-numeric: tabular-nums;
+}
+
+.training-card,
+.training-exercise {
+  color: var(--bc-text);
+  background-color: var(--bc-surface);
+  border-color: var(--bc-border);
+  border-radius: var(--bc-radius-card);
+  box-shadow: var(--bc-shadow-sm);
+}

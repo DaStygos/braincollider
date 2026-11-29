@@ -4,6 +4,7 @@
 
 {% block content %}
 {% include "includes/_page_header.html" with title="Mes groupes" subtitle="Retrouvez vos espaces d'équipe et les invitations en attente." %}
+{% include "includes/_community_nav.html" %}
 
 {% if pending_count > 0 %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -12,6 +13,43 @@
   <a href="#pending-invitations" class="alert-link">Voir ci-dessous</a>
   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
 </div>
+{% endif %}
+
+{% if pending_invitations %}
+<section id="pending-invitations" class="mb-4" aria-labelledby="pending-invitations-title">
+  <h2 class="h4 mb-3" id="pending-invitations-title">Invitations en attente</h2>
+  <div class="row g-3">
+    {% for invitation in pending_invitations %}
+    <div class="col-md-6 col-lg-4">
+      <article class="card border-warning h-100 shadow-sm group-panel">
+        <div class="card-body">
+          <h3 class="h5 card-title">{{ invitation.group.name }}</h3>
+          <p class="card-text text-muted mb-2">
+            <small>Invité par <strong>{% include "includes/_user_link.html" with linked_user=invitation.invited_by %}</strong></small>
+          </p>
+          {% if invitation.group.description %}
+          <p class="card-text mb-0">{{ invitation.group.description }}</p>
+          {% endif %}
+        </div>
+        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+          <form method="post" action="{% url 'groups:accept_invitation' invitation.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-success w-100">
+              <i class="bi bi-check-circle" aria-hidden="true"></i> Accepter
+            </button>
+          </form>
+          <form method="post" action="{% url 'groups:decline_invitation' invitation.id %}" class="mt-2">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger w-100">
+              <i class="bi bi-x-circle" aria-hidden="true"></i> Refuser
+            </button>
+          </form>
+        </div>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 {% endif %}
 
 <div class="mb-4">
@@ -31,7 +69,7 @@
         <p class="card-text text-muted">{{ group.description }}</p>
         {% endif %}
         <div class="mb-2 text-muted small">
-          <i class="bi bi-people"></i> {{ group.get_member_count }} membre{{ group.get_member_count|pluralize:"s" }}
+          <i class="bi bi-people"></i> {{ group.member_count }} membre{{ group.member_count|pluralize:"s" }}
         </div>
         <div class="text-muted small">
           <i class="bi bi-calendar"></i> Créé le {{ group.created_at|date:"d M Y" }}
@@ -59,40 +97,4 @@
 </div>
 {% endif %}
 
-{% if pending_invitations %}
-<div id="pending-invitations" class="mt-5">
-  <h2 class="h4 mb-3">Invitations en attente</h2>
-  <div class="row g-3">
-    {% for invitation in pending_invitations %}
-    <div class="col-md-6 col-lg-4">
-      <div class="card border-warning h-100 shadow-sm group-panel">
-        <div class="card-body">
-          <h3 class="h5 card-title">{{ invitation.group.name }}</h3>
-          <p class="card-text text-muted mb-2">
-            <small>Invité par <strong>{% include "includes/_user_link.html" with linked_user=invitation.invited_by %}</strong></small>
-          </p>
-          {% if invitation.group.description %}
-          <p class="card-text mb-0">{{ invitation.group.description }}</p>
-          {% endif %}
-        </div>
-        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
-          <form method="post" action="{% url 'groups:accept_invitation' invitation.id %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-sm btn-success w-100">
-              <i class="bi bi-check-circle"></i> Accepter
-            </button>
-          </form>
-          <form method="post" action="{% url 'groups:decline_invitation' invitation.id %}" class="mt-2">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-sm btn-danger w-100">
-              <i class="bi bi-x-circle"></i> Refuser
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-</div>
-{% endif %}
 {% endblock %}

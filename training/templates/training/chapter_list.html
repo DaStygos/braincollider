@@ -1,0 +1,24 @@
+{% extends "base_generic.html" %}
+{% block title %}Chapitres et exercices{% endblock %}
+{% block content %}
+{% include "includes/_page_header.html" with title="Parcours d’apprentissage" subtitle="Étudiez les notions, validez les exercices et débloquez progressivement les problèmes associés." %}
+{% include "training/_training_nav.html" %}
+<div class="row g-3">
+{% for row in chapter_rows %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <article class="card training-card h-100 border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between gap-2 align-items-start">
+          <h2 class="h5">{% if row.available %}<a href="{% url 'training:chapter_detail' row.chapter.slug %}" class="text-decoration-none">{{ row.chapter.title }}</a>{% else %}{{ row.chapter.title }}{% endif %}</h2>
+          {% if row.completed %}<span class="badge text-bg-success">Terminé</span>{% elif row.available %}<span class="badge text-bg-primary">Ouvert</span>{% else %}<span class="badge text-bg-secondary">Verrouillé</span>{% endif %}
+        </div>
+        {% if row.chapter.summary %}<p class="text-muted">{{ row.chapter.summary }}</p>{% endif %}
+        {% if row.total %}<p class="small mb-2">{% if user.is_authenticated %}{{ row.solved }} / {% endif %}{{ row.total }} exercice{{ row.total|pluralize }}</p>{% endif %}
+        {% if not row.available and row.prerequisites %}<p class="small text-muted mb-0">Prérequis : {% for prerequisite in row.prerequisites %}{{ prerequisite.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        {% if row.available %}<a href="{% url 'training:chapter_detail' row.chapter.slug %}" class="btn btn-sm btn-outline-primary mt-3">Ouvrir le chapitre</a>{% endif %}
+      </div>
+    </article>
+  </div>
+{% empty %}<div class="col-12"><div class="alert alert-info">Les chapitres seront bientôt disponibles.</div></div>{% endfor %}
+</div>
+{% endblock %}

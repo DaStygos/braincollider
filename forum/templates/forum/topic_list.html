@@ -19,6 +19,8 @@
     {% endif %}
   </div>
 
+  {% include "includes/_community_nav.html" %}
+
   <nav class="d-flex flex-wrap gap-2 mb-4" aria-label="Filtrer les sujets par étiquette">
     <a class="btn btn-sm {% if not selected_tag %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'forum:topic_list' %}?sort={{ selected_sort }}"{% if not selected_tag %} aria-current="page"{% endif %}>Toutes les étiquettes</a>
     {% for tag in tags %}

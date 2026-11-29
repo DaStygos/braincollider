@@ -8,7 +8,7 @@ from django.core.exceptions import PermissionDenied
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.http import JsonResponse
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.models import User
 from django.contrib import messages
@@ -347,7 +347,11 @@ def forum_delete(request, kind, pk):
 
 @staff_member_required
 def group_management(request):
-    groups = Group.objects.select_related("created_by").order_by("name")
+    groups = (
+        Group.objects.select_related("created_by")
+        .annotate(member_count=Count("groupmembership"))
+        .order_by("name")
+    )
     return render(request, "staff/groups.html", {
         "groups": groups, "memberships": GroupMembership.objects.select_related("group", "user").order_by("group__name", "user__username")[:100],
         "invitations": GroupInvitation.objects.select_related("group", "invited_user", "invited_by").order_by("-created_at")[:100],

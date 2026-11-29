@@ -1,10 +1,10 @@
 {
   "scripts": {
-    "build:css": "sass static/css/main.scss static/css/main.css --load-path=node_modules",
-    "build:auth-css": "sass static/css/auth.scss static/css/auth.css --load-path=node_modules",
-    "build:admin-css": "sass static/css/admin.scss static/css/admin.css --load-path=node_modules",
+    "build:css": "sass static/css/main.scss static/css/main.css --load-path=node_modules --quiet-deps",
+    "build:auth-css": "sass static/css/auth.scss static/css/auth.css --load-path=node_modules --quiet-deps",
+    "build:admin-css": "sass static/css/admin.scss static/css/admin.css --load-path=node_modules --quiet-deps",
     "build:all-css": "npm run build:css && npm run build:auth-css && npm run build:admin-css",
-    "watch:css": "sass --watch static/css/main.scss:static/css/main.css --load-path=node_modules"
+    "watch:css": "sass --watch static/css/main.scss:static/css/main.css --load-path=node_modules --quiet-deps"
   },
   "dependencies": {
     "bootstrap": "^5.3.8",

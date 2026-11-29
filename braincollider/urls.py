@@ -15,6 +15,7 @@ sitemaps = {
 urlpatterns = [
     path("", include("core.urls", namespace="core")),
     path("problems/", include("problems.urls", namespace="problems")),
+    path("training/", include("training.urls", namespace="training")),
     path("accounts/", include("accounts.urls", namespace="accounts")),
     path("leaderboard/", include("leaderboard.urls", namespace="leaderboard")),
     path("statistics/", include("stats.urls", namespace="stats")),

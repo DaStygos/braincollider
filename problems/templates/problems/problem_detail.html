@@ -17,8 +17,10 @@
     <span class="badge text-bg-primary">{{ problem.get_score }} pt{{ problem.get_score|pluralize }}</span>
   </div>
 </header>
+{% if formula_section %}<p class="mb-3"><a class="btn btn-sm btn-outline-primary" href="{% url 'core:formulas' %}#{{ formula_section }}"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>Consulter les formules de {{ problem.get_category_display|lower }}</a></p>{% endif %}
 {% if user.is_authenticated %}<form method="post" action="{% url 'problems:toggle_saved_problem' problem.pk %}" class="mb-3">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-primary" type="submit">{% if problem.id in saved_problem_ids %}<i class="bi bi-bookmark-fill me-1" aria-hidden="true"></i>Retirer de ma liste à revoir{% else %}<i class="bi bi-bookmark me-1" aria-hidden="true"></i>Ajouter à ma liste à revoir{% endif %}</button></form>{% endif %}
 <div class="mb-3"><a class="btn btn-sm btn-outline-secondary" href="{% url 'staff:submit_report' 'problem' problem.pk %}"><i class="bi bi-flag me-1" aria-hidden="true"></i>Signaler un problème dans cet énoncé</a></div>
+{% if problem.is_archived %}<div class="alert alert-secondary d-flex justify-content-between align-items-center gap-2"><span>Ce problème est archivé. Les nouvelles soumissions sont fermées.</span><a class="btn btn-sm btn-outline-primary" href="{% url 'training:archived_solutions' problem.pk %}">Consulter les solutions validées</a></div>{% endif %}
 
 <div class="row g-4 align-items-start">
 
@@ -113,7 +115,7 @@
   <!-- ── Zone principale : conversation + formulaire ────────────────── -->
   <div class="col-12 col-lg-9 order-1 order-lg-1 d-flex flex-column gap-3">
 
-    {% if user.is_authenticated %}
+    {% if user.is_authenticated and not problem.is_archived %}
     <!-- Conversation courante (masquée si statut rejected) -->
     {% if submission and submission.status != 'rejected' %}
     <div class="card border-0 shadow-sm">
@@ -235,7 +237,7 @@
       </div>
     </div>
     {% endif %}
-    {% else %}
+    {% elif not user.is_authenticated and not problem.is_archived %}
     <section class="card border-0 shadow-sm" aria-labelledby="submission-signin-title">
       <div class="card-body p-4">
         <h2 class="h5" id="submission-signin-title">À vous de jouer</h2>

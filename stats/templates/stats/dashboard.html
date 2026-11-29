@@ -6,99 +6,18 @@
 {% load static %}
 
 {% include "includes/_page_header.html" with title="Statistiques du site" subtitle="Vue d'ensemble des utilisateurs, corrections et performances globales" meta="Période analysée : 30 jours" %}
+{% include "includes/_progress_nav.html" %}
 
-<style>
-  .stats-shell {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--bc-surface) 65%, transparent), transparent);
-    border-radius: 0;
-  }
-
-  .stats-card {
-    transition: border-color 0.18s ease;
-    border: 1px solid var(--bc-border);
-  }
-
-  .stats-card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .stats-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-  }
-
-  .stats-number {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
-
-  .stats-label {
-    font-size: .75rem;
-    letter-spacing: .06em;
-  }
-
-  .nav-tabs {
-    border-bottom: 1px solid var(--bc-border);
-  }
-
-  .nav-tabs .nav-link {
-    border: 0;
-    border-bottom: 2px solid transparent;
-    color: var(--bc-muted);
-    font-weight: 600;
-    padding: 0.8rem 1rem;
-    border-radius: 0;
-  }
-
-  .nav-tabs .nav-link.active {
-    color: var(--bc-text);
-    border-bottom-color: var(--bs-primary);
-    background: var(--bc-surface-tint);
-  }
-
-  .table thead th {
-    background: var(--bc-surface-tint);
-    color: var(--bc-text);
-    font-size: 0.74rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border-bottom: 0;
-  }
-
-  .stats-card .text-success { color: var(--bc-status-solved) !important; }
-  .stats-card .text-warning { color: var(--bc-status-pending) !important; }
-  .stats-card .text-info { color: #287d9b !important; }
-  :root[data-theme="dark"] .stats-card .text-info { color: #a1dce8 !important; }
-  :root[data-theme="dark"] .stats-card .text-primary { color: var(--bc-primary-hover) !important; }
-
-  .table tbody tr {
-    transition: background-color .15s ease;
-  }
-
-  .table tbody tr:hover {
-    background-color: rgba(75, 91, 220, 0.03);
-  }
-
-  .tooltip-inner {
-    border-radius: 4px;
-    padding: .55rem .75rem;
-  }
-</style>
 
 <div class="stats-shell">
-<ul class="nav nav-tabs mb-4" id="statsTab" role="tablist">
+<ul class="nav nav-tabs mb-4" id="statsTab" role="tablist" aria-label="Sections des statistiques">
 
-  <li class="nav-item">
+  <li class="nav-item" role="presentation">
     <button class="nav-link active"
             id="overview-tab"
+            role="tab"
+            aria-controls="overview-tab-pane"
+            aria-selected="true"
             data-bs-toggle="tab"
             data-bs-target="#overview-tab-pane"
             type="button">
@@ -106,9 +25,13 @@
     </button>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item" role="presentation">
     <button class="nav-link"
             id="activity-tab"
+            role="tab"
+            aria-controls="activity-tab-pane"
+            aria-selected="false"
+            tabindex="-1"
             data-bs-toggle="tab"
             data-bs-target="#activity-tab-pane"
             type="button">
@@ -116,9 +39,13 @@
     </button>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item" role="presentation">
     <button class="nav-link"
             id="rankings-tab"
+            role="tab"
+            aria-controls="rankings-tab-pane"
+            aria-selected="false"
+            tabindex="-1"
             data-bs-toggle="tab"
             data-bs-target="#rankings-tab-pane"
             type="button">
@@ -133,12 +60,14 @@
   <!-- OVERVIEW -->
   <div class="tab-pane fade show active"
        id="overview-tab-pane"
-       role="tabpanel">
+       role="tabpanel"
+       aria-labelledby="overview-tab"
+       tabindex="0">
 
     <div class="row g-3">
 
       <!-- USERS -->
-      <div class="col-6 col-xl">
+      <div class="col-12 col-sm-6 col-xl">
         <div class="card border-0 shadow-sm h-100 stats-card">
           <div class="card-body p-4">
 
@@ -150,6 +79,8 @@
 
               <button class="btn btn-sm btn-link text-muted p-0"
                       data-bs-toggle="tooltip"
+                      type="button"
+                      aria-label="À propos du nombre d’utilisateurs inscrits"
                       title="Nombre total d'utilisateurs inscrits">
                 <i class="bi bi-info-circle"></i>
               </button>
@@ -174,7 +105,7 @@
       </div>
 
       <!-- POINTS -->
-      <div class="col-6 col-xl">
+      <div class="col-12 col-sm-6 col-xl">
         <div class="card border-0 shadow-sm h-100 stats-card">
           <div class="card-body p-4">
 
@@ -186,6 +117,8 @@
 
               <button class="btn btn-sm btn-link text-muted p-0"
                       data-bs-toggle="tooltip"
+                      type="button"
+                      aria-label="À propos des points cumulés"
                       title="Total des points gagnés">
                 <i class="bi bi-info-circle"></i>
               </button>
@@ -209,7 +142,7 @@
       </div>
 
       <!-- CORRECTIONS -->
-      <div class="col-6 col-xl">
+      <div class="col-12 col-sm-6 col-xl">
         <div class="card border-0 shadow-sm h-100 stats-card">
           <div class="card-body p-4">
 
@@ -221,6 +154,8 @@
 
               <button class="btn btn-sm btn-link text-muted p-0"
                       data-bs-toggle="tooltip"
+                      type="button"
+                      aria-label="À propos du nombre de corrections"
                       title="Soumissions corrigées">
                 <i class="bi bi-info-circle"></i>
               </button>
@@ -245,7 +180,7 @@
       </div>
 
       <!-- COMMENTS -->
-      <div class="col-6 col-xl">
+      <div class="col-12 col-sm-6 col-xl">
         <div class="card border-0 shadow-sm h-100 stats-card">
           <div class="card-body p-4">
 
@@ -257,6 +192,8 @@
 
               <button class="btn btn-sm btn-link text-muted p-0"
                       data-bs-toggle="tooltip"
+                      type="button"
+                      aria-label="À propos du nombre de commentaires"
                       title="Commentaires des correcteurs">
                 <i class="bi bi-info-circle"></i>
               </button>
@@ -280,7 +217,7 @@
       </div>
 
       <!-- SUCCESS -->
-      <div class="col-6 col-xl">
+      <div class="col-12 col-sm-6 col-xl">
         <div class="card border-0 shadow-sm h-100 stats-card">
           <div class="card-body p-4">
 
@@ -292,6 +229,8 @@
 
               <button class="btn btn-sm btn-link text-muted p-0"
                       data-bs-toggle="tooltip"
+                      type="button"
+                      aria-label="À propos du taux de réussite"
                       title="Pourcentage de réussite">
                 <i class="bi bi-info-circle"></i>
               </button>
@@ -320,7 +259,9 @@
   <!-- ACTIVITY -->
   <div class="tab-pane fade"
        id="activity-tab-pane"
-       role="tabpanel">
+       role="tabpanel"
+       aria-labelledby="activity-tab"
+       tabindex="0">
 
     <div class="card border-0 shadow-sm">
 
@@ -332,9 +273,19 @@
       </div>
 
       <div class="card-body p-4">
-        <div style="height: 360px;">
-          <canvas id="activityChart"></canvas>
+        <div class="stats-chart-frame">
+          <canvas id="activityChart" role="img" aria-label="Graphique des points gagnés par jour sur les 30 derniers jours" aria-describedby="activity-chart-data-summary"></canvas>
         </div>
+        <details class="px-4 pb-4">
+          <summary id="activity-chart-data-summary">Consulter les données du graphique</summary>
+          <div class="table-responsive mt-3">
+            <table class="table table-sm mb-0">
+              <caption class="visually-hidden">Points gagnés chaque jour pendant les 30 derniers jours</caption>
+              <thead><tr><th scope="col">Jour</th><th scope="col">Points gagnés</th></tr></thead>
+              <tbody>{% for day, points in activity_series %}<tr><th scope="row">{{ day }}</th><td>{{ points }}</td></tr>{% endfor %}</tbody>
+            </table>
+          </div>
+        </details>
       </div>
 
     </div>
@@ -343,7 +294,9 @@
   <!-- RANKINGS -->
   <div class="tab-pane fade"
        id="rankings-tab-pane"
-       role="tabpanel">
+       role="tabpanel"
+       aria-labelledby="rankings-tab"
+       tabindex="0">
 
     <div class="row g-3">
 
@@ -367,9 +320,9 @@
 
                 <thead class="table-light">
                   <tr>
-                    <th class="ps-4">Problème</th>
-                    <th class="text-center">Résolutions</th>
-                    <th class="text-end pe-4">Points</th>
+                    <th scope="col" class="ps-4">Problème</th>
+                    <th scope="col" class="text-center">Résolutions</th>
+                    <th scope="col" class="text-end pe-4">Points</th>
                   </tr>
                 </thead>
 
@@ -421,9 +374,9 @@
 
                 <thead class="table-light">
                   <tr>
-                    <th class="ps-4">Catégorie</th>
-                    <th class="text-center">Réussites</th>
-                    <th class="text-end pe-4">Points</th>
+                    <th scope="col" class="ps-4">Catégorie</th>
+                    <th scope="col" class="text-center">Réussites</th>
+                    <th scope="col" class="text-end pe-4">Points</th>
                   </tr>
                 </thead>
 
@@ -489,7 +442,7 @@
   const activityCanvas = document.getElementById('activityChart');
 
   const primaryColor = getComputedStyle(document.documentElement)
-    .getPropertyValue('--bs-primary').trim() || '#4b5bdc';
+    .getPropertyValue('--bc-primary').trim();
   const chartText = getComputedStyle(document.documentElement).getPropertyValue('--bc-text').trim();
   const chartBorder = getComputedStyle(document.documentElement).getPropertyValue('--bc-border').trim();
 

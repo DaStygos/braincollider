@@ -1,3 +1,25 @@
-@import "variables";
-@import "bootstrap/scss/bootstrap";
-@import "overrides";
+@use "sass:meta";
+@use "variables" as *;
+
+@include meta.load-css(
+  "bootstrap/scss/bootstrap",
+  $with: (
+    "body-bg": $body-bg,
+    "body-color": $body-color,
+    "primary": $primary,
+    "secondary": $secondary,
+    "success": $success,
+    "info": $info,
+    "warning": $warning,
+    "danger": $danger,
+    "light": $light,
+    "dark": $dark,
+    "theme-colors": $theme-colors,
+    "border-color": $border-color,
+    "card-border-color": $card-border-color,
+    "input-border-color": $input-border-color,
+    "box-shadow-sm": $box-shadow-sm,
+    "box-shadow": $box-shadow,
+    "font-family-sans-serif": $font-family-sans-serif
+  )
+);

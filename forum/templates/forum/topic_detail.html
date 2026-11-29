@@ -7,6 +7,7 @@
 {% block twitter_description %}{% if topic.description %}{{ topic.description|striptags|truncatechars:155 }}{% else %}Discussion autour d’un problème de physique sur le forum BrainCollider.{% endif %}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block content %}
+{% include "includes/_community_nav.html" %}
 <article aria-labelledby="topic-title" itemscope itemtype="https://schema.org/DiscussionForumPosting">
   <link itemprop="mainEntityOfPage" href="{{ canonical_url }}">
   <link itemprop="url" href="{{ canonical_url }}">

@@ -25,10 +25,15 @@ class Profile(models.Model):
 
     def get_total_score(self):
         from problems.models import Submission, submission_score_expression
+        from training.models import ExerciseCompletion
 
-        return Submission.objects.filter(user=self.user, is_correct=True).aggregate(
+        problem_score = Submission.objects.filter(user=self.user, is_correct=True).aggregate(
             score=Coalesce(Sum(submission_score_expression()), Value(0))
         )["score"]
+        exercise_score = ExerciseCompletion.objects.filter(user=self.user).aggregate(
+            score=Coalesce(Sum("points_awarded"), Value(0))
+        )["score"]
+        return problem_score + exercise_score
 
     def record_score_if_changed(self):
         score = self.get_total_score()

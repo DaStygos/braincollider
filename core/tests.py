@@ -9,6 +9,19 @@ from core.rate_limits import rate_limit
 
 
 class CoreViewsTests(TestCase):
+    def test_physics_reference_is_public_and_contains_sections_and_sources(self):
+        response = self.client.get(reverse("core:formulas"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Formules et constantes")
+        self.assertContains(response, 'id="mecanique"')
+        self.assertContains(response, 'id="electricite"')
+        self.assertContains(response, 'id="ondes-optique"')
+        self.assertContains(response, 'id="thermodynamique"')
+        self.assertContains(response, "299 792 458")
+        self.assertContains(response, "physics.nist.gov/cuu/Constants/")
+        self.assertContains(response, "math-render-pending")
+
     def test_legal_pages_and_usage_rules_are_available(self):
         pages = {
             "core:legal_notice": "Mentions légales",
@@ -60,8 +73,8 @@ class CoreViewsTests(TestCase):
         response = self.client.get(reverse("core:home"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "La physique commence par")
-        self.assertContains(response, 'class="home-visual"')
+        self.assertContains(response, 'class="home-hero"')
+        self.assertContains(response, "Préparez les olympiades, un problème à la fois.")
 
     def test_home_page_links_to_each_problem_category(self):
         response = self.client.get(reverse("core:home"))

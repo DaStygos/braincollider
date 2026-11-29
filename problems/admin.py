@@ -14,9 +14,11 @@ class ProblemAdmin(admin.ModelAdmin):
         "author",
         "category",
         "difficulty",
+        "is_archived",
     )
     search_fields = ("title", "short_description", "author__username")
-    list_filter = ("author", "category", "difficulty")
+    list_filter = ("author", "category", "difficulty", "is_archived")
+    filter_horizontal = ("prerequisites",)
 
     class Media:
         css = {

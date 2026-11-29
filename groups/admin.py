@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.db.models import Count
 from .models import Group, GroupMembership, GroupInvitation
 
 
@@ -9,8 +10,13 @@ class GroupAdmin(admin.ModelAdmin):
     search_fields = ("name", "description")
     readonly_fields = ("created_at", "updated_at")
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(
+            member_count=Count("groupmembership")
+        )
+
     def get_member_count(self, obj):
-        return obj.get_member_count()
+        return obj.member_count
 
     get_member_count.short_description = "Members"
 

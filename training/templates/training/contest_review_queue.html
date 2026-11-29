@@ -1,0 +1,31 @@
+{% extends "base_generic.html" %}
+{% load custom_tags %}
+{% block title %}Corrections des concours{% endblock %}
+{% block content %}
+{% include "includes/_page_header.html" with title="Corrections des concours" subtitle="Les solutions deviennent corrigeables après la clôture du concours." %}
+<div class="d-grid gap-3">
+  {% for submission in submissions %}
+  <article class="card training-card border-0 shadow-sm">
+    <div class="card-body">
+      <h2 class="h5">{{ submission.contest.title }} · {{ submission.problem.title }}</h2>
+      <p>Par {% include "includes/_user_link.html" with linked_user=submission.user %} — {{ submission.submitted_at|date:"d/m/Y H:i" }}</p>
+      <div class="math-render-pending mb-3">{{ submission.answer|linebreaks_preserve_latex }}</div>
+      {% if submission.contest.is_finished %}
+      <form method="post" action="{% url 'training:review_contest_submission' submission.pk %}" class="row g-2">
+        {% csrf_token %}
+        <div class="col-12 col-md-2">
+          <label class="form-label" for="score-{{ submission.pk }}">Note / 7</label>
+          <input class="form-control" type="number" id="score-{{ submission.pk }}" name="score" min="0" max="7" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="correction-{{ submission.pk }}">Commentaire de correction</label>
+          <textarea class="form-control" id="correction-{{ submission.pk }}" name="correction" rows="4" maxlength="10000"></textarea>
+        </div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Enregistrer la correction</button></div>
+      </form>
+      {% else %}<p class="text-muted mb-0">Le concours est en cours; la correction sera ouverte après sa clôture.</p>{% endif %}
+    </div>
+  </article>
+  {% empty %}<div class="alert alert-info">Aucune solution en attente de correction.</div>{% endfor %}
+</div>
+{% endblock %}

@@ -2,6 +2,7 @@
 {% load static %}
 {% block title %}Créer un sujet | Forum{% endblock %}
 {% block content %}
+{% include "includes/_community_nav.html" %}
 <div class="row justify-content-center">
   <div class="col-12 col-lg-9">
     <p class="mb-3"><a class="text-decoration-none" href="{% url 'forum:topic_list' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Retour au forum</a></p>

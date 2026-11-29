@@ -1,0 +1,8 @@
+<nav class="section-nav" aria-label="Espaces de la communauté">
+  <a class="btn btn-sm {% if request.resolver_match.namespace == 'forum' %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+     href="{% url 'forum:topic_list' %}"{% if request.resolver_match.namespace == 'forum' %} aria-current="page"{% endif %}>Forum</a>
+  {% if user.is_authenticated %}
+    <a class="btn btn-sm {% if request.resolver_match.namespace == 'groups' %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+       href="{% url 'groups:group_list' %}"{% if request.resolver_match.namespace == 'groups' %} aria-current="page"{% endif %}>Groupes</a>
+  {% endif %}
+</nav>

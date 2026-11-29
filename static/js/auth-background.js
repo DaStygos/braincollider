@@ -1,4 +1,6 @@
 (function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const canvas = document.createElement('canvas');
   canvas.id = 'auth-bg';
   document.body.prepend(canvas);
@@ -22,14 +24,14 @@
     return `rgba(${red},${green},${blue},${alpha})`;
   }
 
-  const triangles = Array.from({length: 18}, () => ({
+  const triangles = Array.from({length: 12}, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
     size: 30 + Math.random() * 60,
     angle: Math.random() * Math.PI * 2,
     speed: (Math.random() - 0.5) * 0.3,
     rotSpeed: (Math.random() - 0.5) * 0.008,
-    alpha: 0.05 + Math.random() * 0.12,
+    alpha: 0.025 + Math.random() * 0.055,
     filled: Math.random() > 0.5,
   }));
 

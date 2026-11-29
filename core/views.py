@@ -3,6 +3,14 @@ from django.db.models import Q
 from django.shortcuts import render
 
 from problems.models import CATEGORY_CHOICES, Problem, Submission
+from .physics_reference import PHYSICS_CONSTANTS, PHYSICS_SECTIONS
+
+
+def formulas(request):
+    return render(request, "core/formulas.html", {
+        "physics_sections": PHYSICS_SECTIONS,
+        "physics_constants": PHYSICS_CONSTANTS,
+    })
 
 
 def home(request):

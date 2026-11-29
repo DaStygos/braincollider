@@ -1,0 +1,47 @@
+.auth-panel,
+.auth-page-card {
+  overflow: hidden;
+  border: 1px solid var(--bc-border) !important;
+  border-radius: var(--bc-radius-card) !important;
+  background: var(--bc-surface);
+  box-shadow: var(--bc-shadow);
+}
+
+.auth-panel .card-body,
+.auth-page-card .card-body {
+  background: var(--bc-surface);
+}
+
+.auth-icon {
+  display: inline-grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--bc-primary) 18%, var(--bc-border));
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--bc-primary) 10%, var(--bc-surface));
+  color: var(--bc-primary);
+}
+
+.auth-page-card .form-floating > .form-control {
+  min-height: 3.5rem;
+}
+
+.auth-consent-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-block: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-control);
+  background: var(--bc-surface-raised);
+}
+
+.auth-consent-list label {
+  line-height: 1.5;
+}
+
+.auth-page-card hr {
+  border-color: var(--bc-border);
+  opacity: 1;
+}

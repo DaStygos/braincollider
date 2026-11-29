@@ -1,0 +1,59 @@
+{% extends "base_generic.html" %}
+
+{% block title %}Formules et constantes de physique{% endblock %}
+{% block meta_description %}Une référence organisée de formules de mécanique, électricité, ondes, optique et thermodynamique, avec unités et conditions d’application.{% endblock %}
+{% block og_title %}Formules et constantes de physique{% endblock %}
+{% block og_description %}Retrouvez les relations utiles et constantes physiques de référence pour résoudre les problèmes.{% endblock %}
+
+{% block content %}
+<div class="physics-reference">
+  <header class="physics-reference-hero">
+    <span class="physics-reference-kicker">Aide-mémoire</span>
+    <h1>Formules et constantes</h1>
+    <p>Les relations essentielles pour aborder un problème, avec les unités et les hypothèses à vérifier avant de les appliquer.</p>
+  </header>
+
+  <nav class="physics-reference-nav" aria-label="Thèmes de la référence">
+    {% for section in physics_sections %}<a href="#{{ section.id }}">{{ section.title }}</a>{% endfor %}
+    <a href="#constantes">Constantes</a>
+  </nav>
+
+  <div class="physics-reference-content math-render-pending">
+    {% for section in physics_sections %}
+    <section class="physics-reference-section" id="{{ section.id }}" aria-labelledby="heading-{{ section.id }}">
+      <div class="physics-reference-section-heading">
+        <span class="physics-reference-index">{{ forloop.counter|stringformat:"02d" }}</span>
+        <div><h2 id="heading-{{ section.id }}">{{ section.title }}</h2><p>{{ section.intro }}</p></div>
+      </div>
+      <div class="physics-formula-grid">
+        {% for formula in section.formulas %}
+        <article class="physics-formula-card">
+          <h3>{{ formula.title }}</h3>
+          <div class="physics-formula-math">\[{{ formula.math }}\]</div>
+          <p>{{ formula.description }}</p>
+          <p class="physics-formula-variables"><strong>Grandeurs et unités</strong><br>{{ formula.variables }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <section class="physics-reference-section" id="constantes" aria-labelledby="heading-constantes">
+      <div class="physics-reference-section-heading">
+        <span class="physics-reference-index">05</span>
+        <div><h2 id="heading-constantes">Constantes utiles</h2><p>Valeurs SI ; les constantes définissant le SI sont exactes.</p></div>
+      </div>
+      <div class="physics-constant-list">
+        {% for constant in physics_constants %}
+        <article class="physics-constant-row">
+          <span class="physics-constant-symbol">{{ constant.symbol }}</span>
+          <div class="physics-constant-info"><h3>{{ constant.name }}</h3><p>{{ constant.note }}</p></div>
+          <span class="physics-constant-value">{{ constant.value }} <small>{{ constant.unit }}</small></span>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="physics-reference-sources">Sources des constantes : <a href="https://www.bipm.org/en/measurement-units/" rel="external">BIPM, Système international d’unités</a> et <a href="https://physics.nist.gov/cuu/Constants/" rel="external">NIST, valeurs CODATA 2022</a>.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

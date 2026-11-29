@@ -1,3 +1,4 @@
+from django.db.models import Count
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
@@ -11,10 +12,15 @@ from core.rate_limits import rate_limit
 @login_required
 def group_list(request):
     """List all groups the user is a member of"""
-    groups = Group.objects.filter(groupmembership__user=request.user).distinct()
+    member_group_ids = GroupMembership.objects.filter(user=request.user).values(
+        "group_id"
+    )
+    groups = Group.objects.filter(pk__in=member_group_ids).annotate(
+        member_count=Count("groupmembership")
+    )
     pending_invitations = GroupInvitation.objects.filter(
         invited_user=request.user, accepted=False
-    )
+    ).select_related("group", "invited_by")
 
     # Determine which of these groups the current user is admin of
     admin_group_ids = list(

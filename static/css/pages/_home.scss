@@ -29,6 +29,7 @@
   color: var(--bc-text);
   font-size: clamp(2.15rem, 4.5vw, 3.5rem);
   font-weight: 650;
+  font-family: var(--bc-font-display);
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
@@ -50,7 +51,7 @@
 
 .home-hero-actions .btn {
   padding: 0.65rem 1rem;
-  border-radius: 0.4rem;
+  border-radius: var(--bc-radius-button);
 }
 
 .home-text-link {
@@ -104,9 +105,11 @@
 .home-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--bc-border);
-  border-bottom: 1px solid var(--bc-border);
-  background: transparent;
+  overflow: hidden;
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-card);
+  background: var(--bc-surface);
+  box-shadow: var(--bc-shadow-sm);
 }
 
 .home-metric {
@@ -116,8 +119,7 @@
   gap: 0.2rem;
   margin: 0;
   padding: 1rem 1.25rem;
-  background: transparent;
-  box-shadow: none;
+  background: var(--bc-surface);
 }
 
 .home-metric + .home-metric {
@@ -161,23 +163,23 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 2rem;
+  row-gap: 0.75rem;
 }
 
 .home-category {
   display: flex;
-  min-height: 0;
+  min-height: 4.5rem;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.9rem 0.15rem;
-  border: 0;
-  border-bottom: 1px solid var(--bc-border);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-control);
+  background: var(--bc-surface);
+  box-shadow: var(--bc-shadow-sm);
   color: var(--bc-text);
   text-decoration: none;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
 .home-category:hover,
@@ -206,6 +208,14 @@
   color: var(--bc-primary);
 }
 
+.home-category:hover,
+.home-category:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--bc-primary);
+  background: var(--bc-surface-raised);
+  color: var(--bc-text);
+}
+
 @media (max-width: 767.98px) {
   .home-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -227,7 +237,7 @@
   }
 
   .home-metric {
-    padding: 0.85rem 0.25rem;
+    padding: 0.85rem 1rem;
   }
 
   .home-metric + .home-metric {

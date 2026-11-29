@@ -1,0 +1,26 @@
+{% extends "base_generic.html" %}
+{% load custom_tags %}
+{% block title %}Solutions archivées : {{ problem.title }}{% endblock %}
+{% block content %}
+{% include "includes/_page_header.html" with title="Solutions archivées" subtitle=problem.title %}
+<div class="alert alert-secondary">Ce problème est archivé. Les nouvelles soumissions sont fermées; les solutions validées restent disponibles pour vous corriger.</div>
+<div class="math-render-pending mb-4">{{ problem.statement|linebreaks_preserve_latex }}</div>
+<div class="d-grid gap-3">
+  {% for solution in solutions %}
+  <article class="card training-card border-0 shadow-sm">
+    <div class="card-body">
+      <h2 class="h6">Solution de {% include "includes/_user_link.html" with linked_user=solution.user %}</h2>
+      <div class="math-render-pending">{{ solution.answer|linebreaks_preserve_latex }}</div>
+      {% for comment in solution.comments.all %}
+        {% if comment.is_reviewer %}
+        <div class="border-start border-3 ps-3 mt-3">
+          <strong>Correction de {% include "includes/_user_link.html" with linked_user=comment.author %}</strong>
+          <div class="math-render-pending">{{ comment.text|linebreaks_preserve_latex }}</div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </article>
+  {% empty %}<p class="text-muted">Aucune solution validée n’est encore publiée.</p>{% endfor %}
+</div>
+{% endblock %}

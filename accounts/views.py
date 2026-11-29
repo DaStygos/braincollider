@@ -65,6 +65,7 @@ def _build_profile_context(user, record_score=False):
         "total_score": total_score,
         "chart_labels": json.dumps(chart_labels, cls=DjangoJSONEncoder),
         "chart_data": json.dumps(chart_data, cls=DjangoJSONEncoder),
+        "chart_points": list(zip(chart_labels, chart_data)),
     }
 
 

@@ -1,0 +1,29 @@
+{% extends "base_generic.html" %}
+{% block title %}Tests virtuels{% endblock %}
+{% block content %}
+{% include "includes/_page_header.html" with title="Tests virtuels" subtitle="Entraînez-vous en conditions chronométrées avec des exercices tirés des chapitres publiés." %}
+{% include "training/_training_nav.html" %}
+<div class="row g-3">
+  {% for test in tests %}
+  <div class="col-12 col-md-6">
+    <article class="card training-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h5">{{ test.title }}</h2>
+        <p>{{ test.description }}</p>
+        <p class="small text-muted">{{ test.duration_minutes }} minutes · {{ test.exercises.count }} exercice{{ test.exercises.count|pluralize }}</p>
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'training:start_virtual_test' test.slug %}">
+          {% csrf_token %}
+          <button class="btn btn-primary" type="submit">Commencer le test</button>
+        </form>
+        {% else %}
+        <a class="btn btn-outline-primary" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">Connectez-vous pour participer</a>
+        {% endif %}
+      </div>
+    </article>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="alert alert-info">Aucun test virtuel n’est disponible pour le moment.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

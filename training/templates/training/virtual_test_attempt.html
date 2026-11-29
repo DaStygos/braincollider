@@ -1,0 +1,60 @@
+{% extends "base_generic.html" %}
+{% load custom_tags %}
+{% block title %}{{ attempt.test.title }}{% endblock %}
+{% block content %}
+{% include "includes/_page_header.html" with title=attempt.test.title subtitle="Test virtuel chronométré" %}
+<div class="alert {% if attempt.is_finished %}alert-secondary{% else %}alert-primary{% endif %}" role="status">
+  {% if attempt.completed_at %}Test terminé le {{ attempt.completed_at|date:"d/m/Y H:i" }}.
+  {% elif attempt.is_expired %}Le temps est écoulé. Vos réponses enregistrées sont conservées.
+  {% else %}Temps restant : <span class="training-timer" id="test-timer" data-seconds="{{ remaining_seconds }}">{{ remaining_seconds }} secondes</span>{% endif %}
+</div>
+{% for exercise in exercises %}
+  {% with answer=answers|dict_key:exercise.pk %}
+  <section class="card training-exercise border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5">{{ forloop.counter }}. {{ exercise.title }}</h2>
+      <div class="math-render-pending mb-3">{{ exercise.statement|linebreaks_preserve_latex }}</div>
+      {% if attempt.is_finished %}
+        {% if answer %}
+        <p>Votre réponse : {{ answer.answer }} — {% if answer.is_correct %}<strong class="text-success">Correcte</strong>{% else %}<strong class="text-danger">Incorrecte</strong>{% endif %}</p>
+        {% else %}<p class="text-muted">Aucune réponse enregistrée.</p>{% endif %}
+        {% if exercise.explanation %}<details><summary>Voir l’explication</summary><div class="math-render-pending mt-2">{{ exercise.explanation|linebreaks_preserve_latex }}</div></details>{% endif %}
+      {% elif not attempt.is_expired %}
+      <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="exercise_id" value="{{ exercise.pk }}">
+        <input class="form-control" name="answer" maxlength="1000" value="{% if answer %}{{ answer.answer }}{% endif %}" aria-label="Réponse à {{ exercise.title }}">
+        <button class="btn btn-outline-primary" type="submit">Enregistrer</button>
+      </form>
+      {% endif %}
+    </div>
+  </section>
+  {% endwith %}
+{% endfor %}
+{% if not attempt.is_finished %}
+<form method="post" class="mt-4">
+  {% csrf_token %}<input type="hidden" name="finish" value="1">
+  <button class="btn btn-primary" type="submit">Terminer le test</button>
+</form>
+{% endif %}
+{% if not attempt.is_finished %}
+<script nonce="{{ request.csp_nonce }}">
+  (function () {
+    const timer = document.getElementById('test-timer');
+    if (!timer) return;
+    let seconds = Number(timer.dataset.seconds);
+    const tick = () => {
+      if (seconds <= 0) {
+        timer.textContent = '0 seconde';
+        window.location.reload();
+        return;
+      }
+      timer.textContent = `${seconds} seconde${seconds === 1 ? '' : 's'}`;
+      seconds -= 1;
+      window.setTimeout(tick, 1000);
+    };
+    tick();
+  })();
+</script>
+{% endif %}
+{% endblock %}

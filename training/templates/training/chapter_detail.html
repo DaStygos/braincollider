@@ -1,0 +1,27 @@
+{% extends "base_generic.html" %}
+{% load custom_tags %}
+{% block title %}{{ chapter.title }}{% endblock %}
+{% block content %}
+{% include "includes/_page_header.html" with title=chapter.title subtitle=chapter.summary %}
+{% include "training/_training_nav.html" %}
+<article class="card training-card border-0 shadow-sm mb-4"><div class="card-body training-chapter-content math-render-pending">{{ chapter.content|linebreaks_preserve_latex }}</div></article>
+<h2 class="h4 mb-3">Exercices</h2>
+<div class="d-grid gap-3">
+{% for exercise in exercises %}
+  <section class="card training-exercise border-0 shadow-sm" id="exercise-{{ exercise.pk }}">
+    <div class="card-body">
+      <div class="d-flex justify-content-between gap-3"><h3 class="h5">{{ forloop.counter }}. {{ exercise.title }}</h3>{% if exercise.pk in solved_ids %}<span class="badge text-bg-success align-self-start">Réussi · {{ completion_points|dict_key:exercise.pk }} pts</span>{% else %}<span class="badge text-bg-secondary align-self-start">{{ exercise.points }} pts</span>{% endif %}</div>
+      <div class="training-exercise-content math-render-pending mb-3">{{ exercise.statement|linebreaks_preserve_latex }}</div>
+      {% if exercise.pk in solved_ids %}
+        {% if exercise.explanation %}<details><summary>Voir l’explication</summary><div class="math-render-pending mt-2">{{ exercise.explanation|linebreaks_preserve_latex }}</div></details>{% endif %}
+      {% elif user.is_authenticated %}
+        <form method="post" action="{% url 'training:submit_exercise_answer' exercise.pk %}" class="row g-2 align-items-end">
+          {% csrf_token %}<div class="col"><label class="form-label" for="answer-{{ exercise.pk }}">Votre réponse</label><input class="form-control" id="answer-{{ exercise.pk }}" name="answer" maxlength="1000" required></div><div class="col-auto"><button class="btn btn-primary" type="submit">Vérifier</button></div>
+        </form>
+      {% else %}<p class="mb-0"><a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">Connectez-vous</a> pour répondre et enregistrer votre progression.</p>{% endif %}
+    </div>
+  </section>
+{% empty %}<p class="text-muted">Aucun exercice publié dans ce chapitre.</p>{% endfor %}
+</div>
+{% if completed %}<div class="alert alert-success mt-4">Chapitre terminé. Les problèmes qui en dépendent sont maintenant accessibles dans la bibliothèque.</div>{% endif %}
+{% endblock %}

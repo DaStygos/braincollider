@@ -9,30 +9,31 @@
 {% block twitter_description %}Découvrez le classement des membres BrainCollider selon leurs solutions validées aux problèmes de physique.{% endblock %}
 
 {% block content %}
-{% include "includes/_page_header.html" with title="Leaderboard" subtitle="Classement des utilisateurs par points obtenus." %}
+{% include "includes/_page_header.html" with title="Classement" subtitle="Classement des utilisateurs par points obtenus." %}
+{% include "includes/_progress_nav.html" %}
 
 <div class="card border-0 shadow-sm leaderboard-panel">
     <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 leaderboard-table">
+            <table class="table table-hover align-middle mb-0 leaderboard-table leaderboard-table--responsive">
                 <thead>
                     <tr>
-                        <th>Avatar</th>
-                        <th>Rang</th>
-                        <th>Utilisateur</th>
-                        <th>Problèmes réussis</th>
-                        <th class="text-end">Score total</th>
+                        <th scope="col" class="leaderboard-table__avatar">Avatar</th>
+                        <th scope="col" class="leaderboard-table__rank">Rang</th>
+                        <th scope="col">Utilisateur</th>
+                        <th scope="col" class="leaderboard-table__solved">Problèmes réussis</th>
+                        <th scope="col" class="text-end">Score total</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for entry in leaderboard %}
                     <tr>
-                        <td>
-                            <img src="{{ entry.user.profile.get_avatar_url }}" alt="Avatar" class="rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;">
+                        <td class="leaderboard-table__avatar">
+                            <img src="{{ entry.user.profile.get_avatar_url }}" alt="" class="rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;">
                         </td>
-                        <td class="fw-semibold">{{ page_obj.start_index|add:forloop.counter0 }}</td>
+                        <td class="leaderboard-table__rank fw-semibold">{{ page_obj.start_index|add:forloop.counter0 }}</td>
                         <td><a href="{% url 'accounts:public_profile' entry.user.username %}" class="text-decoration-none">{{ entry.user.username }}</a></td>
-                        <td>{{ entry.solved_count }}</td>
+                        <td class="leaderboard-table__solved">{{ entry.solved_count }}</td>
                         <td class="text-end fw-semibold">{{ entry.total_score }} pt{{ entry.total_score|pluralize }}</td>
                     </tr>
                     {% empty %}

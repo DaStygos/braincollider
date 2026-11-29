@@ -30,7 +30,6 @@
   {% block structured_data %}{% endblock %}
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="{% static_versioned 'images/braincollider-mark-light.svg' %}">
   <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
   <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
   <!-- CSS perso -->
@@ -43,8 +42,10 @@
 </head>
 <body class="d-flex flex-column min-vh-100{% if request.resolver_match.namespace == 'staff' %} staff-area{% endif %}">
 
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
 <!-- 🔹 Barre de navigation Bootstrap -->
-<nav class="navbar navbar-expand-lg site-navbar sticky-top">
+<nav class="navbar navbar-expand-xl site-navbar sticky-top" aria-label="Navigation principale">
   <div class="container-fluid">
     <!-- Logo -->
     <a class="navbar-brand d-inline-flex align-items-center gap-2" href="{% url 'core:home' %}">
@@ -54,14 +55,14 @@
     </a>
 
     <!-- Bouton pour petit écran -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" 
-            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Ouvrir ou fermer le menu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <!-- Liens -->
     <div class="collapse navbar-collapse" id="navbarNavDropdown">
-      <div class="position-relative mx-lg-3 my-2 my-lg-0 flex-grow-1" style="max-width: 320px;">
+      <div class="position-relative mx-lg-3 my-2 my-lg-0 flex-grow-1 site-search">
         <form class="d-flex" role="search" method="get" action="{% url 'accounts:user_search' %}" id="user-search-form">
           <input
             class="form-control form-control-sm"
@@ -69,8 +70,13 @@
             name="q"
             maxlength="100"
             id="user-search-input"
-            placeholder="Rechercher un utilisateur, un problème ou un sujet du forum"
-            aria-label="Rechercher un utilisateur, un problème ou un sujet du forum"
+            placeholder="Problème, sujet ou membre"
+            aria-label="Rechercher un problème, un sujet du forum ou un membre"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-controls="user-search-suggestions"
+            aria-expanded="false"
             autocomplete="off"
             value="{{ request.GET.q|default:'' }}"
           >
@@ -78,16 +84,18 @@
             <i class="bi bi-search" aria-hidden="true"></i>
           </button>
         </form>
-        <div class="dropdown-menu w-100 shadow-sm" id="user-search-suggestions" style="display: none; z-index: 1050;"></div>
+        <div class="dropdown-menu w-100 shadow-sm" id="user-search-suggestions" role="listbox" aria-label="Suggestions de recherche" aria-live="polite" style="display: none; z-index: 1050;"></div>
       </div>
       <ul class="navbar-nav ms-auto">
         {% with current_namespace=request.resolver_match.namespace %}
         <li class="nav-item dropdown">
           <div class="nav-dropdown-group">
             <a class="nav-link fw-semibold{% if current_namespace == 'problems' or request.resolver_match.url_name == 'suggest_problem' %} active{% endif %}" href="{% url 'problems:index' %}"{% if current_namespace == 'problems' %} aria-current="page"{% endif %}>Problèmes</a>
-            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'problems' or request.resolver_match.url_name == 'suggest_problem' %} active{% endif %}" type="button" id="problemsDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Autres options sur les problèmes"></button>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="problemsDropdown">
-              <li><a class="dropdown-item" href="{% url 'staff:suggest_problem' %}">Suggérer un problème</a></li>
+            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'problems' or request.resolver_match.url_name == 'formulas' %} active{% endif %}" type="button" id="learningDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Autres ressources d’entraînement"></button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="learningDropdown">
+              <li><a class="dropdown-item{% if request.resolver_match.url_name == 'formulas' %} active{% endif %}" href="{% url 'core:formulas' %}"{% if request.resolver_match.url_name == 'formulas' %} aria-current="page"{% endif %}>Formules</a></li>
+              <li><a class="dropdown-item{% if current_namespace == 'training' %} active{% endif %}" href="{% url 'training:chapters' %}">Chapitres et exercices</a></li>
+              <li><a class="dropdown-item" href="{% url 'training:contests' %}">Concours et tests virtuels</a></li>
             </ul>
           </div>
         </li>
@@ -96,8 +104,8 @@
         <li class="nav-item dropdown">
           <div class="nav-dropdown-group">
             <a class="nav-link fw-semibold{% if current_namespace == 'forum' or current_namespace == 'groups' %} active{% endif %}" href="{% url 'forum:topic_list' %}"{% if current_namespace == 'forum' %} aria-current="page"{% endif %}>Forum</a>
-            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'forum' or current_namespace == 'groups' %} active{% endif %}" type="button" id="forumDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options du forum"></button>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="forumDropdown">
+            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'forum' or current_namespace == 'groups' %} active{% endif %}" type="button" id="communityDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Autres espaces de la communauté"></button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="communityDropdown">
               <li><a class="dropdown-item{% if current_namespace == 'groups' %} active{% endif %}" href="{% url 'groups:group_list' %}"{% if current_namespace == 'groups' %} aria-current="page"{% endif %}>Groupes</a></li>
             </ul>
           </div>
@@ -109,8 +117,8 @@
         <li class="nav-item dropdown">
           <div class="nav-dropdown-group">
             <a class="nav-link fw-semibold{% if current_namespace == 'leaderboard' or current_namespace == 'stats' %} active{% endif %}" href="{% url 'leaderboard:leaderboard' %}"{% if current_namespace == 'leaderboard' %} aria-current="page"{% endif %}>Classement</a>
-            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'leaderboard' or current_namespace == 'stats' %} active{% endif %}" type="button" id="leaderboardDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options du classement"></button>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="leaderboardDropdown">
+            <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'leaderboard' or current_namespace == 'stats' %} active{% endif %}" type="button" id="progressDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Autres pages de progression"></button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="progressDropdown">
               <li><a class="dropdown-item{% if current_namespace == 'stats' %} active{% endif %}" href="{% url 'stats:dashboard' %}"{% if current_namespace == 'stats' %} aria-current="page"{% endif %}>Statistiques</a></li>
             </ul>
           </div>
@@ -120,14 +128,14 @@
         <li class="nav-item{% if user.is_staff %} dropdown{% endif %}">
           {% if user.is_staff %}
           <div class="nav-dropdown-group">
-            <a class="nav-link fw-semibold{% if current_namespace == 'reviews' or current_namespace == 'staff' %} active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}>Corrections{% if pending_submissions_count > 0 %}<span class="badge bg-danger ms-1">{{ pending_submissions_count }}</span>{% endif %}</a>
+            <a class="nav-link fw-semibold{% if current_namespace == 'reviews' or current_namespace == 'staff' %} active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}>Corrections{% if pending_submissions_count > 0 %}<span class="badge bg-danger ms-1">{% if pending_submissions_count > 99 %}99+<span class="visually-hidden">, {{ pending_submissions_count }} corrections en attente</span>{% else %}{{ pending_submissions_count }}{% endif %}</span>{% endif %}</a>
             <button class="nav-link dropdown-toggle dropdown-toggle-split{% if current_namespace == 'reviews' or current_namespace == 'staff' %} active{% endif %}" type="button" id="reviewsDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options de l’équipe"></button>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="reviewsDropdown">
               <li><a class="dropdown-item{% if current_namespace == 'staff' %} active{% endif %}" href="{% url 'staff:dashboard' %}"{% if current_namespace == 'staff' %} aria-current="page"{% endif %}>Espace équipe</a></li>
             </ul>
           </div>
           {% else %}
-          <a class="nav-link fw-semibold{% if current_namespace == 'reviews' %} active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}>Corrections{% if pending_submissions_count > 0 %}<span class="badge bg-danger ms-1">{{ pending_submissions_count }}</span>{% endif %}</a>
+          <a class="nav-link fw-semibold{% if current_namespace == 'reviews' %} active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}>Corrections{% if pending_submissions_count > 0 %}<span class="badge bg-danger ms-1">{% if pending_submissions_count > 99 %}99+<span class="visually-hidden">, {{ pending_submissions_count }} corrections en attente</span>{% else %}{{ pending_submissions_count }}{% endif %}</span>{% endif %}</a>
           {% endif %}
         </li>
         {% endif %}
@@ -136,9 +144,9 @@
         {% if user.is_authenticated %}
         {% with unread_count=request.user.profile.get_unread_notifications_count %}
         <li class="nav-item">
-          <a class="nav-link{% if request.resolver_match.namespace == 'notifications' %} active{% endif %}" href="{% url 'notifications:notifications_list' %}"{% if request.resolver_match.namespace == 'notifications' %} aria-current="page"{% endif %}>
+          <a class="nav-link{% if request.resolver_match.namespace == 'notifications' %} active{% endif %}" href="{% url 'notifications:notifications_list' %}" aria-label="Notifications{% if unread_count > 0 %}, {{ unread_count }} non lues{% endif %}"{% if request.resolver_match.namespace == 'notifications' %} aria-current="page"{% endif %}>
             <i class="bi bi-bell" aria-hidden="true"></i>
-            {% if unread_count > 0 %}<span class="badge rounded-pill bg-danger">{{ unread_count }}<span class="visually-hidden"> non lue(s)</span></span>{% endif %}
+            {% if unread_count > 0 %}<span class="badge rounded-pill bg-danger">{% if unread_count > 99 %}99+<span class="visually-hidden"> non lue(s), {{ unread_count }} au total</span>{% else %}{{ unread_count }}<span class="visually-hidden"> non lue(s)</span>{% endif %}</span>{% endif %}
           </a>
         </li>
         {% endwith %}
@@ -147,21 +155,21 @@
         <!-- Menu déroulant -->
         <li class="nav-item dropdown">
           {% if user.is_authenticated %}
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <button class="nav-link dropdown-toggle{% if request.resolver_match.namespace == 'accounts' %} active{% endif %}" type="button" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">
             {{ user.username }}
-          </a>
+          </button>
           <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
             <li><a class="dropdown-item" href="{% url 'accounts:public_profile' user.username %}">Mon profil</a></li>
             <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}">Changer le mot de passe</a></li>
-            <form action="{% url 'accounts:logout' %}" method="post" style="display:inline;">
+            <li><form action="{% url 'accounts:logout' %}" method="post">
               {% csrf_token %}
-              <button type="submit" class="dropdown-item"><div class="fw-bold">Déconnexion</div></button>
-            </form>
+              <button type="submit" class="dropdown-item">Déconnexion</button>
+            </form></li>
           </ul>
           {% else %}
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <button class="nav-link dropdown-toggle" type="button" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">
             Compte
-          </a>
+          </button>
           <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
             <li><a class="dropdown-item" href="{% url 'accounts:login' %}">Connexion</a></li>
             <li><a class="dropdown-item" href="{% url 'accounts:signup' %}">Créer un compte</a></li>
@@ -174,7 +182,7 @@
 </nav>
 
 <!-- 🔹 Contenu principal -->
-<main class="container mt-4 mb-5 flex-grow-1">
+<main class="container mt-4 mb-5 flex-grow-1" id="main-content" tabindex="-1">
   {% if messages %}
     <div class="mb-4" aria-live="polite" aria-relevant="additions">
       {% for message in messages %}
@@ -218,7 +226,7 @@
 </footer>
 
 <!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <script nonce="{{ request.csp_nonce }}">
   (function () {
     const toggle = document.getElementById('theme-toggle');
@@ -271,19 +279,26 @@
     function closeSuggestions() {
       suggestions.innerHTML = '';
       suggestions.style.display = 'none';
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
       activeIndex = -1;
       items = [];
     }
 
     function openSuggestions() {
       suggestions.style.display = 'block';
+      input.setAttribute('aria-expanded', 'true');
     }
 
     function setActive(index) {
       activeIndex = index;
       items.forEach((item, itemIndex) => {
         item.classList.toggle('active', itemIndex === activeIndex);
+        item.setAttribute('aria-selected', String(itemIndex === activeIndex));
       });
+      if (items[activeIndex]) {
+        input.setAttribute('aria-activedescendant', items[activeIndex].id);
+      }
     }
 
     function renderSuggestions(results) {
@@ -298,6 +313,10 @@
       results.forEach((result, index) => {
         const link = document.createElement('a');
         link.className = 'dropdown-item d-flex justify-content-between align-items-start gap-2';
+        link.id = `global-search-option-${index}`;
+        link.tabIndex = -1;
+        link.setAttribute('role', 'option');
+        link.setAttribute('aria-selected', 'false');
         link.href = result.url;
 
         const label = document.createElement('span');

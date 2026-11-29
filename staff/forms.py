@@ -130,6 +130,7 @@ class StaffProblemForm(forms.ModelForm):
         fields = (
             "title", "short_description", "statement", "solution", "author",
             "category", "difficulty", "total_submissions", "correct_submissions",
+            "prerequisites", "is_archived",
         )
         widgets = {
             "title": forms.TextInput(attrs={"class": "form-control"}),
@@ -147,6 +148,8 @@ class StaffProblemForm(forms.ModelForm):
             "difficulty": forms.Select(attrs={"class": "form-select"}),
             "total_submissions": forms.NumberInput(attrs={"class": "form-control", "min": 0}),
             "correct_submissions": forms.NumberInput(attrs={"class": "form-control", "min": 0}),
+            "prerequisites": forms.SelectMultiple(attrs={"class": "form-select", "size": 6}),
+            "is_archived": forms.CheckboxInput(attrs={"class": "form-check-input"}),
         }
 
 

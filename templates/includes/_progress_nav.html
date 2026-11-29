@@ -1,0 +1,11 @@
+<nav class="section-nav" aria-label="Pages de progression">
+  <a class="btn btn-sm {% if request.resolver_match.namespace == 'training' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'training:chapters' %}"{% if request.resolver_match.namespace == 'training' %} aria-current="page"{% endif %}>Parcours</a>
+  <a class="btn btn-sm {% if request.resolver_match.namespace == 'leaderboard' %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+     href="{% url 'leaderboard:leaderboard' %}"{% if request.resolver_match.namespace == 'leaderboard' %} aria-current="page"{% endif %}>Classement</a>
+  <a class="btn btn-sm {% if request.resolver_match.namespace == 'stats' %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+     href="{% url 'stats:dashboard' %}"{% if request.resolver_match.namespace == 'stats' %} aria-current="page"{% endif %}>Statistiques générales</a>
+  {% if user.is_authenticated %}
+    <a class="btn btn-sm {% if request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+       href="{% url 'accounts:profile' %}"{% if request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>Ma progression</a>
+  {% endif %}
+</nav>

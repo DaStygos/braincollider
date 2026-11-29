@@ -127,6 +127,14 @@ class ProblemsViewsTests(TestCase):
 
         self.assertContains(response, self.user.username)
 
+    def test_problem_detail_links_to_matching_formula_section(self):
+        response = self.client.get(
+            reverse("problems:problem_detail", args=[self.problem_a.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, reverse("core:formulas") + "#mecanique")
+
     def test_problem_statement_is_public_but_submission_requires_login(self):
         response = self.client.get(
             reverse("problems:problem_detail", args=[self.problem_a.pk])
@@ -215,6 +223,6 @@ class ProblemsViewsTests(TestCase):
         response = self.client.get(reverse("problems:index"), {"status": "saved"})
         self.assertQuerySetEqual(response.context["problems"], [self.problem_a])
         self.assertContains(response, "bi-bookmark-fill")
-        self.assertContains(response, 'value="saved"')
+        self.assertContains(response, 'aria-pressed="true"')
         self.client.post(url)
         self.assertFalse(self.user.saved_problems.exists())

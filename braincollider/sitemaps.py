@@ -11,6 +11,7 @@ class StaticViewSitemap(Sitemap):
         return [
             "core:home",
             "problems:index",
+            "core:formulas",
             "forum:topic_list",
             "leaderboard:leaderboard",
             "core:contact",
@@ -26,6 +27,7 @@ class StaticViewSitemap(Sitemap):
         return {
             "core:home": 1.0,
             "problems:index": 0.9,
+            "core:formulas": 0.8,
             "forum:topic_list": 0.7,
             "leaderboard:leaderboard": 0.4,
         }.get(item, 0.3)

@@ -10,7 +10,7 @@
 {% block twitter_description %}Parcourez des problèmes de physique pour vous préparer aux Olympiades. Filtrez les exercices par thème et difficulté.{% endblock %}
 
 {% block content %}
-{% include "includes/_page_header.html" with title="Liste des problèmes" subtitle="Trouvez les problèmes qui correspondent à votre niveau ou vos envies et testez vos compétences." %}
+{% include "includes/_page_header.html" with title="Bibliothèque de problèmes" subtitle="Trouvez un exercice par thème, difficulté ou état d’avancement." %}
 
 {% if user.is_authenticated %}
 <div class="d-flex justify-content-end mb-3">
@@ -65,10 +65,12 @@
                     <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>En attente</option>
                     <option value="correct" {% if selected_status == 'correct' %}selected{% endif %}>Réussi</option>
                     <option value="wrong" {% if selected_status == 'wrong' %}selected{% endif %}>À retenter</option>
+                    {% if user.is_authenticated %}<option value="saved" {% if selected_status == 'saved' %}selected{% endif %}>À revoir</option>{% endif %}
                 </select>
             </div>
             <div class="col-12 d-flex justify-content-end gap-2">
                 <a href="{% url 'problems:index' %}" class="btn btn-outline-secondary">Effacer les filtres</a>
+                <button type="submit" class="btn btn-primary">Appliquer les filtres</button>
             </div>
         </form>
     </div>
@@ -82,12 +84,13 @@
     <a href="{% url 'problems:problem_detail' problem.id %}" class="problem-card">
         <div class="problem-card-topline">
             <span class="problem-category-tag">{{ problem.get_category_display }}</span>
+            {% if problem.is_archived %}<span class="badge text-bg-secondary ms-1">Archivé</span>{% endif %}
         </div>
         <h2>{{ problem.title }}</h2>
         <div class="problem-card-meta">
             <span class="problem-card-rating">{% difficulty_stars problem.difficulty %}<span class="problem-card-rating-value">{{ problem.difficulty }}/5</span></span>
         </div>
-        {% if problem.author %}<p class="problem-card-author"><i class="bi bi-person" aria-hidden="true"></i> {% include "includes/_user_link.html" with linked_user=problem.author %}</p>{% endif %}
+        {% if problem.author %}<p class="problem-card-author"><i class="bi bi-person" aria-hidden="true"></i> {{ problem.author.username }}</p>{% endif %}
         <p class="problem-card-excerpt">{% if problem.short_description %}{{ problem.short_description }}{% else %}{{ problem.statement|statement_excerpt:25 }}{% endif %}</p>
         <div class="problem-card-footer">
             <span class="problem-card-status">
@@ -123,6 +126,7 @@
 {% endif %}
 
 <div class="mt-3">
+    <a href="{% url 'core:formulas' %}" class="btn btn-primary me-2"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>Formules et constantes</a>
     <a href="{% url 'staff:suggest_problem' %}" class="btn btn-outline-primary">Suggérer un problème</a>
 </div>
 

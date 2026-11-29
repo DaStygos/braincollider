@@ -1,10 +1,11 @@
 from django.db import models
 from django.contrib.auth.models import User
-from django.db.models import Count, Q, Sum, Value
+from django.db.models import Count, OuterRef, Q, Subquery, Sum, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from problems.models import submission_score_expression
+from training.models import ExerciseCompletion
 
 
 class Group(models.Model):
@@ -40,6 +41,22 @@ class Group(models.Model):
             self.get_members()
             .order_by("pk")
             .annotate(
+                exercise_score=Coalesce(
+                    Subquery(
+                        ExerciseCompletion.objects.filter(user_id=OuterRef("pk"))
+                        .values("user_id").annotate(total=Sum("points_awarded")).values("total")[:1]
+                    ),
+                    Value(0),
+                ),
+                exercise_solved=Coalesce(
+                    Subquery(
+                        ExerciseCompletion.objects.filter(user_id=OuterRef("pk"))
+                        .values("user_id").annotate(total=Count("pk")).values("total")[:1]
+                    ),
+                    Value(0),
+                ),
+            )
+            .annotate(
                 total_score=Coalesce(
                     Sum(
                         submission_score_expression("submission__"),
@@ -47,14 +64,14 @@ class Group(models.Model):
                     ),
                     Value(0),
                 ),
-                solved_count=Count("submission", filter=Q(submission__is_correct=True)),
+                solved_count=Count("submission", filter=Q(submission__is_correct=True), distinct=True),
             )
         )
         ranking_data = [
             {
                 "user": user,
-                "total_score": user.total_score,
-                "solved_count": user.solved_count,
+                "total_score": user.total_score + user.exercise_score,
+                "solved_count": user.solved_count + user.exercise_solved,
             }
             for user in members
         ]
