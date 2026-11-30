@@ -339,6 +339,9 @@ a:hover {
 .table thead th { font-size: 0.78rem; letter-spacing: 0.045em; text-transform: uppercase; }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 2.5rem;
   border-radius: var(--bc-radius-button);
   font-weight: 600;
