@@ -1,32 +1,47 @@
-# Charte Graphique & Règles UI — Braincollider
+# Système graphique Braincollider
 
-## 1. Tokens CSS & Thèmes (`static/css/_theme.scss` et `main.scss`)
-Braincollider supporte deux thèmes via `data-theme="light"` et `data-theme="dark"` sur `<html>` :
-- **Surfaces & Texte** :
-  - Fond de page : `var(--bc-page)` (`#f6f4fb` light / `#171721` dark)
-  - Surface carte/panneau : `var(--bc-surface)` (`#ffffff` light / `#20202c` dark)
-  - Surface surélevée (inputs, éléments actifs) : `var(--bc-surface-raised)`
-  - Surface teintée (headers de carte/tableau, hover) : `var(--bc-surface-tint)`
-  - Texte principal : `var(--bc-text)`
-  - Texte secondaire / muted : `var(--bc-muted)`
-  - Bordures : `var(--bc-border)`
-- **Couleurs d'action & Statuts** :
-  - Primaire : `var(--bc-primary)` (`#6854a6` light / `#b7a4f4` dark) et `var(--bc-primary-hover)` / `var(--bc-primary-contrast)`
-  - Accent : `var(--bc-accent)` (`#287d78` light / `#72d2c5` dark)
-  - Statuts problèmes (`.status-chip`) : `--bc-status-solved*`, `--bc-status-pending*`, `--bc-status-retry*`, `--bc-status-neutral*`
-- **Interdiction** : Aucune couleur hexadécimale en dur dans les templates HTML ou nouveaux partials SCSS ; utiliser exclusivement les variables `--bc-*`.
+## Direction
 
-## 2. Géométrie, Typographie & Composants
-- **Police** : `Inter, ui-sans-serif, system-ui, sans-serif`.
-- **Rayons & Ombres** : Les cartes et panneaux utilisent un rayon de `0.9rem` avec l’ombre de thème `var(--bc-shadow)`. Les boutons et champs utilisent des rayons de `0.65rem` et `0.6rem` respectivement. Les composants qui ont besoin d’angles plus serrés peuvent définir leur rayon localement.
-- **Partials réutilisables (`templates/includes/`)** :
-  - `_page_header.html` pour les en-têtes de page
-  - `_card_header.html` pour les en-têtes de cartes
-  - `_user_link.html` pour l'affichage cohérent des liens profils utilisateurs
+Braincollider reprend la clarté d’un index de recueil des Olympiades : repères visibles, thèmes hiérarchisés, difficultés et états faciles à comparer. Cette référence s’applique aux pages publiques, aux parcours connectés, à l’espace staff et à Django Admin. Elle ne modifie ni les textes existants, ni les comportements des formulaires, ni les permissions.
 
-## 3. Règles Templates Django, KaTeX & CSP
-- **Héritage** : Toutes les pages étendent `base_generic.html` (sauf pages d'erreur `templates/errors/` et admin `templates/admin/`).
-- **Assets** : Utiliser `{% load custom_tags %}` et `{% static_versioned '...' %}` pour les fichiers statiques.
-- **Sécurité CSP** : Tout `<script>` inline dans un template DOIT porter `nonce="{{ request.csp_nonce }}"`.
-- **Formules mathématiques (KaTeX)** : Les blocs contenant du LaTeX utilisateur doivent utiliser la classe `.math-render-pending` (ou `data-live-math-preview` pour les textareas avec prévisualisation).
-- **Styles SCSS** : Ne jamais éditer `static/css/main.css`, `auth.css` ou `admin.css` directement ; éditer les `.scss` dans `static/css/` puis compiler avec `npm run build:all-css`.
+## Couleurs et thèmes
+
+Les variables sont définies dans `static/css/_theme.scss` et adaptées par `data-theme="light"` ou `data-theme="dark"` sur `<html>`.
+
+- Fond : `--bc-page`; surface : `--bc-surface`; surface secondaire : `--bc-surface-raised`; sélection : `--bc-surface-tint`.
+- Texte : `--bc-text`; texte secondaire : `--bc-muted`; séparateurs : `--bc-border`.
+- Encre de navigation : `--bc-navy`; action : `--bc-primary`; repère actif : `--bc-accent`; marqueur de thème : `--bc-signal`; lien scientifique : `--bc-teal`.
+- États : `--bc-status-solved*`, `--bc-status-pending*`, `--bc-status-retry*` et `--bc-status-neutral*`. Chaque état conserve son libellé et son icône ; la couleur ne porte jamais l’information seule.
+- Les valeurs Bootstrap sont reliées aux mêmes tokens pour que cartes, formulaires, tableaux, onglets et alertes respectent le thème actif.
+
+Les deux thèmes doivent garder un contraste lisible. N’ajoutez pas de couleurs hexadécimales dans les templates ; utilisez les rôles `--bc-*`.
+
+## Typographie et matières
+
+- Titres et index : Barlow Condensed, auto-hébergée dans `static/fonts/`.
+- Texte de lecture et contrôles : pile système sans sérif pour une lecture stable sur les interfaces de travail.
+- Monospace seulement pour les formules, données mesurées ou codes réellement présentés comme tels.
+- Les repères graphiques sont des règles fines, numéros tabulaires et marques d’enregistrement géométriques. Pas de texture ajoutée, de faux manuscrit ou de motifs de grille décoratifs.
+
+## Composition et navigation
+
+- Sur grand écran, la navigation persistante est une table des matières latérale. La barre supérieure garde la recherche globale.
+- Sur mobile, le menu se replie dans un panneau accessible au clavier ; la recherche reste visible et les filtres précèdent les résultats.
+- La bibliothèque place la recherche et les filtres à côté d’entrées comparables. Thème, difficulté et état sont affichés près du titre.
+- Les corrections, les concours, la communauté, les statistiques, les profils et les outils d’administration héritent des mêmes repères, sans transformer leurs commandes en décor.
+- Les boutons, sélecteurs, onglets, tableaux et menus restent des contrôles web conventionnels.
+
+## Composants Django et accessibilité
+
+- Utiliser `templates/includes/_page_header.html`, `_card_header.html`, `_user_link.html` et les navigations d’app existantes quand elles correspondent au contenu.
+- Conserver noms d’URL, CSRF, permissions et textes existants. Tout formulaire `POST` contient son `{% csrf_token %}`.
+- Tout script inline dans un template porte `nonce="{{ request.csp_nonce }}"`. Ne pas utiliser `|safe` sur un contenu saisi par un membre.
+- Les blocs de formule LaTeX gardent `.math-render-pending`; les champs de prévisualisation gardent `data-live-math-preview`.
+- Le lien d’évitement, les états `:focus-visible`, les libellés accessibles, le clavier et `prefers-reduced-motion` restent pris en charge.
+
+## Sources et compilation
+
+- Source principale : `static/css/main.scss`; tokens : `_theme.scss`; shell : `_layout.scss`; composants : `_components.scss`; pages : `_pages.scss`.
+- Connexion et création de compte : `static/css/auth.scss` et `_auth-surface.scss`.
+- Django Admin : `static/css/admin.scss`.
+- Ne modifiez pas directement les CSS générées. Après une modification Sass, exécutez `npm run build:all-css`.

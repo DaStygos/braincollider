@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T20:14:32.494Z",
+        "reason": "Choix de police intentional confirmé par docs/DESIGN_SYSTEM.md:20 et le token --bc-font-body dans static/css/_theme.scss."
+      }
+    ]
+  }
+}

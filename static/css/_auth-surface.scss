@@ -1,0 +1,23 @@
+.auth-panel,
+.auth-page-card { max-width: 46rem; margin-inline: auto; overflow: hidden; border: 1px solid var(--bc-border) !important; border-radius: 0.4rem !important; background: var(--bc-surface); }
+.auth-panel .card-body,
+.auth-page-card .card-body { padding: clamp(1.25rem, 3.5vw, 2.4rem) !important; }
+.auth-panel .text-center,
+.auth-page-card .text-center { text-align: left !important; }
+.auth-panel h2,
+.auth-page-card h2 { font-size: clamp(2.2rem, 4vw, 3rem); }
+.auth-icon { display: inline-grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid var(--bc-border); border-radius: 0.32rem !important; background: var(--bc-surface-tint) !important; color: var(--bc-primary) !important; }
+.auth-icon i { color: var(--bc-primary) !important; }
+.auth-page-card .form-floating > .form-control { min-height: 3.45rem; }
+.auth-consent-list { display: grid; gap: 0.8rem; margin-block: 1rem; padding: 1rem; border: 1px solid var(--bc-border); background: var(--bc-surface-raised); }
+.auth-consent-list label { color: var(--bc-text); line-height: 1.5; }
+.auth-page-card hr { border-color: var(--bc-border); opacity: 1; }
+#auth-bg { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.28; }
+.bc-shell { position: relative; z-index: 1; }
+
+@media (max-width: 767.98px) {
+  .auth-panel,
+  .auth-page-card { margin-inline: 0; }
+  .auth-panel .card-body,
+  .auth-page-card .card-body { padding: 1.2rem !important; }
+}

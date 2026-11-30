@@ -5,15 +5,13 @@
   width: 100%;
   margin: 0;
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  color: var(--bc-text, #262435);
+  color: var(--bc-text, #172f40);
   font-family: "STIX Two Text", "Cambria Math", "STIX Two Math", "DejaVu Serif", serif;
   font-size: 1.16rem;
   line-height: 1.85;
-  border: 1px solid var(--bc-border, #e5e1ef);
-  border-left: 0.45rem solid var(--bc-primary, #6854a6);
-  border-radius: 0.5rem;
-  background: var(--bc-surface-raised, #fbfaff);
-  box-shadow: var(--bc-shadow, 0 0.65rem 1.75rem rgba(42, 35, 72, 0.12));
+  border: 1px solid var(--bc-border, #c8d0d0);
+  border-top: 3px solid var(--bc-primary, #164762);
+  background: var(--bc-surface, #fffefa);
 }
 
 .problem-statement-panel {
@@ -26,7 +24,7 @@
   max-height: 70vh;
   height: auto;
   margin: 1rem auto;
-  border-radius: 0.35rem;
+  border-radius: 0.2rem;
 }
 
 .problem-secondary-sidebar {
@@ -34,11 +32,10 @@
 }
 
 .problem-secondary-card {
-  border: 1px solid var(--bc-border, #e5e1ef) !important;
-  border-left: 0.25rem solid var(--bc-primary, #6854a6) !important;
+  border: 1px solid var(--bc-border, #c8d0d0) !important;
   background: var(--bc-surface, #fff);
-  color: var(--bc-text, #262435);
-  box-shadow: var(--bc-shadow, 0 0.25rem 0.75rem rgba(42, 35, 72, 0.06)) !important;
+  color: var(--bc-text, #172f40);
+  box-shadow: none !important;
 }
 
 .problem-secondary-card .card-body {
@@ -46,7 +43,7 @@
 }
 
 .problem-secondary-card h6 {
-  color: var(--bc-muted, #716d80) !important;
+  color: var(--bc-muted, #526371) !important;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
 }
@@ -72,7 +69,7 @@
   line-height: 1.6;
   word-break: break-word;
   white-space: pre-wrap;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: inherit;
 }
 
 .math-render-pending {
@@ -82,8 +79,7 @@
 .math-live-preview {
   min-height: 3rem;
   padding: 0.75rem 1rem;
-  border: 1px dashed var(--bc-border, #e5e1ef);
-  border-radius: 0.5rem;
+  border: 1px dashed var(--bc-border, #c8d0d0);
   background: var(--bc-surface, #fff);
   color: var(--bc-text, #262435);
   line-height: 1.7;

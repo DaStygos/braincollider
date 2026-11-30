@@ -8,14 +8,50 @@
   <link rel="stylesheet" href="{% static_versioned 'css/admin.css' %}">
 {% endblock %}
 
+{% block extrahead %}
+  {{ block.super }}
+  <script nonce="{{ request.csp_nonce }}">
+    (function () {
+      let theme = 'light';
+      try {
+        theme = localStorage.getItem('braincollider-theme') === 'dark' ? 'dark' : 'light';
+      } catch (error) {
+        theme = 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.addEventListener('DOMContentLoaded', function () {
+        const toggle = document.getElementById('admin-theme-toggle');
+        if (!toggle) return;
+        const update = function () {
+          const isDark = document.documentElement.dataset.theme === 'dark';
+          toggle.setAttribute('aria-pressed', String(isDark));
+          toggle.setAttribute('aria-label', `Activer le mode ${isDark ? 'clair' : 'sombre'}`);
+          toggle.querySelector('span').textContent = `Mode ${isDark ? 'clair' : 'sombre'}`;
+        };
+        update();
+        toggle.addEventListener('click', function () {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('braincollider-theme', next); } catch (error) { /* Theme remains active for this page. */ }
+          update();
+        });
+      });
+    })();
+  </script>
+{% endblock %}
+
 {% block branding %}
   <div id="site-name">
-    <a href="{% url 'admin:index' %}">BrainCollider <span>Administration</span></a>
+    <a href="{% url 'admin:index' %}">
+      <img src="{% static_versioned 'images/braincollider-mark-light.svg' %}" alt="" width="34" height="34">
+      <span class="admin-brand-name">BrainCollider</span><span class="admin-brand-context">Administration</span>
+    </a>
   </div>
 {% endblock %}
 
 {% block nav-global %}
   <nav class="admin-global-nav" aria-label="Navigation principale">
     <a href="{% url 'core:home' %}">Retour au site</a>
+    <button type="button" id="admin-theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/></svg><span>Mode sombre</span></button>
   </nav>
 {% endblock %}

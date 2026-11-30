@@ -1,17 +1,6 @@
 
 @use "bootstrap_custom/bootstrap_custom";
-
-@use "components/buttons";
-@use "components/cards";
-@use "components/forms";
-
-@use "pages/profile";
-@use "pages/leaderboard";
 @use "theme";
-@use "pages/auth";
-@use "pages/stats";
-@use "pages/home";
-@use "pages/problems";
-@use "pages/training";
-@use "pages/formulas";
-@use "pages/staff";
+@use "layout";
+@use "components";
+@use "pages";

@@ -10,125 +10,109 @@
 {% block twitter_description %}Parcourez des problèmes de physique pour vous préparer aux Olympiades. Filtrez les exercices par thème et difficulté.{% endblock %}
 
 {% block content %}
-{% include "includes/_page_header.html" with title="Bibliothèque de problèmes" subtitle="Trouvez un exercice par thème, difficulté ou état d’avancement." %}
+<div class="problem-index">
+  {% include "includes/_page_header.html" with title="Bibliothèque de problèmes" subtitle="Trouvez un exercice par thème, difficulté ou état d’avancement." %}
 
-{% if user.is_authenticated %}
-<div class="d-flex justify-content-end mb-3">
-    <form method="get" action="{% url 'problems:index' %}">
+  <div class="problem-browser">
+    <aside class="problem-filters" aria-label="Filtres des problèmes">
+      {% if user.is_authenticated %}
+      <form method="get" action="{% url 'problems:index' %}" class="m-0">
         {% if selected_status != 'saved' %}<input type="hidden" name="status" value="saved">{% endif %}
-        <button type="submit" class="btn {% if selected_status == 'saved' %}btn-primary{% else %}btn-outline-primary{% endif %}" aria-label="Filtrer les problèmes à revoir" aria-pressed="{% if selected_status == 'saved' %}true{% else %}false{% endif %}">
-            <i class="bi {% if selected_status == 'saved' %}bi-bookmark-fill{% else %}bi-bookmark{% endif %} me-1" aria-hidden="true"></i>À revoir
+        <button type="submit" class="btn problem-saved-filter {% if selected_status == 'saved' %}btn-primary{% else %}btn-outline-primary{% endif %}" aria-label="Filtrer les problèmes à revoir" aria-pressed="{% if selected_status == 'saved' %}true{% else %}false{% endif %}">
+          <i class="bi {% if selected_status == 'saved' %}bi-bookmark-fill{% else %}bi-bookmark{% endif %}" aria-hidden="true"></i>À revoir
         </button>
-    </form>
-</div>
-{% endif %}
+      </form>
+      {% endif %}
 
-<div class="card border-0 shadow-sm mb-3 problem-filter-panel">
-    <div class="card-body">
-        <form method="get" class="row g-3 align-items-end" data-auto-apply-filters>
-            <div class="col-12 col-lg-4">
-                <label for="problem-search" class="form-label">Rechercher</label>
-                <input type="search" class="form-control" id="problem-search" name="q" value="{{ selected_search }}" placeholder="Titre du problème">
-            </div>
-            <div class="col-12 col-md-4 col-lg-2">
-                <label for="problem-category" class="form-label">Catégorie</label>
-                <select class="form-select" id="problem-category" name="category">
-                    <option value="">Toutes</option>
-                    {% for value, label in category_choices %}
-                        <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-12 col-md-4 col-lg-2">
-                <label for="problem-difficulty" class="form-label">Difficulté</label>
-                <select class="form-select" id="problem-difficulty" name="difficulty">
-                    <option value="">Toutes</option>
-                    {% for value, label in difficulty_choices %}
-                        <option value="{{ value }}" {% if selected_difficulty == value|stringformat:'s' %}selected{% endif %}>{{ label }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-12 col-md-4 col-lg-2">
-                <label for="problem-author" class="form-label">Auteur</label>
-                <select class="form-select" id="problem-author" name="author">
-                    <option value="">Tous</option>
-                    {% for author in author_choices %}
-                        <option value="{{ author.pk }}" {% if selected_author == author.pk|stringformat:'s' %}selected{% endif %}>{{ author.username }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-12 col-md-4 col-lg-2">
-                <label for="problem-status" class="form-label">Statut</label>
-                <select class="form-select" id="problem-status" name="status">
-                    <option value="" {% if not selected_status %}selected{% endif %}>Tous</option>
-                    <option value="unsolved" {% if selected_status == 'unsolved' %}selected{% endif %}>Non soumis</option>
-                    <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>En attente</option>
-                    <option value="correct" {% if selected_status == 'correct' %}selected{% endif %}>Réussi</option>
-                    <option value="wrong" {% if selected_status == 'wrong' %}selected{% endif %}>À retenter</option>
-                    {% if user.is_authenticated %}<option value="saved" {% if selected_status == 'saved' %}selected{% endif %}>À revoir</option>{% endif %}
-                </select>
-            </div>
-            <div class="col-12 d-flex justify-content-end gap-2">
-                <a href="{% url 'problems:index' %}" class="btn btn-outline-secondary">Effacer les filtres</a>
-                <button type="submit" class="btn btn-primary">Appliquer les filtres</button>
-            </div>
-        </form>
-    </div>
-</div>
+      <form method="get" action="{% url 'problems:index' %}" data-auto-apply-filters>
+        <div class="filter-search">
+          <label for="problem-search" class="form-label">Rechercher</label>
+          <input type="search" class="form-control" id="problem-search" name="q" value="{{ selected_search }}" placeholder="Titre du problème">
+        </div>
+        <div>
+          <label for="problem-category" class="form-label">Catégorie</label>
+          <select class="form-select" id="problem-category" name="category">
+            <option value="">Toutes</option>
+            {% for value, label in category_choices %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="problem-difficulty" class="form-label">Difficulté</label>
+          <select class="form-select" id="problem-difficulty" name="difficulty">
+            <option value="">Toutes</option>
+            {% for value, label in difficulty_choices %}<option value="{{ value }}" {% if selected_difficulty == value|stringformat:'s' %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="problem-author" class="form-label">Auteur</label>
+          <select class="form-select" id="problem-author" name="author">
+            <option value="">Tous</option>
+            {% for author in author_choices %}<option value="{{ author.pk }}" {% if selected_author == author.pk|stringformat:'s' %}selected{% endif %}>{{ author.username }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="problem-status" class="form-label">Statut</label>
+          <select class="form-select" id="problem-status" name="status">
+            <option value="" {% if not selected_status %}selected{% endif %}>Tous</option>
+            <option value="unsolved" {% if selected_status == 'unsolved' %}selected{% endif %}>Non soumis</option>
+            <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>En attente</option>
+            <option value="correct" {% if selected_status == 'correct' %}selected{% endif %}>Réussi</option>
+            <option value="wrong" {% if selected_status == 'wrong' %}selected{% endif %}>À retenter</option>
+            {% if user.is_authenticated %}<option value="saved" {% if selected_status == 'saved' %}selected{% endif %}>À revoir</option>{% endif %}
+          </select>
+        </div>
+        <div class="filter-actions">
+          <a href="{% url 'problems:index' %}" class="btn btn-outline-secondary">Effacer les filtres</a>
+          <button type="submit" class="btn btn-primary">Appliquer les filtres</button>
+        </div>
+      </form>
+    </aside>
 
-{% if problems %}
-<p class="text-muted small mb-2" role="status">{{ problem_count }} problème{{ problem_count|pluralize }} trouvé{{ problem_count|pluralize }}.</p>
-<div class="problem-card-grid">
-    {% for problem in problems %}
-    <div class="problem-card-shell{% if user.is_authenticated %}{% if problem.id in correct_problems %} problem-card-shell--solved{% elif problem.id in wrong_problems %} problem-card-shell--retry{% elif problem.id in pending_problems %} problem-card-shell--pending{% else %} problem-card-shell--unsolved{% endif %}{% else %} problem-card-shell--discover{% endif %}">
-    <a href="{% url 'problems:problem_detail' problem.id %}" class="problem-card">
-        <div class="problem-card-topline">
-            <span class="problem-category-tag">{{ problem.get_category_display }}</span>
-            {% if problem.is_archived %}<span class="badge text-bg-secondary ms-1">Archivé</span>{% endif %}
-        </div>
-        <h2>{{ problem.title }}</h2>
-        <div class="problem-card-meta">
-            <span class="problem-card-rating">{% difficulty_stars problem.difficulty %}<span class="problem-card-rating-value">{{ problem.difficulty }}/5</span></span>
-        </div>
-        {% if problem.author %}<p class="problem-card-author"><i class="bi bi-person" aria-hidden="true"></i> {{ problem.author.username }}</p>{% endif %}
-        <p class="problem-card-excerpt">{% if problem.short_description %}{{ problem.short_description }}{% else %}{{ problem.statement|statement_excerpt:25 }}{% endif %}</p>
-        <div class="problem-card-footer">
-            <span class="problem-card-status">
+    <section class="problem-results" aria-label="Résultats des problèmes">
+      {% if problems %}
+      <div class="problem-results-topline"><p class="text-muted" role="status">{{ problem_count }} problème{{ problem_count|pluralize }} trouvé{{ problem_count|pluralize }}.</p></div>
+      <div class="problem-card-grid">
+        {% for problem in problems %}
+        <div class="problem-card-shell{% if user.is_authenticated %}{% if problem.id in correct_problems %} problem-card-shell--solved{% elif problem.id in wrong_problems %} problem-card-shell--retry{% elif problem.id in pending_problems %} problem-card-shell--pending{% else %} problem-card-shell--unsolved{% endif %}{% else %} problem-card-shell--discover{% endif %}">
+          <a href="{% url 'problems:problem_detail' problem.id %}" class="problem-card">
+            <div class="problem-card-topline">
+              <span class="problem-category-tag">{{ problem.get_category_display }}</span>
+              {% if problem.is_archived %}<span class="badge text-bg-secondary">Archivé</span>{% endif %}
+            </div>
+            <h2>{{ problem.title }}</h2>
+            <div class="problem-card-meta"><span class="problem-card-rating">{% difficulty_stars problem.difficulty %}<span class="problem-card-rating-value">{{ problem.difficulty }}/5</span></span></div>
+            {% if problem.author %}<p class="problem-card-author"><i class="bi bi-person" aria-hidden="true"></i> {{ problem.author.username }}</p>{% endif %}
+            <p class="problem-card-excerpt">{% if problem.short_description %}{{ problem.short_description }}{% else %}{{ problem.statement|statement_excerpt:25 }}{% endif %}</p>
+            <div class="problem-card-footer">
+              <span class="problem-card-status">
                 {% if user.is_authenticated %}
-                    {% if problem.id in correct_problems %}
-                        <span class="status-chip status-chip--solved"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Réussi</span>
-                    {% elif problem.id in wrong_problems %}
-                        <span class="status-chip status-chip--retry"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> À retenter</span>
-                    {% elif problem.id in pending_problems %}
-                        <span class="status-chip status-chip--pending"><i class="bi bi-hourglass-split" aria-hidden="true"></i> En attente</span>
-                    {% else %}
-                        <span class="status-chip status-chip--unsolved"><i class="bi bi-circle" aria-hidden="true"></i> À commencer</span>
-                    {% endif %}
-                {% else %}
-                    <span class="status-chip status-chip--discover"><i class="bi bi-lightbulb" aria-hidden="true"></i> À découvrir</span>
-                {% endif %}
-            </span>
-            <span class="problem-card-submissions">{{ problem.correct_submissions }}/{{ problem.total_submissions }} validées</span>
-            <span class="problem-card-score">{{ problem.get_score }} pts <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                  {% if problem.id in correct_problems %}<span class="status-chip status-chip--solved"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Réussi</span>
+                  {% elif problem.id in wrong_problems %}<span class="status-chip status-chip--retry"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> À retenter</span>
+                  {% elif problem.id in pending_problems %}<span class="status-chip status-chip--pending"><i class="bi bi-hourglass-split" aria-hidden="true"></i> En attente</span>
+                  {% else %}<span class="status-chip status-chip--unsolved"><i class="bi bi-circle" aria-hidden="true"></i> À commencer</span>{% endif %}
+                {% else %}<span class="status-chip status-chip--discover"><i class="bi bi-lightbulb" aria-hidden="true"></i> À découvrir</span>{% endif %}
+              </span>
+              <span class="problem-card-submissions">{{ problem.correct_submissions }}/{{ problem.total_submissions }} validées</span>
+              <span class="problem-card-score">{{ problem.get_score }} pts <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+          {% if user.is_authenticated %}<form method="post" action="{% url 'problems:toggle_saved_problem' problem.pk %}" class="problem-save-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="problem-save-button{% if problem.id in saved_problem_ids %} is-saved{% endif %}" aria-label="{% if problem.id in saved_problem_ids %}Retirer {{ problem.title }} de la liste à revoir{% else %}Ajouter {{ problem.title }} à la liste à revoir{% endif %}" title="{% if problem.id in saved_problem_ids %}Retirer de la liste à revoir{% else %}Ajouter à la liste à revoir{% endif %}"><i class="bi {% if problem.id in saved_problem_ids %}bi-bookmark-fill{% else %}bi-bookmark{% endif %}" aria-hidden="true"></i></button></form>{% endif %}
         </div>
-    </a>
-    {% if user.is_authenticated %}<form method="post" action="{% url 'problems:toggle_saved_problem' problem.pk %}" class="problem-save-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="problem-save-button{% if problem.id in saved_problem_ids %} is-saved{% endif %}" aria-label="{% if problem.id in saved_problem_ids %}Retirer {{ problem.title }} de la liste à revoir{% else %}Ajouter {{ problem.title }} à la liste à revoir{% endif %}" title="{% if problem.id in saved_problem_ids %}Retirer de la liste à revoir{% else %}Ajouter à la liste à revoir{% endif %}"><i class="bi {% if problem.id in saved_problem_ids %}bi-bookmark-fill{% else %}bi-bookmark{% endif %}" aria-hidden="true"></i></button></form>{% endif %}
-    </div>
-    {% endfor %}
-</div>
-{% else %}
-<div class="card border-0 shadow-sm problem-list-panel">
-    <div class="card-body">
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="problem-list-panel">
         <p class="mb-3">Aucun problème ne correspond à ces filtres. Essayez d’en retirer un ou plusieurs.</p>
         <a href="{% url 'problems:index' %}" class="btn btn-outline-primary">Effacer les filtres</a>
-    </div>
-</div>
-{% endif %}
+      </div>
+      {% endif %}
 
-<div class="mt-3">
-    <a href="{% url 'core:formulas' %}" class="btn btn-primary me-2"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>Formules et constantes</a>
-    <a href="{% url 'staff:suggest_problem' %}" class="btn btn-outline-primary">Suggérer un problème</a>
+      <div class="problem-utility-links">
+        <a href="{% url 'core:formulas' %}" class="btn btn-primary"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>Formules et constantes</a>
+        <a href="{% url 'staff:suggest_problem' %}" class="btn btn-outline-primary">Suggérer un problème</a>
+      </div>
+    </section>
+  </div>
 </div>
-
 {% endblock %}
 {% block extra_js %}<script src="{% static 'js/problem-filters.js' %}" defer></script>{% endblock %}

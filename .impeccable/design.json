@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T22:46:02Z",
+  "title": "Design System: BrainCollider",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Olympiad Paper", "canonical": "#f0eee7" },
+      "primary": { "role": "primary", "displayName": "Deep Physics Blue", "canonical": "#164762" },
+      "navigation-ink": { "role": "neutral", "displayName": "Index Navy", "canonical": "#142f42" },
+      "active-accent": { "role": "tertiary", "displayName": "Signal Vermilion", "canonical": "#bb4438" },
+      "signal": { "role": "secondary", "displayName": "Brass Marker", "canonical": "#e2bd4b" },
+      "dark-signal": { "role": "secondary", "displayName": "Night Brass Marker", "canonical": "#e6c45b" },
+      "active-icon": { "role": "secondary", "displayName": "Active Icon Cream", "canonical": "#fff2d6" },
+      "retry-border": { "role": "tertiary", "displayName": "Retry Border", "canonical": "#bb5548" },
+      "star-rating": { "role": "secondary", "displayName": "Star Rating Ochre", "canonical": "#a36a10" },
+      "dark-star-rating": { "role": "secondary", "displayName": "Night Star Rating", "canonical": "#f0d48b" },
+      "dark-paper": { "role": "neutral", "displayName": "Night Slate", "canonical": "#101f2a" }
+    },
+    "shadows": [
+      { "name": "bc-shadow-sm", "value": "0 3px 12px rgba(23, 47, 64, 0.06)", "purpose": "Subtle separation for controls and compact panels in light theme." },
+      { "name": "bc-shadow", "value": "0 8px 24px rgba(23, 47, 64, 0.08)", "purpose": "Raised cards and floating panels in light theme." },
+      { "name": "bc-shadow-hover", "value": "0 12px 30px rgba(23, 47, 64, 0.13)", "purpose": "Hover separation for interactive cards." }
+    ],
+    "motion": [
+      { "name": "navigation-transition", "value": "150ms ease", "purpose": "Navigation hover and active color transitions." },
+      { "name": "mobile-menu-transition", "value": "180ms ease-out", "purpose": "Mobile navigation panel reveal." }
+    ],
+    "breakpoints": [
+      { "name": "navigation-collapse", "value": "991.98px" }
+    ]
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "Index d’un recueil des Olympiades",
+    "overview": "BrainCollider utilise les repères d’un recueil scientifique pour aider à trouver, comparer, résoudre et corriger des problèmes de physique.",
+    "keyCharacteristics": ["Recherche de problèmes en premier", "Hiérarchie éditoriale lisible", "États comparables", "Même système pour le produit et les outils staff"],
+    "rules": [
+      { "name": "Recherche d’abord", "body": "La recherche globale reste visible et la bibliothèque place filtres et résultats au premier plan.", "section": "layout" },
+      { "name": "Palette à deux thèmes", "body": "Les rôles papier, encre, sélection et repère restent cohérents en clair et sombre.", "section": "colors" }
+    ],
+    "dos": ["Utiliser les variables --bc-*", "Garder les statuts lisibles par leur texte et leur icône"],
+    "donts": ["Ne pas ajouter de textures décoratives", "Ne pas remplacer les contrôles conventionnels"]
+  }
+}

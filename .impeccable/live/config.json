@@ -1,0 +1,6 @@
+{
+  "files": ["templates/base_generic.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
