@@ -64,55 +64,24 @@ components:
     rounded: "{rounded.control}"
 ---
 
-## Overview
+# Design
 
-BrainCollider est un index de problèmes de physique et un espace de préparation aux Olympiades. Le langage visuel donne la priorité à la recherche, à la comparaison des exercices et à la lecture des corrections. Élèves de lycée et de classes préparatoires, physiciens correcteurs et communauté partagent une même interface de travail. Cette direction s’étend aux pages publiques, aux espaces connectés, au staff et à Django Admin.
-
-## Colors
-
-Le thème clair évoque le papier chaud et l’encre bleu profond. Le rouge signale la sélection, l’or les repères et le turquoise les liens scientifiques. Le thème sombre reprend ces rôles avec des surfaces bleu ardoise et des accents éclaircis. Les statuts utilisent des fonds et textes dédiés; leur sens reste aussi explicite dans le libellé et l’icône.
-
-Les variables normatives et les deux palettes sont définies dans `static/css/_theme.scss`. Utiliser les rôles `--bc-*` dans les nouvelles règles et conserver la lisibilité dans les deux thèmes.
-
-## Typography
-
-Barlow Condensed donne aux titres une silhouette d’index imprimé; elle est auto-hébergée dans `static/fonts/`. Le texte courant et les contrôles utilisent la pile sans sérif du système. Réserver les caractères à chasse fixe aux formules, mesures et extraits de code.
-
-## Layout
-
-Sur ordinateur, une table des matières fixe à gauche garde les rubriques principales accessibles; la recherche globale reste en haut. La zone de travail est large et centrée. La bibliothèque met les filtres à portée des résultats et rend les thèmes, difficultés et états rapidement comparables.
-
-Sous 992 px, la navigation se replie dans un panneau mobile et la zone de travail reprend toute la largeur. Garder la recherche disponible et placer les filtres avant les résultats. Sur les écrans étroits, réduire les colonnes plutôt que l’espace des contrôles.
-
-## Elevation & Depth
-
-Les panneaux sont principalement distingués par des surfaces tonales et des bordures fines. Les ombres `--bc-shadow`, `--bc-shadow-sm` et `--bc-shadow-hover` sont réservées à la séparation des cartes et panneaux flottants. Éviter les couches décoratives profondes.
-
-## Shapes
-
-Les cartes utilisent `--bc-radius-card`; les commandes et boutons utilisent `--bc-radius-control` et `--bc-radius-button`. Les angles restent légèrement adoucis, avec des contours lisibles. Les champs gardent une bordure visible, un état de focus accentué et des erreurs textuelles distinctes.
-
-## Components
-
-- **Navigation :** liens compacts avec icône, libellé et état actif contrasté. Le menu mobile reste opérable au clavier.
-- **Recherche :** champ global visible dans la barre supérieure; les suggestions conservent leurs rôles accessibles.
-- **Filtres :** commandes conventionnelles, groupées avant la liste, avec application automatique lorsqu’elle existe déjà.
-- **Entrée de problème :** titre, thème, difficulté et état alignés pour le balayage visuel; l’action secondaire reste distincte.
-- **Formulaires :** fond de surface, bordure de contrôle et anneau de focus. Garder les erreurs et aides près du champ associé.
-- **Administration :** mêmes couleurs et marque; tables et contrôles Django gardent leur densité de travail.
-
-Les composants partagés sont stylés dans `static/css/_components.scss`; le shell est dans `_layout.scss`, les pages dans `_pages.scss`, l’authentification dans `_auth-surface.scss` et l’administration dans `admin.scss`.
-
-## Do's and Don'ts
-
-### Do:
-- Do garder la recherche de problèmes comme action la plus visible des pages d’entrée.
-- Do reprendre les tokens `--bc-*` et vérifier les thèmes clair et sombre.
-- Do préserver les textes, les liens, les formulaires, les permissions, les états KaTeX et les commandes Django existants.
-- Do conserver le lien d’évitement, les libellés, les états `:focus-visible` et la réduction des animations.
-
-### Don't:
+<!-- impeccable:design-map -->
+Name: BrainCollider
+Colors: primary: primary #164762; secondary: signal #e2bd4b; tertiary: active-accent #bb4438; neutral: paper #f0eee7; secondary: dark-signal #e6c45b; secondary: active-icon #fff2d6 (+5 more in the sidecar)
+Fonts: Barlow Condensed (display); ui-sans-serif (body, label); ui-monospace (monospace)
+Radius: card 0.4rem, control 0.32rem, button 0.32rem, micro 0.2rem, chip 0.22rem, compact 0.25rem, admin-field 0.28rem, bootstrap-card 0.45rem
+Don't:
 - Don't ajouter de texture ou de motif de grille décoratif derrière le contenu scientifique.
 - Don't coder un statut uniquement par la couleur.
 - Don't remplacer les contrôles web natifs par des commandes non conventionnelles.
 - Don't modifier les textes produit sans demande explicite.
+Do:
+- Do garder la recherche de problèmes comme action la plus visible des pages d’entrée.
+- Do reprendre les tokens `--bc-*` et vérifier les thèmes clair et sombre.
+- Do préserver les textes, les liens, les formulaires, les permissions, les états KaTeX et les commandes Django existants.
+- Do conserver le lien d’évitement, les libellés, les états `:focus-visible` et la réduction des animations.
+Map: static/css/_theme.scss
+Map: static/fonts/
+Map: static/css/_components.scss
+Full: .impeccable/design-full.md (read a section when you need its detail)

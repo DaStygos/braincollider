@@ -1,24 +1,42 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T22:46:02Z",
+  "generatedAt": "2026-11-30T23:00:19Z",
   "title": "Design System: BrainCollider",
   "extensions": {
     "colorMeta": {
       "paper": { "role": "neutral", "displayName": "Olympiad Paper", "canonical": "#f0eee7" },
+      "surface": { "role": "neutral", "displayName": "Problem Surface", "canonical": "#fffefa" },
+      "surface-raised": { "role": "neutral", "displayName": "Raised Paper", "canonical": "#f7f4e9" },
+      "surface-tint": { "role": "neutral", "displayName": "Cool Index Tint", "canonical": "#e8ecec" },
+      "ink": { "role": "neutral", "displayName": "Deep Physics Ink", "canonical": "#172f40" },
+      "muted-ink": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "#526371" },
+      "border": { "role": "neutral", "displayName": "Index Rule", "canonical": "#c8d0d0" },
       "primary": { "role": "primary", "displayName": "Deep Physics Blue", "canonical": "#164762" },
+      "primary-hover": { "role": "primary", "displayName": "Deep Blue Hover", "canonical": "#10384e" },
       "navigation-ink": { "role": "neutral", "displayName": "Index Navy", "canonical": "#142f42" },
       "active-accent": { "role": "tertiary", "displayName": "Signal Vermilion", "canonical": "#bb4438" },
       "signal": { "role": "secondary", "displayName": "Brass Marker", "canonical": "#e2bd4b" },
       "dark-signal": { "role": "secondary", "displayName": "Night Brass Marker", "canonical": "#e6c45b" },
       "active-icon": { "role": "secondary", "displayName": "Active Icon Cream", "canonical": "#fff2d6" },
+      "teal": { "role": "secondary", "displayName": "Science Teal", "canonical": "#237b79" },
       "retry-border": { "role": "tertiary", "displayName": "Retry Border", "canonical": "#bb5548" },
       "star-rating": { "role": "secondary", "displayName": "Star Rating Ochre", "canonical": "#a36a10" },
       "dark-star-rating": { "role": "secondary", "displayName": "Night Star Rating", "canonical": "#f0d48b" },
-      "dark-paper": { "role": "neutral", "displayName": "Night Slate", "canonical": "#101f2a" }
+      "mobile-scrim": { "role": "neutral", "displayName": "Mobile Navigation Scrim", "canonical": "rgba(10, 25, 34, 0.42)" },
+      "dark-paper": { "role": "neutral", "displayName": "Night Slate", "canonical": "#101f2a" },
+      "dark-surface": { "role": "neutral", "displayName": "Night Surface", "canonical": "#182b38" },
+      "dark-ink": { "role": "neutral", "displayName": "Warm Night Ink", "canonical": "#f0eee6" },
+      "dark-primary": { "role": "primary", "displayName": "Night Blue", "canonical": "#a9d0d0" },
+      "dark-accent": { "role": "tertiary", "displayName": "Night Vermilion", "canonical": "#f17b63" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Index Display", "purpose": "Condensed headings and problem titles." },
+      "body": { "displayName": "System Sans", "purpose": "Readable interface and long-form problem content." },
+      "monospace": { "displayName": "Measurement Mono", "purpose": "Formulas, measured values and code only." }
     },
     "shadows": [
-      { "name": "bc-shadow-sm", "value": "0 3px 12px rgba(23, 47, 64, 0.06)", "purpose": "Subtle separation for controls and compact panels in light theme." },
-      { "name": "bc-shadow", "value": "0 8px 24px rgba(23, 47, 64, 0.08)", "purpose": "Raised cards and floating panels in light theme." },
+      { "name": "bc-shadow-sm", "value": "0 3px 12px rgba(23, 47, 64, 0.06)", "purpose": "Subtle separation for compact panels in the light theme." },
+      { "name": "bc-shadow", "value": "0 8px 24px rgba(23, 47, 64, 0.08)", "purpose": "Raised cards and floating panels in the light theme." },
       { "name": "bc-shadow-hover", "value": "0 12px 30px rgba(23, 47, 64, 0.13)", "purpose": "Hover separation for interactive cards." }
     ],
     "motion": [
@@ -26,19 +44,54 @@
       { "name": "mobile-menu-transition", "value": "180ms ease-out", "purpose": "Mobile navigation panel reveal." }
     ],
     "breakpoints": [
-      { "name": "navigation-collapse", "value": "991.98px" }
+      { "name": "mobile-navigation", "value": "767.98px" },
+      { "name": "navigation-collapse", "value": "991.98px" },
+      { "name": "compact-filter-layout", "value": "480px" }
     ]
   },
-  "components": [],
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action for submitting a search or continuing a problem workflow.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Appliquer les filtres</button>",
+      "css": ".ds-button-primary { min-height: 2.55rem; padding: 0.62rem 1rem; border: 1px solid var(--bc-primary); border-radius: 0.32rem; background: var(--bc-primary); color: var(--bc-primary-contrast); font: 650 1rem/1.25 ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease; } .ds-button-primary:hover { border-color: var(--bc-primary-hover); background: var(--bc-primary-hover); } .ds-button-primary:focus-visible { outline: 3px solid color-mix(in srgb, var(--bc-primary) 35%, transparent); outline-offset: 2px; } .ds-button-primary:disabled { opacity: 0.58; cursor: not-allowed; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text entry used by the global search and problem filters.",
+      "html": "<label class=\"ds-search-label\" for=\"ds-problem-query\">Rechercher</label><input class=\"ds-search-input\" id=\"ds-problem-query\" type=\"search\" placeholder=\"Titre du problème\">",
+      "css": ".ds-search-label { display: block; margin-bottom: 0.35rem; color: var(--bc-text); font: 700 0.84rem/1.3 ui-sans-serif, system-ui, sans-serif; } .ds-search-input { width: 100%; min-height: 2.7rem; padding: 0.55rem 0.75rem; border: 1px solid var(--bc-control-border); border-radius: 0.32rem; background: var(--bc-surface); color: var(--bc-text); font: 400 1rem/1.4 ui-sans-serif, system-ui, sans-serif; } .ds-search-input::placeholder { color: var(--bc-muted); opacity: 1; } .ds-search-input:focus-visible { border-color: var(--bc-primary); outline: 3px solid color-mix(in srgb, var(--bc-primary) 20%, transparent); outline-offset: 1px; }"
+    },
+    {
+      "name": "Problem Index Entry",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Scannable result showing category, difficulty, summary, progress and score.",
+      "html": "<article class=\"ds-problem-entry\"><span class=\"ds-problem-category\">Mécanique</span><h3>Un problème de physique</h3><p class=\"ds-problem-summary\">Description courte du problème.</p><div class=\"ds-problem-state\">À découvrir <span>100 pts</span></div></article>",
+      "css": ".ds-problem-entry { display: flex; min-height: 15rem; flex-direction: column; padding: 1.05rem 1.1rem 0.9rem; border: 1px solid var(--bc-border); background: var(--bc-surface); color: var(--bc-text); } .ds-problem-entry:hover { border-color: var(--bc-primary); background: var(--bc-surface-raised); } .ds-problem-category { align-self: flex-start; padding: 0.14rem 0.42rem; background: var(--bc-primary); color: var(--bc-primary-contrast); font: 750 0.7rem/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.035em; text-transform: uppercase; } .ds-problem-entry h3 { margin: 0.75rem 0 0.45rem; color: var(--bc-text); font: 700 1.55rem/1.05 'Barlow Condensed', 'Arial Narrow', sans-serif; } .ds-problem-summary { color: var(--bc-muted); font: 400 0.88rem/1.5 ui-sans-serif, system-ui, sans-serif; } .ds-problem-state { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 0.7rem; border-top: 1px solid var(--bc-border); color: var(--bc-muted); font: 700 0.75rem/1.4 ui-sans-serif, system-ui, sans-serif; } .ds-problem-state span { color: var(--bc-primary); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Active Navigation Link",
+      "kind": "nav",
+      "description": "Persistent section navigation with a high-contrast active state.",
+      "html": "<nav class=\"ds-navigation\" aria-label=\"Navigation principale\"><a class=\"ds-navigation-link ds-navigation-link-active\" href=\"#problems\" aria-current=\"page\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 2.5h7l3 3v8H3zM10 2.5v3h3M5 8h6M5 10.5h6\"/></svg><span>Problèmes</span></a></nav>",
+      "css": ".ds-navigation { display: grid; gap: 0.25rem; padding: 0.7rem 0; border-top: 1px solid rgba(240, 238, 230, 0.18); background: var(--bc-navy); } .ds-navigation-link { display: flex; min-height: 2.8rem; align-items: center; gap: 0.78rem; padding: 0.56rem 0.7rem; border: 1px solid transparent; border-radius: 0.35rem; color: rgba(255, 254, 250, 0.82); font: 400 0.91rem/1.35 ui-sans-serif, system-ui, sans-serif; text-decoration: none; } .ds-navigation-link svg { width: 1rem; height: 1rem; flex: 0 0 auto; fill: none; stroke: #e6c45b; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; } .ds-navigation-link:hover, .ds-navigation-link:focus-visible { background: rgba(255, 254, 250, 0.1); color: #fffefa; } .ds-navigation-link-active { border-color: rgba(240, 238, 230, 0.2); background: #bb4438; color: #fffefa; font-weight: 700; } .ds-navigation-link-active:focus-visible { outline: 3px solid #e6c45b; outline-offset: 2px; }"
+    }
+  ],
   "narrative": {
     "northStar": "Index d’un recueil des Olympiades",
-    "overview": "BrainCollider utilise les repères d’un recueil scientifique pour aider à trouver, comparer, résoudre et corriger des problèmes de physique.",
+    "overview": "BrainCollider utilise les repères d’un recueil scientifique pour aider à trouver, comparer, résoudre et corriger des problèmes de physique. La même hiérarchie visuelle s’étend aux pages publiques, aux parcours connectés, au staff et à Django Admin.",
     "keyCharacteristics": ["Recherche de problèmes en premier", "Hiérarchie éditoriale lisible", "États comparables", "Même système pour le produit et les outils staff"],
     "rules": [
       { "name": "Recherche d’abord", "body": "La recherche globale reste visible et la bibliothèque place filtres et résultats au premier plan.", "section": "layout" },
-      { "name": "Palette à deux thèmes", "body": "Les rôles papier, encre, sélection et repère restent cohérents en clair et sombre.", "section": "colors" }
+      { "name": "Palette à deux thèmes", "body": "Les rôles papier, encre, sélection et repère restent cohérents en clair et sombre.", "section": "colors" },
+      { "name": "État explicite", "body": "Un état reste lisible par son libellé et sa forme; la couleur ne porte pas seule l’information.", "section": "components" }
     ],
-    "dos": ["Utiliser les variables --bc-*", "Garder les statuts lisibles par leur texte et leur icône"],
-    "donts": ["Ne pas ajouter de textures décoratives", "Ne pas remplacer les contrôles conventionnels"]
+    "dos": ["Utiliser les variables --bc-*", "Garder les statuts lisibles par leur texte et leur icône", "Placer les filtres avant les résultats sur petit écran"],
+    "donts": ["Ne pas ajouter de textures décoratives", "Ne pas remplacer les contrôles conventionnels", "Ne pas modifier les textes produit sans demande explicite"]
   }
 }
