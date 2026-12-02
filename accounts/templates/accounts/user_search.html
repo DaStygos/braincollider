@@ -11,10 +11,12 @@
       {% include "includes/_card_header.html" with title="Recherche" centered=True header_class="bg-primary text-white" heading_tag="h2" %}
       <div class="card-body">
         <form method="get" action="{% url 'accounts:user_search' %}" class="mb-4">
+          <label class="form-label" for="user-search-query">Pseudo, problème ou sujet du forum</label>
           <div class="input-group">
             <input
               type="text"
               class="form-control"
+              id="user-search-query"
               name="q"
               maxlength="100"
               value="{{ query }}"

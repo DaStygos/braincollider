@@ -1,4 +1,5 @@
 from django.contrib.auth.models import User
+from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 from io import BytesIO
@@ -9,6 +10,59 @@ from problems.models import Problem, Submission
 
 
 class AccountsViewsTests(TestCase):
+    def test_password_reset_page_renders_and_is_rate_limited_view(self):
+        response = self.client.get(reverse("accounts:password_reset"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Adresse e-mail")
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+
+    def test_password_reset_hides_whether_an_email_has_an_account(self):
+        User.objects.create_user(
+            username="player", email="player@example.com", password="password123"
+        )
+
+        known_response = self.client.post(
+            reverse("accounts:password_reset"), {"email": "player@example.com"}
+        )
+        unknown_response = self.client.post(
+            reverse("accounts:password_reset"), {"email": "unknown@example.com"}
+        )
+
+        done_url = reverse("accounts:password_reset_done")
+        self.assertRedirects(known_response, done_url)
+        self.assertRedirects(unknown_response, done_url)
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_password_reset_link_changes_password_and_completes(self):
+        user = User.objects.create_user(
+            username="player", email="player@example.com", password="password123"
+        )
+
+        response = self.client.post(
+            reverse("accounts:password_reset"), {"email": user.email}
+        )
+        self.assertRedirects(response, reverse("accounts:password_reset_done"))
+        self.assertEqual(len(mail.outbox), 1)
+
+        reset_url = next(
+            line for line in mail.outbox[0].body.splitlines()
+            if "/accounts/password/reset/" in line
+        )
+        confirm_response = self.client.get(reset_url, follow=True)
+        self.assertEqual(confirm_response.status_code, 200)
+        self.assertContains(confirm_response, "Choisir un nouveau mot de passe")
+        confirm_url = confirm_response.redirect_chain[-1][0]
+
+        response = self.client.post(
+            confirm_url,
+            {"new_password1": "Newsecurepass123!", "new_password2": "Newsecurepass123!"},
+        )
+
+        self.assertRedirects(response, reverse("accounts:password_reset_complete"))
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("Newsecurepass123!"))
+
     def test_edit_profile_rejects_oversized_avatar(self):
         user = User.objects.create_user(username="player", password="password123")
         self.client.force_login(user)
@@ -85,6 +139,17 @@ class AccountsViewsTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn(reverse("accounts:login"), response.url)
 
+    def test_empty_profile_does_not_load_chart_scripts(self):
+        user = User.objects.create_user(username="player", password="password123")
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("accounts:profile"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "chart.umd.min.js")
+        self.assertNotContains(response, "chartjs-adapter-date-fns")
+        self.assertContains(response, "Votre progression apparaîtra ici")
+
     def test_profile_shows_score_and_updates_history(self):
         user = User.objects.create_user(username="player", password="password123")
         problem = Problem.objects.create(
@@ -103,6 +168,9 @@ class AccountsViewsTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context["total_score"], problem.get_score())
+        self.assertContains(response, 'aria-label="Période de progression"')
+        self.assertContains(response, 'aria-pressed="true"')
+        self.assertContains(response, "chart.umd.min.js")
         user.refresh_from_db()
         self.assertEqual(len(user.profile.previous_scores), 1)
 

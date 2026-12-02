@@ -12287,6 +12287,11 @@ textarea.form-control-lg {
   --bc-radius-card: 0.4rem;
   --bc-radius-control: 0.32rem;
   --bc-radius-button: 0.32rem;
+  --bc-radius-feature: 1.25rem;
+  --bc-radius-surface: 0.9rem;
+  --bc-radius-navigation: 0.85rem;
+  --bc-radius-chip: 0.55rem;
+  --bc-radius-icon: 0.9rem;
   --bc-status-solved: #1d684d;
   --bc-status-solved-bg: #e5f1e9;
   --bc-status-solved-border: #41866c;
@@ -12304,6 +12309,7 @@ textarea.form-control-lg {
   --bc-shadow-hover: 0 12px 30px rgba(23, 47, 64, 0.13);
   --bs-body-bg: var(--bc-page);
   --bs-body-color: var(--bc-text);
+  --bs-body-color-rgb: 23, 47, 64;
   --bs-emphasis-color: var(--bc-text);
   --bs-secondary-color: var(--bc-muted);
   --bs-tertiary-bg: var(--bc-surface-tint);
@@ -12341,6 +12347,11 @@ textarea.form-control-lg {
   --bc-radius-card: 0.4rem;
   --bc-radius-control: 0.32rem;
   --bc-radius-button: 0.32rem;
+  --bc-radius-feature: 1.25rem;
+  --bc-radius-surface: 0.9rem;
+  --bc-radius-navigation: 0.85rem;
+  --bc-radius-chip: 0.55rem;
+  --bc-radius-icon: 0.9rem;
   --bc-status-solved: #a9dfbf;
   --bc-status-solved-bg: #1d4037;
   --bc-status-solved-border: #5aa884;
@@ -12358,6 +12369,7 @@ textarea.form-control-lg {
   --bc-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.28);
   --bs-body-bg: var(--bc-page);
   --bs-body-color: var(--bc-text);
+  --bs-body-color-rgb: 240, 238, 230;
   --bs-emphasis-color: var(--bc-text);
   --bs-secondary-color: var(--bc-muted);
   --bs-tertiary-bg: var(--bc-surface-tint);
@@ -12930,7 +12942,7 @@ a:hover {
     padding: 1rem;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 580px) {
   .site-mobile-brand span {
     display: none;
   }
@@ -12938,8 +12950,28 @@ a:hover {
     width: 32px;
     height: 32px;
   }
+  .site-search-form .form-control {
+    padding-right: 0.35rem;
+    padding-left: 2rem;
+  }
+  .site-search-form > .bi-search {
+    left: 0.65rem;
+  }
+}
+@media (max-width: 420px) {
+  .site-mobile-brand {
+    display: none;
+  }
   .site-topbar {
     gap: 0.45rem;
+  }
+}
+@media (max-width: 360px) {
+  .site-topbar-notifications {
+    display: none;
+  }
+  .site-topbar-search {
+    min-width: 0;
   }
 }
 .btn {
@@ -13530,6 +13562,211 @@ blockquote {
   }
   .table tbody td {
     padding: 0.7rem 0.65rem;
+  }
+}
+.physics-reference {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: var(--bc-text, var(--bs-body-color));
+}
+
+.physics-reference-hero {
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--bc-border, var(--bs-border-color));
+  border-radius: var(--bc-radius-feature);
+  background: linear-gradient(135deg, var(--bc-surface, var(--bs-body-bg)), var(--bc-surface-tint, var(--bs-tertiary-bg)));
+  margin-bottom: 1.5rem;
+}
+.physics-reference-hero h1 {
+  margin: 0.35rem 0 0.65rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.physics-reference-hero p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--bc-muted, var(--bs-secondary-color));
+  font-size: 1.05rem;
+}
+
+.physics-reference-kicker, .physics-reference-index {
+  color: var(--bc-primary, var(--bs-primary));
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.physics-reference-nav {
+  position: sticky;
+  z-index: 5;
+  top: 5.5rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.65rem;
+  border: 1px solid var(--bc-border, var(--bs-border-color));
+  border-radius: var(--bc-radius-navigation);
+  background: var(--bc-surface, var(--bs-body-bg));
+  box-shadow: var(--bc-shadow-sm);
+  margin-bottom: 2.5rem;
+}
+.physics-reference-nav a {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--bc-radius-chip);
+  color: var(--bc-text, var(--bs-body-color));
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.physics-reference-nav a:hover, .physics-reference-nav a:focus-visible {
+  color: var(--bc-primary, var(--bs-primary));
+  background: var(--bc-surface-tint, var(--bs-tertiary-bg));
+}
+
+.physics-reference-section {
+  scroll-margin-top: 5.5rem;
+  margin-bottom: 3rem;
+}
+
+.physics-reference-section-heading {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.physics-reference-section-heading h2 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 700;
+}
+
+.physics-reference-section-heading p {
+  margin: 0;
+  color: var(--bc-muted, var(--bs-secondary-color));
+}
+
+.physics-reference-index {
+  padding-top: 0.35rem;
+}
+
+.physics-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.physics-formula-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--bc-border, var(--bs-border-color));
+  border-radius: var(--bc-radius-surface);
+  background: var(--bc-surface, var(--bs-body-bg));
+}
+
+.physics-formula-card h3, .physics-constant-info h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.physics-formula-math {
+  overflow-x: auto;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border-radius: var(--bc-radius-chip);
+  background: var(--bc-surface-tint, var(--bs-tertiary-bg));
+}
+
+.physics-formula-card > p {
+  margin: 0.85rem 0 0;
+  color: var(--bc-muted, var(--bs-secondary-color));
+  font-size: 0.92rem;
+}
+
+.physics-formula-card .physics-formula-variables {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bc-border, var(--bs-border-color));
+}
+
+.physics-formula-variables strong {
+  color: var(--bc-text, var(--bs-body-color));
+}
+
+.physics-constant-list {
+  overflow: hidden;
+  border: 1px solid var(--bc-border, var(--bs-border-color));
+  border-radius: var(--bc-radius-surface);
+  background: var(--bc-surface, var(--bs-body-bg));
+}
+
+.physics-constant-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) minmax(13rem, auto);
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--bc-border, var(--bs-border-color));
+}
+
+.physics-constant-row:last-child {
+  border-bottom: 0;
+}
+
+.physics-constant-symbol {
+  color: var(--bc-primary, var(--bs-primary));
+  font-size: 1.15rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+.physics-constant-info h3 {
+  margin-bottom: 0.2rem;
+}
+
+.physics-constant-info p {
+  margin: 0;
+  color: var(--bc-muted, var(--bs-secondary-color));
+  font-size: 0.88rem;
+}
+
+.physics-constant-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.physics-constant-value small {
+  color: var(--bc-muted, var(--bs-secondary-color));
+  font-weight: 500;
+}
+
+.physics-reference-sources {
+  margin: 1rem 0 0;
+  color: var(--bc-muted, var(--bs-secondary-color));
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .physics-formula-grid {
+    grid-template-columns: 1fr;
+  }
+  .physics-constant-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.9rem;
+  }
+  .physics-constant-value {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
   }
 }
 /* Home and discovery */

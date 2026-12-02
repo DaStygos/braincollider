@@ -5,12 +5,13 @@ from django.core.exceptions import ValidationError
 class BroadcastNotificationForm(forms.Form):
     message = forms.CharField(
         label="Message",
-        widget=forms.Textarea(attrs={"rows": 6, "autofocus": True}),
+        widget=forms.Textarea(attrs={"class": "form-control", "rows": 6, "autofocus": True}),
         max_length=1000,
     )
     redirect_url = forms.CharField(
         label="Lien de redirection (optionnel)",
         required=False,
+        widget=forms.TextInput(attrs={"class": "form-control"}),
         max_length=500,
     )
 

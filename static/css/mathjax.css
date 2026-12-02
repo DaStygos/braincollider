@@ -28,7 +28,7 @@
 }
 
 .problem-secondary-sidebar {
-  color: var(--bc-muted, #716d80);
+  color: var(--bc-muted);
 }
 
 .problem-secondary-card {
@@ -81,7 +81,7 @@
   padding: 0.75rem 1rem;
   border: 1px dashed var(--bc-border, #c8d0d0);
   background: var(--bc-surface, #fff);
-  color: var(--bc-text, #262435);
+  color: var(--bc-text);
   line-height: 1.7;
   white-space: pre-wrap;
   overflow-x: auto;

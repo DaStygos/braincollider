@@ -39,7 +39,7 @@ class TopicForm(forms.ModelForm):
                     "class": "form-select",
                     "size": 8,
                     "data-problem-picker": "true",
-                    "aria-label": "Problèmes associés",
+                    "aria-describedby": "problem-picker-count problem-picker-help",
                 }
             ),
         }

@@ -92,11 +92,14 @@ a:focus { color: var(--link-hover-color); }
 #branding h1 a,
 #site-name,
 #site-name a { color: #fffefa; }
+#branding { min-width: 0; max-width: 100%; }
 #site-name a { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+#site-name a { max-width: 100%; }
 #site-name img { display: block; }
 .admin-brand-name { font-family: "Barlow Condensed", sans-serif; font-size: 1.55rem; font-weight: 700; }
 .admin-brand-context { padding-left: 0.7rem; border-left: 1px solid rgba(255, 254, 250, 0.38); color: #e6c45b; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 #user-tools { color: rgba(255, 254, 250, 0.78); font-size: 0.8rem; }
+#user-tools .theme-toggle { display: none; }
 #user-tools a { color: #fffefa; }
 #user-tools a:hover { color: #e6c45b; }
 .admin-global-nav { display: inline-flex; align-items: center; gap: 0.7rem; margin-left: 1.3rem; }
@@ -213,18 +216,27 @@ ul.errorlist { border-color: #bb5548; background: color-mix(in srgb, #bb4438 12%
 .admin-quick-action__description { color: var(--admin-muted); font-size: 0.8rem; }
 .admin-quick-action__arrow { color: var(--admin-red); }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  #header { display: block; height: auto; min-height: 11rem; }
+  #user-tools { display: block; float: none; margin-top: 0.55rem; }
+  .admin-global-nav { display: flex; flex-wrap: wrap; margin: 0.65rem 0 0; }
   #content-related { width: 100%; }
   #content-main,
   #content-related { float: none; }
-  .admin-global-nav { margin: 0.65rem 0 0; }
 }
 
 @media (max-width: 640px) {
-  #header { align-items: flex-start; flex-direction: column; }
-  #user-tools { margin-top: 0.55rem; }
+  #header { display: block; height: auto; min-height: 11rem; }
+  #site-name a { flex-wrap: wrap; }
+  .admin-brand-context { margin-left: 44px; padding-left: 0; border-left: 0; }
+  #user-tools { display: block; float: none; margin-top: 0.55rem; }
+  .admin-global-nav { display: flex; flex-wrap: wrap; margin: 0.65rem 0 0; }
   .admin-quick-actions { grid-template-columns: minmax(0, 1fr); }
   #container { width: min(100% - 1rem, 108rem); }
   #content { padding-top: 0.6rem; }
   .admin-dashboard__panel-header { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 380px) {
+  #header { min-height: 15rem; }
 }

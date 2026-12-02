@@ -46,7 +46,7 @@
   height: 2.75rem;
   place-items: center;
   border: 1px solid var(--bc-border);
-  border-radius: 0.85rem;
+  border-radius: var(--bc-radius-icon);
   background: var(--bc-surface-tint);
   color: var(--bc-primary);
   font-size: 1.1rem;

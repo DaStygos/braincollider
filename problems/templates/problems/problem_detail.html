@@ -76,9 +76,9 @@
     <!-- Détails -->
     <div class="card problem-secondary-card border-0 shadow-sm">
       <div class="card-body p-4">
-        <h6 class="text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
+        <h2 class="h6 text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
           <i class="bi bi-info-circle-fill"></i> Détails
-        </h6>
+        </h2>
         <dl class="row small mb-0">
           <dt class="col-6 text-muted fw-normal">Catégorie</dt>
           <dd class="col-6 mb-1">{{ problem.get_category_display }}</dd>
@@ -100,9 +100,9 @@
     {% if not submission or submission.status != 'accepted' %}
     <div class="card problem-secondary-card border-0 shadow-sm">
       <div class="card-body p-4">
-        <h6 class="text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
+        <h2 class="h6 text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
           <i class="bi bi-lightbulb-fill"></i> Aide
-        </h6>
+        </h2>
         <p class="text-muted small mb-0">
           Rédigez votre démonstration ou vos calculs. Vous pouvez inclure des formules LaTeX entre <code>$…$</code> ou <code>$$…$$</code>. Un aperçu en direct est disponible dans la zone de réponse.
         </p>
@@ -120,10 +120,10 @@
     {% if submission and submission.status != 'rejected' %}
     <div class="card border-0 shadow-sm">
       <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <h6 class="text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
+        <h2 class="h6 text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
           <i class="bi bi-chat-left-text-fill"></i>
           {% if submission.status == 'accepted' %}Correction des autres soumissions{% else %}Conversation{% endif %}
-        </h6>
+        </h2>
         {% if submission.status == 'accepted' %}
           <span class="badge text-bg-success"><i class="bi bi-check-lg me-1"></i>Validée</span>
         {% elif submission.status == 'clarification' %}
@@ -175,7 +175,8 @@
             <form method="post">
               {% csrf_token %}
               <div class="mb-3">
-                <textarea name="content" rows="5" class="form-control font-monospace"
+                <label class="form-label" for="submission-message">{% if submission.status == 'clarification' %}Vos précisions{% else %}Votre commentaire{% endif %}</label>
+                <textarea id="submission-message" name="content" rows="5" class="form-control font-monospace"
                   placeholder="{% if submission.status == 'clarification' %}Apportez vos précisions…{% else %}Ajouter un commentaire…{% endif %}"
                   data-live-math-preview="answer-preview"></textarea>
               </div>
@@ -196,9 +197,9 @@
     <!-- Formulaire nouvelle soumission (pas de soumission, ou rejected) -->
     <div class="card border-0 shadow-sm">
       <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <h6 class="text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
+        <h2 class="h6 text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
           <i class="bi bi-chat-left-text-fill"></i> Conversation
-        </h6>
+        </h2>
         {% if submission and submission.status == 'rejected' %}
           <span class="badge text-bg-danger"><i class="bi bi-x-lg me-1"></i>Incorrecte</span>
         {% endif %}
@@ -209,7 +210,7 @@
             <i class="bi bi-inbox me-1"></i> Vous n'avez pas encore soumis de réponse pour ce problème.
           </p>
         {% else %}
-          <div class="alert alert-danger border-0 bg-danger bg-opacity-10 small mb-3">
+          <div class="alert alert-danger small mb-3">
             <i class="bi bi-arrow-counterclockwise me-1"></i>
             Votre réponse précédente a été refusée. Rédigez une nouvelle soumission ci-dessous.
           </div>
@@ -217,9 +218,13 @@
         <form method="post">
           {% csrf_token %}
           <div class="mb-3">
-            <textarea name="content" rows="5" class="form-control font-monospace"
-              placeholder="{% if submission and submission.status == 'rejected' %}Rédigez votre nouvelle réponse…{% else %}Rédigez votre réponse… Les formules LaTeX ($…$ ou $$…$$) sont supportées.{% endif %}"
-              data-live-math-preview="answer-preview"></textarea>
+            <label class="form-label" for="submission-answer">Votre réponse</label>
+            <textarea id="submission-answer" name="content" rows="5" class="form-control font-monospace"
+              placeholder="{% if submission and submission.status == 'rejected' %}Rédigez votre nouvelle réponse…{% else %}Rédigez votre réponse…{% endif %}"
+              data-live-math-preview="answer-preview" aria-describedby="answer-format-help"></textarea>
+            {% if not submission or submission.status == 'rejected' %}
+              <div class="form-text" id="answer-format-help">Les formules LaTeX ($…$ ou $$…$$) sont supportées.</div>
+            {% endif %}
           </div>
           <div class="mb-3">
             <span class="visually-hidden" id="answer-preview-label">Aperçu de la réponse</span>
@@ -256,9 +261,9 @@
       <div class="card-header bg-white border-bottom py-3 px-4">
         <a class="d-flex justify-content-between align-items-center text-decoration-none text-reset"
            data-bs-toggle="collapse" href="#submission-history" role="button" aria-expanded="false">
-          <h6 class="text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
+          <h2 class="h6 text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
             <i class="bi bi-clock-history"></i> Historique des tentatives
-          </h6>
+          </h2>
           <i class="bi bi-chevron-down text-muted small"></i>
         </a>
       </div>

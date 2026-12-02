@@ -43,6 +43,11 @@
   --bc-radius-card: 0.4rem;
   --bc-radius-control: 0.32rem;
   --bc-radius-button: 0.32rem;
+  --bc-radius-feature: 1.25rem;
+  --bc-radius-surface: 0.9rem;
+  --bc-radius-navigation: 0.85rem;
+  --bc-radius-chip: 0.55rem;
+  --bc-radius-icon: 0.9rem;
   --bc-status-solved: #1d684d;
   --bc-status-solved-bg: #e5f1e9;
   --bc-status-solved-border: #41866c;
@@ -60,6 +65,7 @@
   --bc-shadow-hover: 0 12px 30px rgba(23, 47, 64, 0.13);
   --bs-body-bg: var(--bc-page);
   --bs-body-color: var(--bc-text);
+  --bs-body-color-rgb: 23, 47, 64;
   --bs-emphasis-color: var(--bc-text);
   --bs-secondary-color: var(--bc-muted);
   --bs-tertiary-bg: var(--bc-surface-tint);
@@ -97,6 +103,11 @@
   --bc-radius-card: 0.4rem;
   --bc-radius-control: 0.32rem;
   --bc-radius-button: 0.32rem;
+  --bc-radius-feature: 1.25rem;
+  --bc-radius-surface: 0.9rem;
+  --bc-radius-navigation: 0.85rem;
+  --bc-radius-chip: 0.55rem;
+  --bc-radius-icon: 0.9rem;
   --bc-status-solved: #a9dfbf;
   --bc-status-solved-bg: #1d4037;
   --bc-status-solved-border: #5aa884;
@@ -114,6 +125,7 @@
   --bc-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.28);
   --bs-body-bg: var(--bc-page);
   --bs-body-color: var(--bc-text);
+  --bs-body-color-rgb: 240, 238, 230;
   --bs-emphasis-color: var(--bc-text);
   --bs-secondary-color: var(--bc-muted);
   --bs-tertiary-bg: var(--bc-surface-tint);

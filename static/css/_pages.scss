@@ -1,3 +1,5 @@
+@use "pages/formulas";
+
 /* Home and discovery */
 .home-page { display: grid; gap: clamp(2.4rem, 5vw, 4.5rem); }
 .home-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 0.7fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); min-height: 28rem; padding: clamp(1.6rem, 4vw, 3.3rem); border: 1px solid var(--bc-border); border-top: 6px solid var(--bc-accent); background: var(--bc-surface); }

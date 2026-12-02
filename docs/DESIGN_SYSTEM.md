@@ -16,11 +16,18 @@ Les variables sont définies dans `static/css/_theme.scss` et adaptées par `dat
 
 Les deux thèmes doivent garder un contraste lisible. N’ajoutez pas de couleurs hexadécimales dans les templates ; utilisez les rôles `--bc-*`.
 
+## Rayons
+
+- Contrôles et cartes courants : `--bc-radius-control`, `--bc-radius-button` et `--bc-radius-card`.
+- Surfaces éditoriales plus amples : `--bc-radius-feature` (1,25 rem) pour le bandeau principal, `--bc-radius-surface` (0,9 rem) pour les panneaux, `--bc-radius-navigation` (0,85 rem) pour les navigations de section et `--bc-radius-chip` (0,55 rem) pour les commandes intégrées. `--bc-radius-icon` (0,9 rem) unifie les tuiles d’icônes.
+- Ces rôles gardent la même valeur en thème clair et sombre; utilisez-les au lieu d’ajouter des rayons littéraux aux composants.
+
 ## Typographie et matières
 
 - Titres et index : Barlow Condensed, auto-hébergée dans `static/fonts/`.
 - Texte de lecture et contrôles : pile système sans sérif pour une lecture stable sur les interfaces de travail.
-- Monospace seulement pour les formules, données mesurées ou codes réellement présentés comme tels.
+- MathJax garde la pile STIX Two Text, Cambria Math, STIX Two Math et DejaVu Serif pour les glyphes de formule; le texte environnant conserve la pile système.
+- Monospace seulement pour les données mesurées ou codes réellement présentés comme tels.
 - Les repères graphiques sont des règles fines, numéros tabulaires et marques d’enregistrement géométriques. Pas de texture ajoutée, de faux manuscrit ou de motifs de grille décoratifs.
 
 ## Composition et navigation

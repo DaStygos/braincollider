@@ -147,8 +147,19 @@
   .site-footer { align-items: flex-start; padding: 1rem; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 580px) {
   .site-mobile-brand span { display: none; }
   .site-mobile-brand img { width: 32px; height: 32px; }
+  .site-search-form .form-control { padding-right: 0.35rem; padding-left: 2rem; }
+  .site-search-form > .bi-search { left: 0.65rem; }
+}
+
+@media (max-width: 420px) {
+  .site-mobile-brand { display: none; }
   .site-topbar { gap: 0.45rem; }
+}
+
+@media (max-width: 360px) {
+  .site-topbar-notifications { display: none; }
+  .site-topbar-search { min-width: 0; }
 }

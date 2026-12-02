@@ -23,7 +23,7 @@
           class="rounded-circle border mb-3"
           style="width: 100px; height: 100px; object-fit: cover;">
 
-        <h5 class="fw-semibold mb-1">{{ user.username }}</h5>
+        <p class="fw-semibold mb-1">{{ user.username }}</p>
         <p class="text-muted small mb-2">{{ user.email }}</p>
 
         <div class="d-flex justify-content-center gap-2 mb-3">
@@ -48,9 +48,9 @@
     <!-- Score total -->
     <div class="card border-0 shadow-sm profile-panel">
       <div class="card-body p-4">
-        <h6 class="text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
+        <h2 class="h6 text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
           <i class="bi bi-bar-chart-fill"></i> Score
-        </h6>
+        </h2>
         <div class="text-center">
           <span class="display-6 fw-bold text-primary">{{ total_score }}</span>
           <p class="text-muted small mb-0">point{{ total_score|pluralize }} au total</p>
@@ -62,21 +62,24 @@
     <div class="card border-0 shadow-sm profile-panel">
       <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h6 class="text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
+          <h2 class="h6 text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
             <i class="bi bi-graph-up-arrow"></i> Progression
-          </h6>
-          <div class="btn-group btn-group-sm" role="group" id="chart-range-btns">
-            <button type="button" class="btn btn-outline-secondary" data-days="7">7j</button>
-            <button type="button" class="btn btn-outline-secondary" data-days="30">30j</button>
-            <button type="button" class="btn btn-outline-secondary active" data-days="0">Tout</button>
+          </h2>
+          {% if total_submissions and chart_points %}
+          <div class="btn-group btn-group-sm" role="group" aria-label="Période de progression" id="chart-range-btns">
+            <button type="button" class="btn btn-outline-secondary" data-days="7" aria-pressed="false">7j</button>
+            <button type="button" class="btn btn-outline-secondary" data-days="30" aria-pressed="false">30j</button>
+            <button type="button" class="btn btn-outline-secondary active" data-days="0" aria-pressed="true">Tout</button>
           </div>
+          {% endif %}
         </div>
+        {% if total_submissions and chart_points %}
         <div class="profile-chart-frame" data-score-chart-labels="{{ chart_labels }}" data-score-chart-values="{{ chart_data }}">
           <canvas id="scoreChart" role="img" aria-label="Graphique des points cumulés au fil du temps" aria-describedby="score-chart-data-summary"></canvas>
-          <p id="scoreChartEmpty" class="chart-empty" role="status" hidden>
-            Votre progression apparaîtra ici dès que des points auront été attribués.
-          </p>
         </div>
+        {% else %}
+        <p class="chart-empty" role="status">Votre progression apparaîtra ici dès que des points auront été attribués.</p>
+        {% endif %}
         <details class="mt-3">
           <summary id="score-chart-data-summary">Consulter les données de progression</summary>
           <div class="table-responsive mt-2">
@@ -96,9 +99,9 @@
   <div class="col-12 col-lg-8">
     <div class="card border-0 shadow-sm profile-panel">
       <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <h6 class="text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
+        <h2 class="h6 text-uppercase text-muted fw-semibold small mb-0 d-flex align-items-center gap-2">
           <i class="bi bi-send-fill"></i> Mes soumissions
-        </h6>
+        </h2>
         <span class="badge text-bg-primary fs-6 fw-normal">
           {{ total_score }} point{{ total_score|pluralize }}
         </span>
@@ -127,6 +130,7 @@
 {% endblock %}
 
 {% block extra_js %}
+{% if total_submissions and chart_points %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script nonce="{{ request.csp_nonce }}">
@@ -152,12 +156,6 @@
     return lastBefore ? [{ x: cutoff, y: lastBefore.y }, ...filtered] : filtered;
   }
 
-  const hasSubmissions = {{ total_submissions }} > 0;
-  if (!allPoints.length || !hasSubmissions) {
-    ctx.hidden = true;
-    document.getElementById('scoreChartEmpty').hidden = false;
-    document.getElementById('chart-range-btns').hidden = true;
-  } else {
   const chart = new Chart(ctx, {
     type: 'line',
     data: {
@@ -226,12 +224,14 @@
   document.querySelectorAll('#chart-range-btns button').forEach(btn => {
     btn.addEventListener('click', function () {
       document.querySelectorAll('#chart-range-btns button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#chart-range-btns button').forEach(b => b.setAttribute('aria-pressed', 'false'));
       this.classList.add('active');
+      this.setAttribute('aria-pressed', 'true');
       const days = parseInt(this.dataset.days);
       chart.data.datasets[0].data = filterPoints(days);
       chart.update();
     });
   });
-  }
 </script>
+{% endif %}
 {% endblock %}

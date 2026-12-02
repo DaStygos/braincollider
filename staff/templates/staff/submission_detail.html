@@ -125,7 +125,8 @@
           <form method="post">
             {% csrf_token %}
             <div class="mb-3">
-              <textarea name="content" rows="5" class="form-control font-monospace" placeholder="Ajouter un message à la conversation..." data-live-math-preview="review-preview"></textarea>
+              <label class="form-label" for="review-message">Message à la conversation</label>
+              <textarea id="review-message" name="content" rows="5" class="form-control font-monospace" placeholder="Ajouter un message à la conversation..." data-live-math-preview="review-preview"></textarea>
             </div>
             <div class="d-flex flex-wrap gap-2 justify-content-end">
               <button name="decision" value="clarify" class="btn btn-warning text-dark" title="Demander des précisions" aria-label="Demander des précisions">

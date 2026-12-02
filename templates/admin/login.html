@@ -9,22 +9,22 @@
         <div class="card border-0 shadow-sm auth-panel">
             <div class="card-body p-4 p-md-5">
                 <div class="text-center mb-4">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 mb-3"
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle mb-3"
                          style="width: 56px; height: 56px;">
-                        <i class="bi bi-person-fill text-primary fs-4"></i>
+                        <i class="bi bi-person-fill text-primary fs-4" aria-hidden="true"></i>
                     </div>
-                    <h2 class="h4 fw-semibold mb-0">Administration</h2>
+                    <h1 class="h4 fw-semibold mb-0">Administration</h1>
                 </div>
 
                 {% if form.errors %}
-                    <div class="alert alert-danger border-0 bg-danger bg-opacity-10 small" role="alert">
+                    <div class="alert alert-danger small" role="alert">
                         <i class="bi bi-exclamation-circle me-1"></i>
                         Nom d'utilisateur ou mot de passe incorrect.
                     </div>
                 {% endif %}
 
                 {% if user.is_authenticated %}
-                    <div class="alert alert-danger border-0 bg-danger bg-opacity-10 small" role="alert">
+                    <div class="alert alert-danger small" role="alert">
                         Ce compte n'est pas autorisé à accéder à l'administration.
                     </div>
                 {% endif %}

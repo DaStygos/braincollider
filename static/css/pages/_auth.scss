@@ -18,7 +18,7 @@
   height: 3.5rem;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--bc-primary) 18%, var(--bc-border));
-  border-radius: 1rem;
+  border-radius: var(--bc-radius-icon);
   background: color-mix(in srgb, var(--bc-primary) 10%, var(--bc-surface));
   color: var(--bc-primary);
 }

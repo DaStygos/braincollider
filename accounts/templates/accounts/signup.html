@@ -14,12 +14,12 @@
                     <div class="auth-icon d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 mb-3">
                         <i class="bi bi-person-plus-fill text-primary fs-4"></i>
                     </div>
-                    <h2 class="h4 fw-semibold mb-0">Créer un compte</h2>
+                    <h1 class="h4 fw-semibold mb-0">Créer un compte</h1>
                 </div>
 
                 <!-- ── Erreurs globales ───────────────────────────────── -->
                 {% if form.errors %}
-                    <div class="alert alert-danger border-0 bg-danger bg-opacity-10 small" role="alert">
+                    <div class="alert alert-danger small" role="alert">
                         <i class="bi bi-exclamation-circle me-1"></i>
                         Une erreur est survenue. Veuillez vérifier les champs et réessayer.
                     </div>
@@ -31,9 +31,9 @@
                     {{ form.non_field_errors }}
 
                     <!-- Section : Identifiants -->
-                    <h6 class="text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
+                    <h2 class="h6 text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
                         <i class="bi bi-person-fill"></i> Identifiants
-                    </h6>
+                    </h2>
 
                     <div class="form-floating mb-3">
                         {{ form.username|add_class:"form-control" }}
@@ -60,9 +60,9 @@
                     </div>
 
                     <!-- Section : Consentements -->
-                    <h6 class="text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
+                    <h2 class="h6 text-uppercase text-muted fw-semibold small mb-3 d-flex align-items-center gap-2">
                         <i class="bi bi-shield-check-fill"></i> Consentements
-                    </h6>
+                    </h2>
 
                     <div class="auth-consent-list">
                     <div class="d-flex align-items-start gap-2">
