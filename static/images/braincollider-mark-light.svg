@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
-  <rect x="1" y="1" width="42" height="42" rx="8" fill="#142f42"/>
-  <path d="M10 8.5h18l6 6v21H10z" fill="#fffefa"/>
-  <path d="M28 8.5v6h6" fill="none" stroke="#142f42" stroke-linejoin="round" stroke-width="1.5"/>
-  <path d="M14.5 19h14M14.5 23h14M14.5 27h7" fill="none" stroke="#526371" stroke-linecap="square" stroke-width="1.6"/>
-  <path d="M25 29h7" fill="none" stroke="#bb4438" stroke-linecap="square" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Braincollider : produit vectoriel</title>
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#142f42"/>
+  <path d="M32 34 14 45 32 56 50 45 32 34Z" fill="#fffefa" fill-opacity=".23" stroke="#fffefa" stroke-opacity=".65" stroke-width="1"/>
+  <g fill="#fffefa" stroke="#fffefa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 34 17 43" fill="none"/>
+    <path d="m11 47 4-9 6 8-10 1Z" stroke="none"/>
+    <path d="M32 34 47 43" fill="none"/>
+    <path d="m53 47-10-1 6-8 4 9Z" stroke="none"/>
+  </g>
+  <g fill="#f17b63" stroke="#f17b63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 34V15" fill="none"/>
+    <path d="m32 8-5 9h10l-5-9Z" stroke="none"/>
+  </g>
+  <circle cx="32" cy="34" r="3" fill="#f17b63"/>
 </svg>
