@@ -16,5 +16,6 @@
         "reason": "MathJax formula glyph stack in static/css/mathjax.css; documented as a scientific typesetting exception in docs/DESIGN_SYSTEM.md."
       }
     ]
-  }
+  },
+  "buildPath": "comp"
 }

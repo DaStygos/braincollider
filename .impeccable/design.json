@@ -1,52 +1,336 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T23:00:19Z",
+  "generatedAt": "2026-12-03T00:00:00Z",
   "title": "Design System: BrainCollider",
   "extensions": {
     "colorMeta": {
-      "paper": { "role": "neutral", "displayName": "Olympiad Paper", "canonical": "#f0eee7" },
-      "surface": { "role": "neutral", "displayName": "Problem Surface", "canonical": "#fffefa" },
-      "surface-raised": { "role": "neutral", "displayName": "Raised Paper", "canonical": "#f7f4e9" },
-      "surface-tint": { "role": "neutral", "displayName": "Cool Index Tint", "canonical": "#e8ecec" },
-      "ink": { "role": "neutral", "displayName": "Deep Physics Ink", "canonical": "#172f40" },
-      "muted-ink": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "#526371" },
-      "border": { "role": "neutral", "displayName": "Index Rule", "canonical": "#c8d0d0" },
-      "primary": { "role": "primary", "displayName": "Deep Physics Blue", "canonical": "#164762" },
-      "primary-hover": { "role": "primary", "displayName": "Deep Blue Hover", "canonical": "#10384e" },
-      "navigation-ink": { "role": "neutral", "displayName": "Index Navy", "canonical": "#142f42" },
-      "active-accent": { "role": "tertiary", "displayName": "Signal Vermilion", "canonical": "#bb4438" },
-      "signal": { "role": "secondary", "displayName": "Brass Marker", "canonical": "#e2bd4b" },
-      "dark-signal": { "role": "secondary", "displayName": "Night Brass Marker", "canonical": "#e6c45b" },
-      "active-icon": { "role": "secondary", "displayName": "Active Icon Cream", "canonical": "#fff2d6" },
-      "teal": { "role": "secondary", "displayName": "Science Teal", "canonical": "#237b79" },
-      "retry-border": { "role": "tertiary", "displayName": "Retry Border", "canonical": "#bb5548" },
-      "star-rating": { "role": "secondary", "displayName": "Star Rating Ochre", "canonical": "#a36a10" },
-      "dark-star-rating": { "role": "secondary", "displayName": "Night Star Rating", "canonical": "#f0d48b" },
-      "mobile-scrim": { "role": "neutral", "displayName": "Mobile Navigation Scrim", "canonical": "rgba(10, 25, 34, 0.42)" },
-      "dark-paper": { "role": "neutral", "displayName": "Night Slate", "canonical": "#101f2a" },
-      "dark-surface": { "role": "neutral", "displayName": "Night Surface", "canonical": "#182b38" },
-      "dark-ink": { "role": "neutral", "displayName": "Warm Night Ink", "canonical": "#f0eee6" },
-      "dark-primary": { "role": "primary", "displayName": "Night Blue", "canonical": "#a9d0d0" },
-      "dark-accent": { "role": "tertiary", "displayName": "Night Vermilion", "canonical": "#f17b63" }
+      "paper": {
+        "role": "neutral",
+        "displayName": "Olympiad Paper",
+        "canonical": "#f0eee7",
+        "tonalRamp": [
+          "#0c0b09",
+          "#23221e",
+          "#3c3a35",
+          "#57554f",
+          "#73716b",
+          "#9a9892",
+          "#c0beb7",
+          "#efeeeb"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Problem Surface",
+        "canonical": "#fffefa",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#222220",
+          "#3b3a37",
+          "#565552",
+          "#72716e",
+          "#999895",
+          "#bfbeba",
+          "#efeeed"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#f7f4e9",
+        "tonalRamp": [
+          "#0c0b08",
+          "#23221c",
+          "#3d3b32",
+          "#58554c",
+          "#747268",
+          "#9b988e",
+          "#c1beb3",
+          "#f0eeea"
+        ]
+      },
+      "surface-tint": {
+        "role": "neutral",
+        "displayName": "Cool Index Tint",
+        "canonical": "#e8ecec",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#202222",
+          "#383b3b",
+          "#535656",
+          "#6f7272",
+          "#959999",
+          "#bbbebe",
+          "#edefef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Physics Ink",
+        "canonical": "#172f40",
+        "tonalRamp": [
+          "#050c12",
+          "#14242f",
+          "#253d4f",
+          "#3f596b",
+          "#5b7589",
+          "#819cb1",
+          "#a6c2d8",
+          "#e4f0fa"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#526371",
+        "tonalRamp": [
+          "#070c10",
+          "#19232b",
+          "#2d3d49",
+          "#475865",
+          "#637482",
+          "#899baa",
+          "#aec1d0",
+          "#e8f0f7"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Index Rule",
+        "canonical": "#c8d0d0",
+        "tonalRamp": [
+          "#090c0c",
+          "#1e2323",
+          "#353c3c",
+          "#505757",
+          "#6c7373",
+          "#929a9a",
+          "#b8bfbf",
+          "#ecefef"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Deep Physics Blue",
+        "canonical": "#164762",
+        "tonalRamp": [
+          "#010d16",
+          "#042536",
+          "#0c3f5a",
+          "#2b5b77",
+          "#487895",
+          "#6f9fbe",
+          "#93c5e5",
+          "#ddf2ff"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Deep Blue Hover",
+        "canonical": "#10384e",
+        "tonalRamp": [
+          "#020d14",
+          "#0b2433",
+          "#183f55",
+          "#345a72",
+          "#507790",
+          "#769eb8",
+          "#9ac4df",
+          "#e0f1fd"
+        ]
+      },
+      "navigation-ink": {
+        "role": "neutral",
+        "displayName": "Index Navy",
+        "canonical": "#142f42",
+        "tonalRamp": [
+          "#040c13",
+          "#122431",
+          "#233e51",
+          "#3d596e",
+          "#59758b",
+          "#7f9db4",
+          "#a3c2da",
+          "#e3f1fb"
+        ]
+      },
+      "active-accent": {
+        "role": "tertiary",
+        "displayName": "Signal Vermilion",
+        "canonical": "#bb4438",
+        "tonalRamp": [
+          "#200000",
+          "#4a0000",
+          "#780000",
+          "#99231a",
+          "#bb4438",
+          "#e96d5e",
+          "#ff9382",
+          "#ffdfd6"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Brass Marker",
+        "canonical": "#e2bd4b",
+        "tonalRamp": [
+          "#140900",
+          "#331d00",
+          "#553300",
+          "#724f00",
+          "#8f6c00",
+          "#b8940d",
+          "#dfba47",
+          "#fdeec4"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Science Teal",
+        "canonical": "#237b79",
+        "tonalRamp": [
+          "#000f0f",
+          "#002a29",
+          "#004746",
+          "#006361",
+          "#2a807e",
+          "#56a8a6",
+          "#7dcfcc",
+          "#d6f6f4"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Night Slate",
+        "canonical": "#101f2a",
+        "tonalRamp": [
+          "#070c10",
+          "#19232b",
+          "#2d3d49",
+          "#475865",
+          "#637482",
+          "#899ba9",
+          "#aec1d0",
+          "#e8f0f6"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#182b38",
+        "tonalRamp": [
+          "#060c11",
+          "#17232c",
+          "#2a3d4b",
+          "#445867",
+          "#607584",
+          "#869cac",
+          "#aac1d2",
+          "#e6f0f7"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Warm Night Ink",
+        "canonical": "#f0eee6",
+        "tonalRamp": [
+          "#0c0b09",
+          "#23221d",
+          "#3c3b34",
+          "#57554f",
+          "#73726b",
+          "#9a9891",
+          "#c0beb6",
+          "#efeeeb"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "Night Blue",
+        "canonical": "#a9d0d0",
+        "tonalRamp": [
+          "#030d0e",
+          "#0f2626",
+          "#1e4142",
+          "#395d5d",
+          "#55797a",
+          "#7ba1a1",
+          "#a0c6c6",
+          "#e2f2f2"
+        ]
+      },
+      "dark-accent": {
+        "role": "tertiary",
+        "displayName": "Night Vermilion",
+        "canonical": "#f17b63",
+        "tonalRamp": [
+          "#200000",
+          "#480000",
+          "#750000",
+          "#972813",
+          "#b94833",
+          "#e67159",
+          "#ff977e",
+          "#ffe0d4"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Index Display", "purpose": "Condensed headings and problem titles." },
-      "body": { "displayName": "System Sans", "purpose": "Readable interface and long-form problem content." },
-      "monospace": { "displayName": "Measurement Mono", "purpose": "Formulas, measured values and code only." }
+      "display": {
+        "displayName": "Index Display",
+        "purpose": "Condensed headings and problem titles."
+      },
+      "body": {
+        "displayName": "System Sans",
+        "purpose": "Readable interface and long-form problem content."
+      },
+      "monospace": {
+        "displayName": "Measurement Mono",
+        "purpose": "Formulas, measured values and code only."
+      }
     },
     "shadows": [
-      { "name": "bc-shadow-sm", "value": "0 3px 12px rgba(23, 47, 64, 0.06)", "purpose": "Subtle separation for compact panels in the light theme." },
-      { "name": "bc-shadow", "value": "0 8px 24px rgba(23, 47, 64, 0.08)", "purpose": "Raised cards and floating panels in the light theme." },
-      { "name": "bc-shadow-hover", "value": "0 12px 30px rgba(23, 47, 64, 0.13)", "purpose": "Hover separation for interactive cards." }
+      {
+        "name": "bc-shadow-sm",
+        "value": "0 3px 12px rgba(23, 47, 64, 0.06)",
+        "purpose": "Subtle separation for compact floating elements in the light theme; not content cards."
+      },
+      {
+        "name": "bc-shadow",
+        "value": "0 8px 24px rgba(23, 47, 64, 0.08)",
+        "purpose": "Floating account and navigation menus in the light theme."
+      },
+      {
+        "name": "bc-shadow-hover",
+        "value": "0 12px 30px rgba(23, 47, 64, 0.13)",
+        "purpose": "Available hover token; flat content cards do not use it."
+      }
     ],
     "motion": [
-      { "name": "navigation-transition", "value": "150ms ease", "purpose": "Navigation hover and active color transitions." },
-      { "name": "mobile-menu-transition", "value": "180ms ease-out", "purpose": "Mobile navigation panel reveal." }
+      {
+        "name": "navigation-transition",
+        "value": "150ms ease",
+        "purpose": "Navigation hover and active color transitions."
+      },
+      {
+        "name": "mobile-menu-transition",
+        "value": "180ms ease-out",
+        "purpose": "Mobile navigation panel reveal."
+      }
     ],
     "breakpoints": [
-      { "name": "mobile-navigation", "value": "767.98px" },
-      { "name": "navigation-collapse", "value": "991.98px" },
-      { "name": "compact-filter-layout", "value": "480px" }
+      {
+        "name": "mobile-navigation",
+        "value": "767.98px"
+      },
+      {
+        "name": "navigation-collapse",
+        "value": "991.98px"
+      },
+      {
+        "name": "compact-filter-layout",
+        "value": "480px"
+      }
     ]
   },
   "components": [
@@ -83,15 +367,43 @@
     }
   ],
   "narrative": {
-    "northStar": "Index d’un recueil des Olympiades",
-    "overview": "BrainCollider utilise les repères d’un recueil scientifique pour aider à trouver, comparer, résoudre et corriger des problèmes de physique. La même hiérarchie visuelle s’étend aux pages publiques, aux parcours connectés, au staff et à Django Admin.",
-    "keyCharacteristics": ["Recherche de problèmes en premier", "Hiérarchie éditoriale lisible", "États comparables", "Même système pour le produit et les outils staff"],
-    "rules": [
-      { "name": "Recherche d’abord", "body": "La recherche globale reste visible et la bibliothèque place filtres et résultats au premier plan.", "section": "layout" },
-      { "name": "Palette à deux thèmes", "body": "Les rôles papier, encre, sélection et repère restent cohérents en clair et sombre.", "section": "colors" },
-      { "name": "État explicite", "body": "Un état reste lisible par son libellé et sa forme; la couleur ne porte pas seule l’information.", "section": "components" }
+    "northStar": "L’index scientifique ouvert",
+    "overview": "BrainCollider organise les problèmes de physique comme un index clair pour les Olympiades et pour d’autres parcours d’apprentissage. Son interface reste calme, scientifique et sobre : elle met en avant la recherche, la comparaison des exercices et la lecture attentive des corrections sans ajouter de décoration qui concurrence le contenu.\n\nLes mêmes repères visuels traversent les pages publiques, l’entraînement, la communauté, les espaces staff et Django Admin. Les surfaces sont majoritairement plates; la couleur, les bordures et la typographie structurent l’information. Les commandes restent précises et familières.",
+    "keyCharacteristics": [
+      "Index lisible et scientifique",
+      "Palette papier, encre bleue et accents mesurés",
+      "Surfaces plates et composants précis",
+      "Thèmes clair et sombre cohérents"
     ],
-    "dos": ["Utiliser les variables --bc-*", "Garder les statuts lisibles par leur texte et leur icône", "Placer les filtres avant les résultats sur petit écran"],
-    "donts": ["Ne pas ajouter de textures décoratives", "Ne pas remplacer les contrôles conventionnels", "Ne pas modifier les textes produit sans demande explicite"]
+    "rules": [
+      {
+        "name": "The Explicit Status Rule",
+        "body": "Un statut reste compréhensible par son libellé et sa forme, même sans perception de sa couleur.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Mono Rule",
+        "body": "Réserver la chasse fixe aux formules, mesures et extraits de code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Content Rule",
+        "body": "Ne pas ajouter d’ombre aux cartes de contenu pour remplacer une hiérarchie déjà portée par la bordure et le ton de surface.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do utiliser les tokens --bc-* et vérifier les thèmes clair et sombre.",
+      "Do garder les statuts lisibles par leur texte et leur forme, en plus de la couleur.",
+      "Do préserver les labels, le lien d’évitement, les états :focus-visible et la réduction des animations.",
+      "Do réserver les polices à chasse fixe aux formules, mesures et extraits de code.",
+      "Do conserver les contrôles web natifs et les motifs de navigation déjà établis."
+    ],
+    "donts": [
+      "Don’t ajouter de texture ou de motif de grille décoratif derrière le contenu scientifique.",
+      "Don’t coder un statut uniquement par la couleur.",
+      "Don’t ajouter des ombres aux cartes de contenu plates.",
+      "Don’t modifier les textes produit, les formulaires, les permissions ou les comportements de page dans le cadre d’un changement visuel."
+    ]
   }
 }
