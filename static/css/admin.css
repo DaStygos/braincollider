@@ -426,7 +426,7 @@ a:focus {
 }
 
 #container {
-  width: min(100% - 2rem, 108rem);
+  width: min(100% - 2rem, 84rem);
   max-width: none;
   margin: 0 auto;
 }
@@ -636,6 +636,34 @@ ul.errorlist {
 
 #nav-sidebar a {
   color: var(--admin-ink);
+}
+
+#toggle-nav-sidebar {
+  top: 1rem;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  flex: 0 0 2.75rem;
+  align-self: flex-start;
+  margin: 1rem 0 0;
+  border: 1px solid var(--admin-border);
+  border-radius: 0.35rem;
+  background: var(--admin-surface);
+  color: var(--admin-ink);
+}
+
+#toggle-nav-sidebar:hover,
+#toggle-nav-sidebar:focus-visible {
+  border-color: var(--primary);
+  background: var(--admin-tint);
+  color: var(--primary);
+}
+
+.main > #nav-sidebar + .content {
+  max-width: calc(100% - 2.75rem);
+}
+
+.main.shifted > #nav-sidebar + .content {
+  max-width: calc(100% - 20rem);
 }
 
 .admin-dashboard {
@@ -872,7 +900,8 @@ ul.errorlist {
     grid-template-columns: minmax(0, 1fr);
   }
   #container {
-    width: min(100% - 1rem, 108rem);
+    width: min(100% - 1rem, 84rem);
+    min-width: 0;
   }
   #content {
     padding-top: 0.6rem;
@@ -880,6 +909,12 @@ ul.errorlist {
   .admin-dashboard__panel-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+@media (max-width: 767px) {
+  .main > #nav-sidebar + .content,
+  .main.shifted > #nav-sidebar + .content {
+    max-width: 100%;
   }
 }
 @media (max-width: 380px) {

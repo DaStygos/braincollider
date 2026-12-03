@@ -16,7 +16,7 @@ Première surface de la refonte globale : aider les lycéens et élèves de clas
 
 **STORY:** L’élève recherche ou filtre par thème, difficulté, auteur et état, compare les repères utiles, ouvre un problème, répond et suit sa correction. Les liens vers les problèmes restent visibles dans les échanges et dans les outils de correction.
 
-**FIRST VIEWPORT:** Une navigation latérale persistante donne accès aux problèmes, à l’entraînement, à la communauté, à la progression, aux corrections et au compte selon les permissions. La zone de travail ouvre sur « Bibliothèque de problèmes », son texte actuel, une recherche évidente, des filtres utilisables et une liste de résultats lisible. Sur mobile, la navigation se replie et les filtres restent accessibles avant les résultats.
+**FIRST VIEWPORT:** Un en-tête horizontal aligne la marque, la recherche globale, les commandes de compte et les principaux parcours. « Problèmes » reste immédiatement visible; les outils associés sont regroupés sous Entraînement, Communauté et Progression. La zone de travail ouvre sur « Bibliothèque de problèmes », son texte actuel, des filtres utilisables et une liste de résultats lisible. Sur mobile, la recherche reste visible, la navigation se replie sous l’en-tête et les filtres restent accessibles avant les résultats.
 
 **SIGNATURE INTERACTION:** Des repères d’index attachés aux entrées relient thème, difficulté et état ; la sélection suit les filtres déjà existants et l’état demeure lisible par son libellé et sa forme, pas uniquement par sa couleur.
 

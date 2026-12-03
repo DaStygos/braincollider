@@ -12,6 +12,29 @@
   {{ block.super }}
   <script nonce="{{ request.csp_nonce }}">
     (function () {
+      let sidebarStorageAvailable = true;
+      try {
+        if (localStorage.getItem('django.admin.navSidebarIsOpen') === null) {
+          localStorage.setItem('django.admin.navSidebarIsOpen', 'false');
+        }
+      } catch (error) {
+        sidebarStorageAvailable = false;
+      }
+      if (!sidebarStorageAvailable) {
+        document.addEventListener('DOMContentLoaded', function () {
+          const toggle = document.getElementById('toggle-nav-sidebar');
+          const sidebar = document.getElementById('nav-sidebar');
+          const main = document.getElementById('main');
+          if (!toggle || !sidebar || !main) return;
+          toggle.setAttribute('aria-expanded', 'false');
+          main.classList.remove('shifted');
+          toggle.addEventListener('click', function () {
+            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', String(!isOpen));
+            main.classList.toggle('shifted', !isOpen);
+          });
+        });
+      }
       let theme = 'light';
       try {
         theme = localStorage.getItem('braincollider-theme') === 'dark' ? 'dark' : 'light';

@@ -80,9 +80,9 @@ Barlow Condensed donne aux titres une silhouette d’index imprimé; elle est au
 
 ## Layout
 
-Sur ordinateur, une table des matières fixe à gauche garde les rubriques principales accessibles; la recherche globale reste en haut. La zone de travail est large et centrée. La bibliothèque met les filtres à portée des résultats et rend les thèmes, difficultés et états rapidement comparables.
+Sur ordinateur, un en-tête horizontal aligne la marque, la recherche et les commandes de compte; une seconde ligne regroupe les destinations sous les parcours principaux, avec « Problèmes » toujours visible. La zone de travail, la navigation et le pied de page partagent une largeur maximale de 84 rem. Les pages de lecture peuvent garder une mesure plus courte. La bibliothèque met les filtres à portée des résultats et rend les thèmes, difficultés et états rapidement comparables.
 
-Sous 992 px, la navigation se replie dans un panneau mobile et la zone de travail reprend toute la largeur. Garder la recherche disponible et placer les filtres avant les résultats. Sur les écrans étroits, réduire les colonnes plutôt que l’espace des contrôles.
+Sous 1100 px, la navigation se replie sous l’en-tête et la zone de travail reprend toute la largeur. Garder la recherche visible et placer les filtres avant les résultats. Sur les écrans étroits, réduire les colonnes plutôt que l’espace des contrôles.
 
 ## Elevation & Depth
 

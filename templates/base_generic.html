@@ -45,73 +45,14 @@
 <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
 <div class="bc-shell">
-  <aside class="site-sidebar" aria-label="Navigation principale">
-    <a class="site-brand" href="{% url 'core:home' %}">
-      <img class="site-brand-mark site-brand-mark-light" src="{% static_versioned 'images/braincollider-mark-light.svg' %}" alt="" width="38" height="38">
-      <img class="site-brand-mark site-brand-mark-dark" src="{% static_versioned 'images/braincollider-mark-dark.svg' %}" alt="" width="38" height="38">
-      <span>BrainCollider</span>
-    </a>
-    <nav class="site-navigation collapse" id="site-navigation">
-      {% with current_namespace=request.resolver_match.namespace %}
-      <div class="site-nav-group">
-        <a class="site-nav-link site-nav-link--primary{% if current_namespace == 'problems' or request.resolver_match.url_name == 'suggest_problem' %} is-active{% endif %}" href="{% url 'problems:index' %}"{% if current_namespace == 'problems' %} aria-current="page"{% endif %}>
-          <i class="bi bi-journal-text" aria-hidden="true"></i><span>Problèmes</span>
-        </a>
-        <a class="site-nav-link{% if request.resolver_match.url_name == 'formulas' %} is-active{% endif %}" href="{% url 'core:formulas' %}"{% if request.resolver_match.url_name == 'formulas' %} aria-current="page"{% endif %}><i class="bi bi-calculator" aria-hidden="true"></i><span>Formules</span></a>
-        <a class="site-nav-link{% if current_namespace == 'training' and request.resolver_match.url_name == 'chapters' %} is-active{% endif %}" href="{% url 'training:chapters' %}"{% if current_namespace == 'training' and request.resolver_match.url_name == 'chapters' %} aria-current="page"{% endif %}><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Chapitres et exercices</span></a>
-        <a class="site-nav-link{% if current_namespace == 'training' and request.resolver_match.url_name == 'contests' %} is-active{% endif %}" href="{% url 'training:contests' %}"{% if current_namespace == 'training' and request.resolver_match.url_name == 'contests' %} aria-current="page"{% endif %}><i class="bi bi-trophy" aria-hidden="true"></i><span>Concours et tests virtuels</span></a>
-      </div>
-
-      <div class="site-nav-group">
-        <a class="site-nav-link{% if current_namespace == 'forum' %} is-active{% endif %}" href="{% url 'forum:topic_list' %}"{% if current_namespace == 'forum' %} aria-current="page"{% endif %}><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>Forum</span></a>
-        {% if user.is_authenticated %}<a class="site-nav-link{% if current_namespace == 'groups' %} is-active{% endif %}" href="{% url 'groups:group_list' %}"{% if current_namespace == 'groups' %} aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i><span>Groupes</span></a>{% endif %}
-      </div>
-
-      <div class="site-nav-group">
-        <a class="site-nav-link{% if current_namespace == 'leaderboard' %} is-active{% endif %}" href="{% url 'leaderboard:leaderboard' %}"{% if current_namespace == 'leaderboard' %} aria-current="page"{% endif %}><i class="bi bi-trophy" aria-hidden="true"></i><span>Classement</span></a>
-        <a class="site-nav-link{% if current_namespace == 'stats' %} is-active{% endif %}" href="{% url 'stats:dashboard' %}"{% if current_namespace == 'stats' %} aria-current="page"{% endif %}><i class="bi bi-bar-chart" aria-hidden="true"></i><span>Statistiques</span></a>
-      </div>
-
-      {% if can_access_pending_submissions %}
-      <div class="site-nav-group site-nav-group--staff">
-        <a class="site-nav-link{% if current_namespace == 'reviews' %} is-active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}>
-          <i class="bi bi-clipboard-check" aria-hidden="true"></i><span>Corrections</span>
-          {% if pending_submissions_count > 0 %}<span class="site-nav-count" aria-label="{{ pending_submissions_count }} corrections en attente">{% if pending_submissions_count > 99 %}99+{% else %}{{ pending_submissions_count }}{% endif %}</span>{% endif %}
-        </a>
-        {% if user.is_staff %}<a class="site-nav-link{% if current_namespace == 'staff' %} is-active{% endif %}" href="{% url 'staff:dashboard' %}"{% if current_namespace == 'staff' %} aria-current="page"{% endif %}><i class="bi bi-person-gear" aria-hidden="true"></i><span>Espace équipe</span></a>{% endif %}
-      </div>
-      {% endif %}
-      {% endwith %}
-
-      {% if user.is_authenticated %}
-      {% with unread_count=request.user.profile.get_unread_notifications_count %}
-      <div class="site-nav-group site-nav-group--account">
-        <a class="site-nav-link{% if request.resolver_match.namespace == 'notifications' %} is-active{% endif %}" href="{% url 'notifications:notifications_list' %}" aria-label="Notifications{% if unread_count > 0 %}, {{ unread_count }} non lues{% endif %}"{% if request.resolver_match.namespace == 'notifications' %} aria-current="page"{% endif %}>
-          <i class="bi bi-bell" aria-hidden="true"></i><span>Notifications</span>
-          {% if unread_count > 0 %}<span class="site-nav-count" aria-label="{{ unread_count }} non lues">{% if unread_count > 99 %}99+{% else %}{{ unread_count }}{% endif %}</span>{% endif %}
-        </a>
-        <a class="site-nav-link{% if request.resolver_match.namespace == 'accounts' %} is-active{% endif %}" href="{% url 'accounts:public_profile' user.username %}"{% if request.resolver_match.namespace == 'accounts' %} aria-current="page"{% endif %}><i class="bi bi-person-circle" aria-hidden="true"></i><span>Mon profil</span></a>
-        <a class="site-nav-link" href="{% url 'accounts:password_change' %}"><i class="bi bi-lock" aria-hidden="true"></i><span>Changer le mot de passe</span></a>
-        <form action="{% url 'accounts:logout' %}" method="post" class="site-nav-form">{% csrf_token %}<button type="submit" class="site-nav-link"><i class="bi bi-box-arrow-left" aria-hidden="true"></i><span>Déconnexion</span></button></form>
-      </div>
-      {% endwith %}
-      {% else %}
-      <div class="site-nav-group site-nav-group--account">
-        <a class="site-nav-link{% if request.resolver_match.url_name == 'login' %} is-active{% endif %}" href="{% url 'accounts:login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span>Connexion</span></a>
-        <a class="site-nav-link" href="{% url 'accounts:signup' %}"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Créer un compte</span></a>
-      </div>
-      {% endif %}
-    </nav>
-    <div class="site-sidebar-bottom">
-      {% if user.is_authenticated %}<span class="site-user-name">{{ user.username }}</span>{% endif %}
-      <button type="button" class="site-theme-toggle" id="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span>Mode sombre</span></button>
-    </div>
-  </aside>
-
-  <div class="site-workspace">
-    <header class="site-topbar">
+  <header class="site-header">
+    <div class="site-topbar">
       <button class="site-mobile-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#site-navigation" aria-controls="site-navigation" aria-expanded="false" aria-label="Ouvrir ou fermer le menu"><i class="bi bi-list" aria-hidden="true"></i></button>
-      <a class="site-mobile-brand" href="{% url 'core:home' %}"><img class="site-brand-mark site-brand-mark-light" src="{% static_versioned 'images/braincollider-mark-light.svg' %}" alt="" width="34" height="34"><img class="site-brand-mark site-brand-mark-dark" src="{% static_versioned 'images/braincollider-mark-dark.svg' %}" alt="" width="34" height="34"><span>BrainCollider</span></a>
+      <a class="site-brand" href="{% url 'core:home' %}">
+        <img class="site-brand-mark site-brand-mark-light" src="{% static_versioned 'images/braincollider-mark-light.svg' %}" alt="" width="38" height="38">
+        <img class="site-brand-mark site-brand-mark-dark" src="{% static_versioned 'images/braincollider-mark-dark.svg' %}" alt="" width="38" height="38">
+        <span>BrainCollider</span>
+      </a>
       <div class="site-topbar-search">
         <form class="site-search-form" role="search" method="get" action="{% url 'accounts:user_search' %}" id="user-search-form">
           <label class="visually-hidden" for="user-search-input">Rechercher un problème, un sujet du forum ou un membre</label>
@@ -121,8 +62,72 @@
         </form>
         <div class="dropdown-menu w-100" id="user-search-suggestions" role="listbox" aria-label="Suggestions de recherche" aria-live="polite" style="display: none; z-index: 1050;"></div>
       </div>
-      {% if user.is_authenticated %}<a class="site-topbar-notifications{% if request.resolver_match.namespace == 'notifications' %} is-active{% endif %}" href="{% url 'notifications:notifications_list' %}" aria-label="Notifications"><i class="bi bi-bell" aria-hidden="true"></i></a>{% endif %}
-    </header>
+      <div class="site-header-actions">
+        {% if user.is_authenticated %}
+          {% with unread_count=request.user.profile.get_unread_notifications_count %}
+          <a class="site-topbar-notifications{% if request.resolver_match.namespace == 'notifications' %} is-active{% endif %}" href="{% url 'notifications:notifications_list' %}" aria-label="Notifications{% if unread_count > 0 %}, {{ unread_count }} non lues{% endif %}"{% if request.resolver_match.namespace == 'notifications' %} aria-current="page"{% endif %}>
+            <i class="bi bi-bell" aria-hidden="true"></i>
+            {% if unread_count > 0 %}<span class="site-notification-count" aria-hidden="true">{% if unread_count > 99 %}99+{% else %}{{ unread_count }}{% endif %}</span>{% endif %}
+          </a>
+          {% endwith %}
+          <div class="dropdown">
+            <button class="site-account-toggle dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle" aria-hidden="true"></i><span>{{ user.username }}</span></button>
+            <ul class="dropdown-menu dropdown-menu-end site-account-menu">
+              <li><a class="dropdown-item" href="{% url 'accounts:public_profile' user.username %}"{% if request.resolver_match.url_name == 'public_profile' and request.resolver_match.kwargs.username == user.username %} aria-current="page"{% endif %}><i class="bi bi-person" aria-hidden="true"></i>Mon profil</a></li>
+              <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}"><i class="bi bi-lock" aria-hidden="true"></i>Changer le mot de passe</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button type="button" class="dropdown-item site-theme-toggle" id="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span>Mode sombre</span></button></li>
+              <li><form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>Déconnexion</button></form></li>
+            </ul>
+          </div>
+        {% else %}
+          <button type="button" class="site-theme-toggle site-theme-toggle--compact" id="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span>Mode sombre</span></button>
+          <a class="site-auth-link" href="{% url 'accounts:login' %}">Connexion</a>
+          <a class="site-auth-cta" href="{% url 'accounts:signup' %}">Créer un compte</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <nav class="site-navigation collapse" id="site-navigation" aria-label="Navigation principale">
+      {% with current_namespace=request.resolver_match.namespace %}
+      <a class="site-nav-link{% if current_namespace == 'problems' or request.resolver_match.url_name == 'suggest_problem' %} is-active{% endif %}" href="{% url 'problems:index' %}"{% if current_namespace == 'problems' %} aria-current="page"{% endif %}><i class="bi bi-journal-text" aria-hidden="true"></i><span>Problèmes</span></a>
+      <div class="dropdown">
+        <button class="site-nav-link dropdown-toggle{% if current_namespace == 'training' or request.resolver_match.url_name == 'formulas' %} is-active{% endif %}" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"><i class="bi bi-lightning-charge" aria-hidden="true"></i><span>Entraînement</span></button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'training:chapters' %}"{% if current_namespace == 'training' and request.resolver_match.url_name == 'chapters' %} aria-current="page"{% endif %}><i class="bi bi-diagram-3" aria-hidden="true"></i>Chapitres et exercices</a></li>
+          <li><a class="dropdown-item" href="{% url 'training:contests' %}"{% if current_namespace == 'training' and request.resolver_match.url_name == 'contests' %} aria-current="page"{% endif %}><i class="bi bi-trophy" aria-hidden="true"></i>Concours et tests virtuels</a></li>
+          <li><a class="dropdown-item" href="{% url 'core:formulas' %}"{% if request.resolver_match.url_name == 'formulas' %} aria-current="page"{% endif %}><i class="bi bi-calculator" aria-hidden="true"></i>Formules</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <button class="site-nav-link dropdown-toggle{% if current_namespace == 'forum' or current_namespace == 'groups' %} is-active{% endif %}" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"><i class="bi bi-chat-square-text" aria-hidden="true"></i><span>Communauté</span></button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'forum:topic_list' %}"{% if current_namespace == 'forum' %} aria-current="page"{% endif %}><i class="bi bi-chat-left-text" aria-hidden="true"></i>Forum</a></li>
+          {% if user.is_authenticated %}<li><a class="dropdown-item" href="{% url 'groups:group_list' %}"{% if current_namespace == 'groups' %} aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i>Groupes</a></li>{% endif %}
+        </ul>
+      </div>
+      <div class="dropdown">
+        <button class="site-nav-link dropdown-toggle{% if current_namespace == 'leaderboard' or current_namespace == 'stats' %} is-active{% endif %}" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>Progression</span></button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'leaderboard:leaderboard' %}"{% if current_namespace == 'leaderboard' %} aria-current="page"{% endif %}><i class="bi bi-trophy" aria-hidden="true"></i>Classement</a></li>
+          <li><a class="dropdown-item" href="{% url 'stats:dashboard' %}"{% if current_namespace == 'stats' %} aria-current="page"{% endif %}><i class="bi bi-bar-chart" aria-hidden="true"></i>Statistiques</a></li>
+        </ul>
+      </div>
+      {% if can_access_pending_submissions %}
+      <a class="site-nav-link{% if current_namespace == 'reviews' %} is-active{% endif %}" href="{% url 'reviews:pending_submissions' %}"{% if current_namespace == 'reviews' %} aria-current="page"{% endif %}><i class="bi bi-clipboard-check" aria-hidden="true"></i><span>Corrections</span>{% if pending_submissions_count > 0 %}<span class="site-nav-count" aria-label="{{ pending_submissions_count }} corrections en attente">{% if pending_submissions_count > 99 %}99+{% else %}{{ pending_submissions_count }}{% endif %}</span>{% endif %}</a>
+      {% endif %}
+      {% if user.is_staff %}<a class="site-nav-link site-nav-link--staff{% if current_namespace == 'staff' %} is-active{% endif %}" href="{% url 'staff:dashboard' %}"{% if current_namespace == 'staff' %} aria-current="page"{% endif %}><i class="bi bi-person-gear" aria-hidden="true"></i><span>Espace équipe</span></a>{% endif %}
+      {% endwith %}
+      {% if user.is_authenticated %}
+        {% with unread_count=request.user.profile.get_unread_notifications_count %}
+        <a class="site-nav-link site-mobile-notifications{% if request.resolver_match.namespace == 'notifications' %} is-active{% endif %}" href="{% url 'notifications:notifications_list' %}" aria-label="Notifications{% if unread_count > 0 %}, {{ unread_count }} non lues{% endif %}"{% if request.resolver_match.namespace == 'notifications' %} aria-current="page"{% endif %}><i class="bi bi-bell" aria-hidden="true"></i><span>Notifications</span>{% if unread_count > 0 %}<span class="site-nav-count" aria-hidden="true">{% if unread_count > 99 %}99+{% else %}{{ unread_count }}{% endif %}</span>{% endif %}</a>
+        {% endwith %}
+      {% endif %}
+      {% if not user.is_authenticated %}<div class="site-mobile-auth"><a href="{% url 'accounts:login' %}">Connexion</a><a href="{% url 'accounts:signup' %}">Créer un compte</a></div>{% endif %}
+    </nav>
+  </header>
+
+  <div class="site-workspace">
 
     <main class="site-main" id="main-content" tabindex="-1">
   {% if messages %}

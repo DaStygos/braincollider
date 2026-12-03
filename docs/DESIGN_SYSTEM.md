@@ -32,10 +32,11 @@ Les deux thèmes doivent garder un contraste lisible. N’ajoutez pas de couleur
 
 ## Composition et navigation
 
-- Sur grand écran, la navigation persistante est une table des matières latérale. La barre supérieure garde la recherche globale.
-- Sur mobile, le menu se replie dans un panneau accessible au clavier ; la recherche reste visible et les filtres précèdent les résultats.
+- L’en-tête horizontal aligne la marque, la recherche et les commandes de compte; les destinations sont regroupées par entraînement, communauté et progression. « Problèmes » reste toujours au premier plan.
+- La navigation et le contenu partagent une largeur maximale de `--bc-layout-width` et des gouttières `--bc-layout-gutter`; les pages de lecture peuvent définir une mesure plus courte.
+- Sur mobile, la recherche reste visible et la navigation se replie sous l’en-tête, avec des sous-menus accessibles au clavier. Les filtres précèdent les résultats.
 - La bibliothèque place la recherche et les filtres à côté d’entrées comparables. Thème, difficulté et état sont affichés près du titre.
-- Les corrections, les concours, la communauté, les statistiques, les profils et les outils d’administration héritent des mêmes repères, sans transformer leurs commandes en décor.
+- Les corrections, les concours, la communauté, les statistiques, les profils et les outils d’administration héritent des mêmes repères, sans transformer leurs commandes en décor. Django Admin conserve ses menus natifs, repliés par défaut derrière un contrôle compact.
 - Les boutons, sélecteurs, onglets, tableaux et menus restent des contrôles web conventionnels.
 
 ## Composants Django et accessibilité
