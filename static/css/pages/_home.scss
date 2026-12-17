@@ -16,7 +16,7 @@
   display: block;
   margin: 0 0 0.65rem;
   color: var(--bc-accent);
-  font-size: 0.85rem;
+  font-size: var(--bc-type-label);
   font-weight: 650;
   letter-spacing: 0;
   line-height: 1.4;
@@ -27,7 +27,7 @@
   max-width: 19ch;
   margin: 0 0 1rem;
   color: var(--bc-text);
-  font-size: clamp(2.15rem, 4.5vw, 3.5rem);
+  font-size: var(--bc-type-display);
   font-weight: 650;
   font-family: var(--bc-font-display);
   letter-spacing: -0.035em;
@@ -38,7 +38,7 @@
   max-width: 40rem;
   margin: 0 0 1.35rem;
   color: var(--bc-muted);
-  font-size: 1.05rem;
+  font-size: var(--bc-type-body);
   line-height: 1.65;
 }
 
@@ -70,7 +70,7 @@
   max-width: 40rem;
   margin: 1rem 0 0;
   color: var(--bc-muted);
-  font-size: 0.85rem;
+  font-size: var(--bc-type-label);
   line-height: 1.5;
 }
 
@@ -82,7 +82,7 @@
 .home-intro-panel h2 {
   margin: 0 0 0.8rem;
   color: var(--bc-text);
-  font-size: 1.1rem;
+  font-size: var(--bc-type-body);
   font-weight: 650;
 }
 
@@ -128,13 +128,13 @@
 
 .home-metric strong {
   color: var(--bc-text);
-  font-size: 1.35rem;
+  font-size: var(--bc-type-title);
   font-weight: 650;
 }
 
 .home-metric > span {
   color: var(--bc-muted);
-  font-size: 0.85rem;
+  font-size: var(--bc-type-label);
   line-height: 1.4;
 }
 
@@ -149,7 +149,7 @@
 .home-section-heading h2 {
   margin: 0;
   color: var(--bc-text);
-  font-size: 1.55rem;
+  font-size: var(--bc-type-title);
   font-weight: 650;
   letter-spacing: -0.025em;
   line-height: 1.25;
@@ -200,7 +200,7 @@
 
 .home-category-arrow {
   color: var(--bc-muted);
-  font-size: 0.9rem;
+  font-size: var(--bc-type-label);
 }
 
 .home-category:hover .home-category-arrow,

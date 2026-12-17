@@ -38,9 +38,17 @@
   --bc-error-soft: #ffaaa0;
   --bc-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bc-font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --bc-type-label: 0.84rem;
+  --bc-type-body: 1rem;
+  --bc-type-title: clamp(1.35rem, 2vw, 1.7rem);
+  --bc-type-heading: clamp(1.7rem, 3vw, 2.45rem);
+  --bc-type-display-compact: clamp(2rem, 4vw, 3.4rem);
+  --bc-type-metric: clamp(1.8rem, 3vw, 2.25rem);
+  --bc-type-display: clamp(2.4rem, 5vw, 4.25rem);
   --bc-radius-card: 0.4rem;
   --bc-radius-control: 0.32rem;
   --bc-radius-button: 0.32rem;
+  --bc-radius-pill: 999px;
   --bc-radius-feature: 1.25rem;
   --bc-radius-surface: 0.9rem;
   --bc-radius-navigation: 0.85rem;
@@ -98,9 +106,17 @@
   --bc-error-soft: #ffaaa0;
   --bc-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bc-font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --bc-type-label: 0.84rem;
+  --bc-type-body: 1rem;
+  --bc-type-title: clamp(1.35rem, 2vw, 1.7rem);
+  --bc-type-heading: clamp(1.7rem, 3vw, 2.45rem);
+  --bc-type-display-compact: clamp(2rem, 4vw, 3.4rem);
+  --bc-type-metric: clamp(1.8rem, 3vw, 2.25rem);
+  --bc-type-display: clamp(2.4rem, 5vw, 4.25rem);
   --bc-radius-card: 0.4rem;
   --bc-radius-control: 0.32rem;
   --bc-radius-button: 0.32rem;
+  --bc-radius-pill: 999px;
   --bc-radius-feature: 1.25rem;
   --bc-radius-surface: 0.9rem;
   --bc-radius-navigation: 0.85rem;
@@ -169,15 +185,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-size: var(--bc-type-display);
 }
 
 h2 {
-  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  font-size: var(--bc-type-heading);
 }
 
 h3 {
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-size: var(--bc-type-title);
 }
 
 p {
@@ -358,7 +374,7 @@ a:focus {
 
 .admin-brand-name {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 1.55rem;
+  font-size: var(--bc-type-title);
   font-weight: 700;
 }
 
@@ -366,7 +382,7 @@ a:focus {
   padding-left: 0.7rem;
   border-left: 1px solid rgba(255, 254, 250, 0.38);
   color: #e6c45b;
-  font-size: 0.74rem;
+  font-size: var(--bc-type-label);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -374,7 +390,7 @@ a:focus {
 
 #user-tools {
   color: rgba(255, 254, 250, 0.78);
-  font-size: 0.8rem;
+  font-size: var(--bc-type-label);
 }
 
 #user-tools .theme-toggle {
@@ -408,7 +424,7 @@ a:focus {
   background: transparent;
   color: #fffefa;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: var(--bc-type-label);
   text-decoration: none;
 }
 
@@ -439,7 +455,7 @@ a:focus {
   padding: 1rem 0 0.7rem;
   background: transparent;
   color: var(--admin-muted);
-  font-size: 0.82rem;
+  font-size: var(--bc-type-label);
 }
 
 .breadcrumbs a {
@@ -464,11 +480,82 @@ a:focus {
 
 #content h1 {
   margin-bottom: 1rem;
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-size: var(--bc-type-display-compact);
 }
 
 #content h2 {
-  font-size: 1.65rem;
+  font-size: var(--bc-type-title);
+}
+
+.latex-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+}
+
+.latex-editor-toolbar .btn {
+  min-height: 2rem;
+}
+
+.latex-editor-help {
+  color: var(--bc-muted);
+  font-size: var(--bc-type-label);
+}
+
+.latex-editor-help summary {
+  color: var(--bc-primary);
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.35rem 0.2rem;
+  text-underline-offset: 0.2em;
+}
+
+.latex-editor-help summary:focus-visible {
+  border-radius: 0.2rem;
+  outline: 2px solid var(--bc-primary);
+  outline-offset: 2px;
+}
+
+.latex-editor-help p {
+  max-width: 62ch;
+  margin: 0.4rem 0;
+}
+
+.latex-editor-help pre,
+.admin-statement-preview pre.language-tikz,
+.tikz-source-only pre {
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-control);
+  background: var(--bc-surface-raised);
+  color: var(--bc-text);
+  font-family: ui-monospace, monospace;
+  font-size: var(--bc-type-label);
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.tikz-render-notice,
+.tikz-source-only p {
+  color: var(--bc-muted);
+  font-size: var(--bc-type-label);
+  margin: 0.45rem 0;
+}
+
+.tikzjax-wrapper,
+.tikzjax-wrapper svg,
+.admin-statement-preview svg {
+  max-width: 100%;
+}
+
+.tikzjax-wrapper {
+  display: block;
+  margin: 1rem auto;
+  overflow-x: auto;
 }
 
 .module,
@@ -491,7 +578,7 @@ a:focus {
   background: var(--admin-tint);
   color: var(--admin-ink);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 1.28rem;
+  font-size: var(--bc-type-body);
 }
 
 .module table th,
@@ -501,7 +588,7 @@ a:focus {
 
 .module table th {
   color: var(--admin-muted);
-  font-size: 0.76rem;
+  font-size: var(--bc-type-label);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -555,7 +642,7 @@ input,
 select,
 textarea {
   border-color: var(--admin-border);
-  border-radius: 0.28rem;
+  border-radius: var(--bc-radius-control);
   background: var(--admin-surface);
   color: var(--admin-ink);
 }
@@ -589,8 +676,8 @@ label {
 
 .errornote,
 ul.errorlist {
-  border-color: #bb5548;
-  background: color-mix(in srgb, #bb4438 12%, var(--admin-surface));
+  border-color: var(--bc-status-retry-border);
+  background: color-mix(in srgb, var(--admin-red) 12%, var(--admin-surface));
   color: var(--admin-ink);
 }
 
@@ -678,7 +765,7 @@ ul.errorlist {
 
 .admin-dashboard__intro h1 {
   margin: 0 0 0.4rem;
-  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-size: var(--bc-type-display-compact);
   line-height: 0.98;
 }
 
@@ -690,7 +777,7 @@ ul.errorlist {
 .admin-dashboard__eyebrow {
   margin: 0 0 0.35rem;
   color: var(--admin-red);
-  font-size: 0.75rem;
+  font-size: var(--bc-type-label);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -712,13 +799,13 @@ ul.errorlist {
 
 .admin-dashboard__panel-header h2 {
   margin: 0;
-  font-size: 1.9rem;
+  font-size: var(--bc-type-heading);
 }
 
 .admin-dashboard__panel-header p {
   margin: 0.2rem 0 0;
   color: var(--admin-muted);
-  font-size: 0.88rem;
+  font-size: var(--bc-type-label);
 }
 
 .admin-app-grid {
@@ -739,7 +826,7 @@ ul.errorlist {
 .admin-app h3 {
   margin: 0 0 0.65rem;
   color: var(--admin-red);
-  font-size: 1.35rem;
+  font-size: var(--bc-type-title);
 }
 
 .admin-app ul {
@@ -762,7 +849,7 @@ ul.errorlist {
 .admin-app li > span {
   flex: 1;
   padding: 0.48rem 0;
-  font-size: 0.86rem;
+  font-size: var(--bc-type-label);
 }
 
 .admin-app li > a:first-child {
@@ -841,7 +928,7 @@ ul.errorlist {
 
 .admin-quick-action__description {
   color: var(--admin-muted);
-  font-size: 0.8rem;
+  font-size: var(--bc-type-label);
 }
 
 .admin-quick-action__arrow {

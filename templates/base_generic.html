@@ -7,6 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script nonce="{{ request.csp_nonce }}">
+    window.BC_TIKZJAX_ASSET_REF = "{% static_versioned 'vendor/tikzjax/tikzjax.min.js' %}";
     try {
       document.documentElement.dataset.theme =
         localStorage.getItem('braincollider-theme') === 'dark' ? 'dark' : 'light';
@@ -36,6 +37,7 @@
   <link rel="stylesheet" href="{% static_versioned 'css/main.css' %}">
   <!-- LaTeX/MathJax styles -->
   <link rel="stylesheet" href="{% static_versioned 'css/mathjax.css' %}">
+  <link rel="stylesheet" href="{% static_versioned 'vendor/tikzjax/fonts.min.css' %}">
   <!-- KaTeX styles -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
   {% block extra_css %}{% endblock %}
@@ -370,6 +372,9 @@
 <!-- KaTeX for LaTeX rendering -->
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="{% static_versioned 'js/tikzjax.config.js' %}"></script>
+<script defer src="{% static_versioned 'js/latex-editor.js' %}"></script>
+<script defer src="{% static_versioned 'vendor/tikzjax/tikzjax.min.js' %}"></script>
 <script nonce="{{ request.csp_nonce }}">
   function revealMathContent() {
     document.querySelectorAll('.math-render-pending').forEach((element) => {
@@ -396,11 +401,17 @@
 
     const mediaPath = new URL("{% get_media_prefix %}", window.location.origin).pathname;
     const imagePattern = /!\[([^\]\r\n]*)\]\(([^)\s]+)\)/g;
+    const tikzPattern = /```(?:tikz|tikzjax)[ \t]*\r?\n[\s\S]*?\r?\n```/gi;
+    const tikzRanges = [...value.matchAll(tikzPattern)].map((match) => [match.index, match.index + match[0].length]);
     const fragment = document.createDocumentFragment();
     let cursor = 0;
     let match;
 
     while ((match = imagePattern.exec(value)) !== null) {
+      if (tikzRanges.some(([start, end]) => match.index >= start && match.index < end)) {
+        continue;
+      }
+
       let imageUrl;
       try {
         imageUrl = new URL(match[2], window.location.origin);
@@ -420,7 +431,10 @@
         continue;
       }
 
-      fragment.appendChild(document.createTextNode(value.slice(cursor, match.index)));
+    window.BraincolliderLatex.appendTextWithTikz(
+      fragment,
+      value.slice(cursor, match.index),
+    );
       const image = document.createElement('img');
       image.className = 'problem-statement-image';
       image.src = imageUrl.href;
@@ -429,8 +443,9 @@
       cursor = imagePattern.lastIndex;
     }
 
-    fragment.appendChild(document.createTextNode(value.slice(cursor)));
+    window.BraincolliderLatex.appendTextWithTikz(fragment, value.slice(cursor));
     previewElement.replaceChildren(fragment);
+    window.BraincolliderLatex.enforcePageLimit();
 
     if (window.renderMathInElement) {
       renderMathInElement(previewElement, {

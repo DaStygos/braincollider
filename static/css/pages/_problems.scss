@@ -21,18 +21,18 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--bc-border);
-  border-top: 3px solid var(--bc-status-neutral-border);
+  border-color: var(--bc-border);
   border-radius: var(--bc-radius-card);
   background: var(--bc-surface);
   box-shadow: var(--bc-shadow);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.problem-card-shell--solved { border-top-color: var(--bc-status-solved); }
-.problem-card-shell--pending { border-top-color: var(--bc-status-pending); }
-.problem-card-shell--retry { border-top-color: var(--bc-status-retry); }
+.problem-card-shell--solved { border-color: var(--bc-status-solved-border); }
+.problem-card-shell--pending { border-color: var(--bc-status-pending-border); }
+.problem-card-shell--retry { border-color: var(--bc-status-retry-border); }
 .problem-card-shell--unsolved,
-.problem-card-shell--discover { border-top-color: var(--bc-primary); }
+.problem-card-shell--discover { border-color: var(--bc-primary); }
 
 .problem-card-shell:hover,
 .problem-card-shell:focus-within {
@@ -70,17 +70,17 @@
   min-height: 1.65rem;
   padding: 0.2rem 0.65rem;
   border: 1px solid color-mix(in srgb, var(--bc-primary) 18%, var(--bc-border));
-  border-radius: 999px;
+  border-radius: var(--bc-radius-pill);
   background: color-mix(in srgb, var(--bc-primary) 8%, var(--bc-surface));
   color: var(--bc-primary);
-  font-size: 0.72rem;
+  font-size: var(--bc-type-label);
   font-weight: 700;
 }
 
 .problem-card h2 {
   margin: 0.9rem 0 0.45rem;
   color: var(--bc-text);
-  font-size: 1.12rem;
+  font-size: var(--bc-type-title);
   font-weight: 680;
   letter-spacing: -0.02em;
   line-height: 1.35;
@@ -95,7 +95,7 @@
 .problem-card-author,
 .problem-card-submissions {
   color: var(--bc-muted);
-  font-size: 0.76rem;
+  font-size: var(--bc-type-label);
 }
 
 .difficulty-stars {
@@ -104,7 +104,7 @@
   align-items: center;
   gap: 0.16rem;
   color: var(--bc-muted);
-  font-size: 0.78rem;
+  font-size: var(--bc-type-label);
   white-space: nowrap;
 }
 
@@ -117,7 +117,7 @@
   overflow: hidden;
   margin: 0 0 0.9rem;
   color: var(--bc-muted);
-  font-size: 0.86rem;
+  font-size: var(--bc-type-label);
   line-height: 1.55;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -129,7 +129,7 @@
   padding-top: 0.8rem;
   border-top: 1px solid var(--bc-border);
   color: var(--bc-muted);
-  font-size: 0.74rem;
+  font-size: var(--bc-type-label);
 }
 
 .problem-card-status,
@@ -160,7 +160,7 @@
   border-inline-start: 4px solid var(--bc-accent);
   color: var(--bc-text);
   font-family: var(--bc-font-display);
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-size: var(--bc-type-body);
   line-height: 1.75;
 }
 
@@ -234,7 +234,7 @@
   .profile-submissions-table__difficulty { display: none; }
   .profile-submissions-table { min-width: 0; table-layout: fixed; }
   .profile-submissions-table th:first-child { width: 52%; }
-  .profile-submissions-table thead th { white-space: nowrap; font-size: 0.66rem; letter-spacing: 0.025em; }
+  .profile-submissions-table thead th { white-space: nowrap; font-size: var(--bc-type-label); letter-spacing: 0.025em; }
   .profile-submissions-table th,
   .profile-submissions-table td { padding-inline: 0.55rem; }
   .profile-submissions-table__status { width: 4rem; }

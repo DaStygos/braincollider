@@ -7,6 +7,7 @@
     "watch:css": "sass --watch static/css/main.scss:static/css/main.css --load-path=node_modules --quiet-deps"
   },
   "dependencies": {
+    "@rod2ik/tikzjax": "1.6.0",
     "bootstrap": "^5.3.8",
     "chart.js": "^4.5.1",
     "sass": "^1.93.2",

@@ -11,13 +11,13 @@
   background: linear-gradient(135deg, var(--bc-surface, var(--bs-body-bg)), var(--bc-surface-tint, var(--bs-tertiary-bg)));
   margin-bottom: 1.5rem;
 
-  h1 { margin: .35rem 0 .65rem; font-size: clamp(2rem, 5vw, 3rem); font-weight: 750; letter-spacing: -.04em; }
-  p { max-width: 720px; margin: 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: 1.05rem; }
+  h1 { margin: .35rem 0 .65rem; font-size: var(--bc-type-display-compact); font-weight: 750; letter-spacing: -.04em; }
+  p { max-width: 720px; margin: 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: var(--bc-type-body); }
 }
 
 .physics-reference-kicker, .physics-reference-index {
   color: var(--bc-primary, var(--bs-primary));
-  font-size: .75rem;
+  font-size: var(--bc-type-label);
   font-weight: 750;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -37,31 +37,31 @@
   box-shadow: var(--bc-shadow-sm);
   margin-bottom: 2.5rem;
 
-  a { flex: 0 0 auto; padding: .5rem .75rem; border-radius: var(--bc-radius-chip); color: var(--bc-text, var(--bs-body-color)); text-decoration: none; font-size: .9rem; font-weight: 600; }
+  a { flex: 0 0 auto; padding: .5rem .75rem; border-radius: var(--bc-radius-chip); color: var(--bc-text, var(--bs-body-color)); text-decoration: none; font-size: var(--bc-type-label); font-weight: 600; }
   a:hover, a:focus-visible { color: var(--bc-primary, var(--bs-primary)); background: var(--bc-surface-tint, var(--bs-tertiary-bg)); }
 }
 
 .physics-reference-section { scroll-margin-top: 5.5rem; margin-bottom: 3rem; }
 .physics-reference-section-heading { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
-.physics-reference-section-heading h2 { margin: 0 0 .25rem; font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700; }
+.physics-reference-section-heading h2 { margin: 0 0 .25rem; font-size: var(--bc-type-title); font-weight: 700; }
 .physics-reference-section-heading p { margin: 0; color: var(--bc-muted, var(--bs-secondary-color)); }
 .physics-reference-index { padding-top: .35rem; }
 .physics-formula-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .physics-formula-card { min-width: 0; padding: 1.25rem; border: 1px solid var(--bc-border, var(--bs-border-color)); border-radius: var(--bc-radius-surface); background: var(--bc-surface, var(--bs-body-bg)); }
 .physics-formula-card h3, .physics-constant-info h3 { margin: 0 0 .75rem; font-size: 1rem; font-weight: 700; }
 .physics-formula-math { overflow-x: auto; min-height: 3rem; display: flex; align-items: center; justify-content: center; padding: .35rem; border-radius: var(--bc-radius-chip); background: var(--bc-surface-tint, var(--bs-tertiary-bg)); }
-.physics-formula-card > p { margin: .85rem 0 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: .92rem; }
+.physics-formula-card > p { margin: .85rem 0 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: var(--bc-type-label); }
 .physics-formula-card .physics-formula-variables { padding-top: .75rem; border-top: 1px solid var(--bc-border, var(--bs-border-color)); }
 .physics-formula-variables strong { color: var(--bc-text, var(--bs-body-color)); }
 .physics-constant-list { overflow: hidden; border: 1px solid var(--bc-border, var(--bs-border-color)); border-radius: var(--bc-radius-surface); background: var(--bc-surface, var(--bs-body-bg)); }
 .physics-constant-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(13rem, auto); gap: 1rem; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--bc-border, var(--bs-border-color)); }
 .physics-constant-row:last-child { border-bottom: 0; }
-.physics-constant-symbol { color: var(--bc-primary, var(--bs-primary)); font-size: 1.15rem; font-weight: 750; text-align: center; }
+.physics-constant-symbol { color: var(--bc-primary, var(--bs-primary)); font-size: var(--bc-type-body); font-weight: 750; text-align: center; }
 .physics-constant-info h3 { margin-bottom: .2rem; }
-.physics-constant-info p { margin: 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: .88rem; }
+.physics-constant-info p { margin: 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: var(--bc-type-label); }
 .physics-constant-value { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; white-space: nowrap; }
 .physics-constant-value small { color: var(--bc-muted, var(--bs-secondary-color)); font-weight: 500; }
-.physics-reference-sources { margin: 1rem 0 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: .85rem; }
+.physics-reference-sources { margin: 1rem 0 0; color: var(--bc-muted, var(--bs-secondary-color)); font-size: var(--bc-type-label); }
 
 @media (max-width: 700px) {
   .physics-formula-grid { grid-template-columns: 1fr; }

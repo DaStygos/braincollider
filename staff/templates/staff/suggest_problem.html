@@ -14,7 +14,7 @@
 
   .suggestion-kicker {
     color: var(--bc-primary-dark);
-    font-size: 0.76rem;
+    font-size: var(--bc-type-label);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -22,12 +22,12 @@
 
   .suggestion-icon {
     align-items: center;
-    background: rgba(75, 91, 220, 0.12);
-    border-radius: 0.35rem;
+    background: color-mix(in srgb, var(--bc-primary) 12%, var(--bc-surface));
+    border-radius: var(--bc-radius-control);
     color: var(--bc-primary-dark);
     display: inline-flex;
     flex: 0 0 2.75rem;
-    font-size: 1.35rem;
+    font-size: var(--bc-type-title);
     height: 2.75rem;
     justify-content: center;
     width: 2.75rem;
@@ -38,21 +38,21 @@
   }
 
   .suggestion-section + .suggestion-section {
-    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    border-top: 1px solid var(--bc-border);
     margin-top: 1.5rem;
     padding-top: 1.5rem;
   }
 
   .suggestion-section-title {
     color: var(--bc-navy);
-    font-size: 0.9rem;
+    font-size: var(--bc-type-label);
     font-weight: 700;
     margin-bottom: 1rem;
   }
 
   .suggestion-preview {
     background: var(--bc-surface-tint);
-    border: 1px solid rgba(75, 91, 220, 0.1);
+    border: 1px solid color-mix(in srgb, var(--bc-primary) 10%, var(--bc-border));
     min-height: 2.5rem;
   }
 

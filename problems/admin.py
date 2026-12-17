@@ -24,11 +24,15 @@ class ProblemAdmin(admin.ModelAdmin):
         css = {
             "all": (
                 "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+                "vendor/tikzjax/fonts.min.css",
             )
         }
         js = (
             "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
             "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
+            "js/tikzjax.config.js",
+            "js/latex-editor.js",
+            "vendor/tikzjax/tikzjax.min.js",
             "js/statement-image-upload.js",
             "js/admin-problem-preview.js",
         )

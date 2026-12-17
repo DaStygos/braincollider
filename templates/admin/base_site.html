@@ -11,6 +11,7 @@
 {% block extrahead %}
   {{ block.super }}
   <script nonce="{{ request.csp_nonce }}">
+    window.BC_TIKZJAX_ASSET_REF = "{% static_versioned 'vendor/tikzjax/tikzjax.min.js' %}";
     (function () {
       let sidebarStorageAvailable = true;
       try {

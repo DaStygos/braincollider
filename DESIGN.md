@@ -9,6 +9,7 @@ colors:
   ink: "#172f40"
   muted-ink: "#526371"
   border: "#c8d0d0"
+  control-border: "#aab8bc"
   primary: "#164762"
   primary-hover: "#10384e"
   primary-contrast: "#ffffff"
@@ -44,6 +45,7 @@ rounded:
   control: "0.32rem"
   button: "0.32rem"
   badge: "0.22rem"
+  pill: "999px"
 spacing:
   page-gutter-min: "1.25rem"
   page-gutter-max: "2rem"
@@ -118,6 +120,8 @@ La palette actuelle associe un papier ivoire et une encre bleu profond à des ac
 - **Title** (700, `clamp(1.35rem, 2vw, 1.7rem)`, ligne 1.08): titres de composants et d’entrées.
 - **Body** (400, `1rem`, ligne 1.6): interface et contenu; les paragraphes sont limités à environ 72ch.
 - **Label** (700, généralement `0.84rem` pour les champs): noms de commandes et métadonnées.
+
+Les rôles CSS correspondants sont `--bc-type-label`, `--bc-type-body`, `--bc-type-title`, `--bc-type-heading`, `--bc-type-display-compact` et `--bc-type-display`. Les libellés compacts et les métadonnées partagent la taille label; les titres et en-têtes suivent les niveaux fluides ci-dessus. Les nombres de statistiques utilisent `--bc-type-metric`. Les compteurs compacts peuvent utiliser le rayon pill; les badges éditoriaux gardent le rayon badge.
 
 **The Measurement Mono Rule.** Réserver la chasse fixe aux formules, mesures et extraits de code.
 

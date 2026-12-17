@@ -7,7 +7,7 @@
   padding: clamp(1.5rem, 3vw, 2.5rem);
   color: var(--bc-text, #172f40);
   font-family: "STIX Two Text", "Cambria Math", "STIX Two Math", "DejaVu Serif", serif;
-  font-size: 1.16rem;
+  font-size: var(--bc-type-body);
   line-height: 1.85;
   border: 1px solid var(--bc-border, #c8d0d0);
   border-top: 3px solid var(--bc-primary, #164762);
@@ -44,12 +44,12 @@
 
 .problem-secondary-card h6 {
   color: var(--bc-muted, #526371) !important;
-  font-size: 0.72rem;
+  font-size: var(--bc-type-label);
   letter-spacing: 0.06em;
 }
 
 .problem-secondary-sidebar .alert {
-  font-size: 0.875rem;
+  font-size: var(--bc-type-label);
 }
 
 @media (max-width: 575.98px) {
@@ -59,7 +59,7 @@
 
   .problem-statement {
     padding: 1.25rem;
-    font-size: 1.05rem;
+    font-size: var(--bc-type-body);
     line-height: 1.75;
   }
 }
@@ -84,6 +84,73 @@
   color: var(--bc-text);
   line-height: 1.7;
   white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.latex-editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+}
+
+.latex-editor-help {
+  color: var(--bc-muted);
+  font-size: var(--bc-type-label);
+}
+
+.latex-editor-help summary {
+  color: var(--bc-primary);
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.35rem 0.2rem;
+  text-underline-offset: 0.2em;
+}
+
+.latex-editor-help summary:focus-visible {
+  border-radius: 0.2rem;
+  outline: 2px solid var(--bc-primary);
+  outline-offset: 2px;
+}
+
+.latex-editor-help p {
+  max-width: 62ch;
+  margin: 0.4rem 0;
+}
+
+.latex-editor-help pre,
+.math-live-preview pre.language-tikz,
+.tikz-source-only pre {
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-control);
+  background: var(--bc-surface-raised);
+  color: var(--bc-text);
+  font-family: var(--bc-font-mono, ui-monospace, monospace);
+  font-size: var(--bc-type-label);
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.tikz-render-notice,
+.tikz-source-only p {
+  color: var(--bc-muted);
+  font-size: var(--bc-type-label);
+  margin: 0.45rem 0;
+}
+
+.tikzjax-wrapper,
+.tikzjax-wrapper svg,
+.math-live-preview svg {
+  max-width: 100%;
+}
+
+.tikzjax-wrapper {
+  display: block;
+  margin: 1rem auto;
   overflow-x: auto;
 }
 

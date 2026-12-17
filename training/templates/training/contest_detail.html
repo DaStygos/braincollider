@@ -28,7 +28,8 @@
           <form method="post" action="{% url 'training:submit_contest_solution' contest.slug problem.pk %}">
             {% csrf_token %}
             <label class="form-label" for="contest-answer-{{ problem.pk }}">{% if submission %}Mettre à jour votre solution{% else %}Votre solution{% endif %}</label>
-            <textarea class="form-control mb-2" id="contest-answer-{{ problem.pk }}" name="answer" rows="5" minlength="20" maxlength="20000" required>{% if submission %}{{ submission.answer }}{% endif %}</textarea>
+            <textarea class="form-control mb-2" id="contest-answer-{{ problem.pk }}" name="answer" rows="5" minlength="20" maxlength="20000" data-live-math-preview="contest-answer-preview-{{ problem.pk }}" required>{% if submission %}{{ submission.answer }}{% endif %}</textarea>
+            <div class="math-live-preview mb-2" id="contest-answer-preview-{{ problem.pk }}" role="region" aria-live="polite" aria-label="Aperçu de la solution"></div>
             <button type="submit" class="btn btn-primary">Enregistrer la solution</button>
           </form>
           {% endif %}

@@ -5,7 +5,7 @@
 .auth-panel .text-center,
 .auth-page-card .text-center { text-align: left !important; }
 .auth-panel h2,
-.auth-page-card h2 { font-size: clamp(2.2rem, 4vw, 3rem); }
+.auth-page-card h2 { font-size: var(--bc-type-heading); }
 .auth-icon { display: inline-grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid var(--bc-border); border-radius: 0.32rem !important; background: var(--bc-surface-tint) !important; color: var(--bc-primary) !important; }
 .auth-icon i { color: var(--bc-primary) !important; }
 .auth-page-card .form-floating > .form-control { min-height: 3.45rem; }

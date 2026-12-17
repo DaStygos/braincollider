@@ -223,7 +223,7 @@
               placeholder="{% if submission and submission.status == 'rejected' %}Rédigez votre nouvelle réponse…{% else %}Rédigez votre réponse…{% endif %}"
               data-live-math-preview="answer-preview" aria-describedby="answer-format-help"></textarea>
             {% if not submission or submission.status == 'rejected' %}
-              <div class="form-text" id="answer-format-help">Les formules LaTeX ($…$ ou $$…$$) sont supportées.</div>
+              <div class="form-text" id="answer-format-help">Les formules LaTeX ($…$ ou $$…$$) et les schémas TikZ sont pris en charge. Utilisez les boutons pour insérer un exemple.</div>
             {% endif %}
           </div>
           <div class="mb-3">

@@ -8,6 +8,7 @@
     "body-color": $body-color,
     "primary": $primary,
     "secondary": $secondary,
+    "gray-600": $gray-600,
     "success": $success,
     "info": $info,
     "warning": $warning,
@@ -18,8 +19,13 @@
     "border-color": $border-color,
     "card-border-color": $card-border-color,
     "input-border-color": $input-border-color,
+    "input-focus-border-color": $input-focus-border-color,
     "box-shadow-sm": $box-shadow-sm,
     "box-shadow": $box-shadow,
-    "font-family-sans-serif": $font-family-sans-serif
+    "font-family-sans-serif": $font-family-sans-serif,
+    "form-switch-border-radius": $form-switch-border-radius,
+    "form-range-thumb-border-radius": $form-range-thumb-border-radius,
+    "form-range-track-border-radius": $form-range-track-border-radius,
+    "form-range-thumb-active-bg": $form-range-thumb-active-bg
   )
 );

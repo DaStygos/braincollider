@@ -20,17 +20,17 @@
 .problem-list-panel,
 .problem-secondary-card {
   --bs-card-border-color: var(--bc-border);
-  --bs-card-border-radius: 0.45rem;
+  --bs-card-border-radius: var(--bc-radius-card);
   --bs-card-bg: var(--bc-surface);
   border: 1px solid var(--bc-border) !important;
-  border-radius: 0.45rem !important;
+  border-radius: var(--bc-radius-card) !important;
   background: var(--bc-surface);
   box-shadow: none !important;
 }
 
 .card-header { border-bottom-color: var(--bc-border); background: var(--bc-surface-tint); color: var(--bc-text); }
 .card-footer { border-top-color: var(--bc-border); background: var(--bc-surface-raised); }
-.card-title { margin-bottom: 0.55rem; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 1.45rem; }
+.card-title { margin-bottom: 0.55rem; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: var(--bc-type-title); }
 .card-body { color: var(--bc-text); }
 .bg-white { background-color: var(--bc-surface) !important; }
 .bg-light { background-color: var(--bc-surface-tint) !important; }
@@ -46,7 +46,7 @@
 .bg-danger-subtle { background-color: var(--bc-status-retry-bg) !important; }
 .bg-info-subtle { background-color: color-mix(in srgb, var(--bc-teal) 14%, var(--bc-surface)) !important; }
 
-.form-label { margin-bottom: 0.35rem; color: var(--bc-text); font-size: 0.84rem; font-weight: 700; }
+.form-label { margin-bottom: 0.35rem; color: var(--bc-text); font-size: var(--bc-type-label); font-weight: 700; }
 .form-control,
 .form-select {
   min-height: 2.7rem;
@@ -61,12 +61,12 @@
 .form-control::placeholder { color: var(--bc-muted); opacity: 1; }
 .form-control:disabled,
 .form-select:disabled { border-style: dashed; background-color: var(--bc-surface-tint); color: var(--bc-muted); }
-.form-text { color: var(--bc-muted); font-size: 0.83rem; }
+.form-text { color: var(--bc-muted); font-size: var(--bc-type-label); }
 .form-check-input { border-color: var(--bc-control-border-strong); }
 .form-check-input:checked { border-color: var(--bc-primary); background-color: var(--bc-primary); }
 .form-check-input:focus { border-color: var(--bc-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bc-primary) 20%, transparent); }
 .input-group-text { border-color: var(--bc-border); background: var(--bc-surface-tint); color: var(--bc-text); }
-.errorlist { margin: 0.35rem 0 0; padding-left: 1.15rem; color: var(--bc-error); font-size: 0.84rem; }
+.errorlist { margin: 0.35rem 0 0; padding-left: 1.15rem; color: var(--bc-error); font-size: var(--bc-type-label); }
 
 .table {
   --bs-table-color: var(--bc-text);
@@ -77,7 +77,7 @@
   vertical-align: middle;
   margin-bottom: 0;
 }
-.table thead th { padding: 0.78rem 0.9rem; background: var(--bc-surface-tint); color: var(--bc-muted); font-size: 0.74rem; font-weight: 750; letter-spacing: 0.055em; text-transform: uppercase; }
+.table thead th { padding: 0.78rem 0.9rem; background: var(--bc-surface-tint); color: var(--bc-muted); font-size: var(--bc-type-label); font-weight: 750; letter-spacing: 0.055em; text-transform: uppercase; }
 .table tbody td { padding: 0.85rem 0.9rem; }
 .table-responsive { border: 1px solid var(--bc-border); border-radius: 0.42rem; background: var(--bc-surface); }
 .table-responsive > .table { margin-bottom: 0; }
@@ -120,12 +120,12 @@
 .nav-tabs .nav-link.active { border-top: 2px solid var(--bc-accent); }
 .progress { --bs-progress-bg: var(--bc-surface-tint); --bs-progress-bar-bg: var(--bc-teal); border-radius: 0.2rem; }
 .pagination { --bs-pagination-color: var(--bc-primary); --bs-pagination-bg: var(--bc-surface); --bs-pagination-border-color: var(--bc-border); --bs-pagination-hover-color: var(--bc-primary-hover); --bs-pagination-hover-bg: var(--bc-surface-tint); --bs-pagination-active-bg: var(--bc-primary); --bs-pagination-active-border-color: var(--bc-primary); --bs-pagination-focus-box-shadow: 0 0 0 3px color-mix(in srgb, var(--bc-primary) 20%, transparent); }
-.modal-content { border-color: var(--bc-border); border-radius: 0.45rem; background: var(--bc-surface); color: var(--bc-text); }
+.modal-content { border-color: var(--bc-border); border-radius: var(--bc-radius-card); background: var(--bc-surface); color: var(--bc-text); }
 .modal-header,
 .modal-footer { border-color: var(--bc-border); }
 
 .page-heading { align-items: flex-end; justify-content: space-between; gap: 1.4rem; margin-bottom: 1.7rem !important; padding-bottom: 1.05rem; border-bottom: 2px solid var(--bc-primary); }
-.page-heading h1 { margin: 0; font-size: clamp(2.15rem, 4vw, 3.25rem); }
+.page-heading h1 { margin: 0; font-size: var(--bc-type-display-compact); }
 .page-heading p { max-width: 62ch; color: var(--bc-muted) !important; }
 .text-muted { color: var(--bc-muted) !important; }
 .text-primary { color: var(--bc-primary) !important; }
@@ -141,15 +141,14 @@
 .border-warning { border-color: var(--bc-status-pending-border) !important; }
 .border-danger { border-color: var(--bc-status-retry-border) !important; }
 
-.status-chip { display: inline-flex; min-height: 1.65rem; align-items: center; gap: 0.32rem; padding: 0.18rem 0.52rem; border: 1px solid currentColor; border-radius: 0.22rem; font-size: 0.74rem; font-weight: 700; line-height: 1.2; }
+.status-chip { display: inline-flex; min-height: 1.65rem; align-items: center; gap: 0.32rem; padding: 0.18rem 0.52rem; border: 1px solid currentColor; border-radius: 0.22rem; font-size: var(--bc-type-label); font-weight: 700; line-height: 1.2; }
 .status-chip--solved { background: var(--bc-status-solved-bg); color: var(--bc-status-solved); }
 .status-chip--pending { background: var(--bc-status-pending-bg); color: var(--bc-status-pending); }
 .status-chip--retry { background: var(--bc-status-retry-bg); color: var(--bc-status-retry); }
 .status-chip--unsolved,
 .status-chip--discover { background: color-mix(in srgb, var(--bc-primary) 9%, var(--bc-surface)); color: var(--bc-primary); }
 .difficulty-stars { font-variant-numeric: tabular-nums; }
-.difficulty-stars .bi-star-fill { color: #a36a10; }
-:root[data-theme="dark"] .difficulty-stars .bi-star-fill { color: #f0d48b; }
+.difficulty-stars .bi-star-fill { color: var(--bc-status-pending); }
 
 hr { border-color: var(--bc-border); opacity: 1; }
 pre,
@@ -163,6 +162,6 @@ blockquote { padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--bc-sign
 
 @media (max-width: 767.98px) {
   .page-heading { align-items: flex-start; }
-  .table thead th { padding: 0.65rem; font-size: 0.68rem; }
+  .table thead th { padding: 0.65rem; font-size: var(--bc-type-label); }
   .table tbody td { padding: 0.7rem 0.65rem; }
 }

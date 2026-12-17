@@ -4,6 +4,7 @@ $body-color: #172f40;
 
 $primary: #164762;
 $secondary: #526371;
+$gray-600: #526371;
 $success: #1d684d;
 $info: #237b79;
 $warning: #76500d;
@@ -27,6 +28,11 @@ $theme-colors: (
 $border-color: #c8d0d0;
 $card-border-color: #c8d0d0;
 $input-border-color: #aab8bc;
+$input-focus-border-color: #164762;
+$form-switch-border-radius: 999px;
+$form-range-thumb-border-radius: 50%;
+$form-range-track-border-radius: 0.32rem;
+$form-range-thumb-active-bg: $primary;
 $box-shadow-sm: 0 3px 12px rgba(23, 47, 64, 0.06);
 $box-shadow: 0 8px 24px rgba(23, 47, 64, 0.08);
 

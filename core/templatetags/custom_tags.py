@@ -12,6 +12,8 @@ from django.utils.safestring import mark_safe
 from django.utils.text import Truncator
 
 register = template.Library()
+MAX_TIKZ_BLOCKS_PER_CONTENT = 3
+MAX_TIKZ_SOURCE_LENGTH = 6000
 
 
 @register.filter
@@ -88,6 +90,39 @@ def linebreaks_preserve_latex(value):
     if not value:
         return value
 
+    tikz_blocks = {}
+    rendered_tikz_count = 0
+
+    def save_tikz(match):
+        nonlocal rendered_tikz_count
+        source = match.group(1).strip("\r\n")
+        placeholder = f"__BC_TIKZ_{uuid4().hex}__"
+        if (
+            rendered_tikz_count < MAX_TIKZ_BLOCKS_PER_CONTENT
+            and len(source) <= MAX_TIKZ_SOURCE_LENGTH
+        ):
+            rendered_tikz_count += 1
+            block = format_html(
+                '<pre class="language-tikz"><code>{}</code></pre>', source
+            )
+        else:
+            block = format_html(
+                '<div class="tikz-source-only"><p>Le code est affiché sans aperçu '
+                'car cette page contient déjà plusieurs schémas ou que ce bloc est trop long.</p>'
+                '<pre><code>{}</code></pre></div>',
+                source,
+            )
+        tikz_blocks[placeholder] = block
+        return placeholder
+
+    # Keep diagram source out of both HTML and math parsing. TikZJax recognizes
+    # this escaped code-block structure after the browser has built the DOM.
+    value = re.sub(
+        r"(?m)^[ \t]*```(?:tikz|tikzjax)[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$",
+        save_tikz,
+        str(value),
+    )
+
     images = {}
     media_prefix = (
         f"{urlsplit(settings.MEDIA_URL).path.rstrip('/')}/problem_statement_images/"
@@ -151,6 +186,9 @@ def linebreaks_preserve_latex(value):
     # Restore inline math
     for i, block in enumerate(inline_math_blocks):
         value = value.replace(f"__INLINE_MATH_{i}__", block)
+
+    for placeholder, block in tikz_blocks.items():
+        value = value.replace(placeholder, str(block))
 
     for placeholder, image in images.items():
         value = value.replace(placeholder, str(image))

@@ -19,7 +19,8 @@
         </div>
         <div class="col-12">
           <label class="form-label" for="correction-{{ submission.pk }}">Commentaire de correction</label>
-          <textarea class="form-control" id="correction-{{ submission.pk }}" name="correction" rows="4" maxlength="10000"></textarea>
+          <textarea class="form-control" id="correction-{{ submission.pk }}" name="correction" rows="4" maxlength="10000" data-live-math-preview="correction-preview-{{ submission.pk }}"></textarea>
+          <div class="math-live-preview" id="correction-preview-{{ submission.pk }}" role="region" aria-live="polite" aria-label="Aperçu de la correction"></div>
         </div>
         <div class="col-12"><button class="btn btn-primary" type="submit">Enregistrer la correction</button></div>
       </form>

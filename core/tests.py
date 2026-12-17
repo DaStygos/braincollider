@@ -50,9 +50,10 @@ class CoreViewsTests(TestCase):
         self.assertIn("frame-ancestors 'none'", response["Content-Security-Policy"])
         self.assertIn("object-src 'none'", response["Content-Security-Policy"])
         self.assertIn(
-            "script-src 'self' https://cdn.jsdelivr.net 'nonce-",
+            "script-src 'self' https://cdn.jsdelivr.net",
             response["Content-Security-Policy"],
         )
+        self.assertIn("'wasm-unsafe-eval'", response["Content-Security-Policy"])
         nonce = (
             response["Content-Security-Policy"].split("'nonce-", 1)[1].split("'", 1)[0]
         )

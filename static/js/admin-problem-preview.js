@@ -16,6 +16,8 @@
       const value = textarea.value.trim();
       const fragment = document.createDocumentFragment();
       const imagePattern = /!\[([^\]\r\n]*)\]\(([^)\s]+)\)/g;
+      const tikzPattern = /```(?:tikz|tikzjax)[ \t]*\r?\n[\s\S]*?\r?\n```/gi;
+      const tikzRanges = [...value.matchAll(tikzPattern)].map((match) => [match.index, match.index + match[0].length]);
       const mediaPath = new URL(
         textarea.dataset.mediaPrefix,
         window.location.origin,
@@ -25,6 +27,10 @@
       let match;
 
       while ((match = imagePattern.exec(value)) !== null) {
+        if (tikzRanges.some(([start, end]) => match.index >= start && match.index < end)) {
+          continue;
+        }
+
         let imageUrl;
         try {
           imageUrl = new URL(match[2], window.location.origin);
@@ -43,7 +49,10 @@
           continue;
         }
 
-        fragment.appendChild(document.createTextNode(value.slice(cursor, match.index)));
+        window.BraincolliderLatex.appendTextWithTikz(
+          fragment,
+          value.slice(cursor, match.index),
+        );
         const image = document.createElement('img');
         image.className = 'problem-statement-image';
         image.src = imageUrl.href;
@@ -52,8 +61,9 @@
         cursor = imagePattern.lastIndex;
       }
 
-      fragment.appendChild(document.createTextNode(value.slice(cursor)));
+      window.BraincolliderLatex.appendTextWithTikz(fragment, value.slice(cursor));
       preview.replaceChildren(fragment);
+      window.BraincolliderLatex.enforcePageLimit();
 
       if (window.renderMathInElement) {
         window.renderMathInElement(preview, {

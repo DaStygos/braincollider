@@ -13,11 +13,13 @@ class ContentSecurityPolicyMiddleware:
         nonce = request.csp_nonce
         response["Content-Security-Policy"] = (
             "default-src 'self'; "
-            f"script-src 'self' https://cdn.jsdelivr.net 'nonce-{nonce}'; "
+            f"script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'nonce-{nonce}'; "
             "style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; "
             "img-src 'self' data:; "
             "font-src 'self' data: https://cdn.jsdelivr.net; "
-            "connect-src 'self'; object-src 'none'; base-uri 'self'; "
+            # TikZJax's bundled threads adapter wraps its same-origin worker in a
+            # Blob URL; this is the only directive that permits Blob resources.
+            "connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; "
             "frame-ancestors 'none'; form-action 'self'"
         )
         return response
